@@ -555,8 +555,8 @@ function setTheme(i) {
   document.querySelector("#tname").innerHTML = name + `<small>Design ${i + 1} von ${THEMES.length}</small>`;
   const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
   try { localStorage.setItem("design", id); } catch {}
-  history.replaceState(null, "", "?design=" + id);
   window.__ti = i;
+  try { history.replaceState(null, "", "?design=" + id); } catch {}  // in Vorschau-Rahmen (srcdoc) nicht erlaubt
 }
 document.body.insertAdjacentHTML("beforeend", `<div class="themebar" role="group" aria-label="Design wählen">
   <button class="pfeil" id="tprev" aria-label="Vorheriges Design">‹</button><button class="name" id="tname"></button>
