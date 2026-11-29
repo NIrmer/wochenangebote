@@ -63,8 +63,21 @@ select {
   border: 1px solid var(--line); background: var(--surface); color: var(--text);
   border-radius: 10px; padding: 9px 8px; font: inherit; font-size: 14px;
 }
-.chips { display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; padding-bottom: 2px; scrollbar-width: none; }
-.chips::-webkit-scrollbar { display: none; }
+.chips { margin-top: 8px; }
+.katgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.kat { border: 0; background: var(--chip); color: var(--text); border-radius: 12px; padding: 6px 0 4px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 1px; font: inherit; min-width: 0; }
+.kat .e { font-size: 22px; line-height: 1.1; }
+.kat small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.kat[aria-pressed="true"] { background: var(--accent); }
+.kat[aria-pressed="true"] small { color: #fff; }
+.kat.alle { background: transparent; border: 1px dashed var(--line); }
+.kat.alle .e { font-size: 19px; }
+.kat.alle[aria-pressed="true"] { background: var(--text); border-color: var(--text); }
+.kat.alle[aria-pressed="true"] .e, .kat.alle[aria-pressed="true"] small { color: var(--bg); }
+.katsel { margin-top: 8px; border: 0; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: 13px; font-weight: 600;
+  border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.kathint { margin-top: 6px; font-size: 12px; color: var(--muted); }
 .chip {
   flex: none; border: 0; background: var(--chip); color: var(--text); border-radius: 999px;
   padding: 6px 11px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
@@ -184,6 +197,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 
   .row { flex: 1 1 220px; min-width: 0; margin-top: 0; }
   .search { width: 0; }
   .chips { flex-basis: 100%; margin-top: 0; }
+  .katgrid { grid-template-columns: repeat(12, minmax(0, 64px)); }
   h2 { margin: 14px 0 8px; }
   .list { grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 8px; }
   .raster { display: inline-grid; grid-template-columns: repeat(3, 1fr); flex: none; background: var(--chip); border-radius: 10px; padding: 3px; }
@@ -221,11 +235,6 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 
     <div class="tabs" id="tabs"></div>
     <div class="row">
       <input class="search" id="q" type="search" placeholder="Suchen, z. B. Skyr" autocomplete="off">
-      <select id="sort" aria-label="Sortierung">
-        <option value="kat">Kategorie</option>
-        <option value="preis">Preis ↑</option>
-        <option value="rabatt">Rabatt ↓</option>
-      </select>
       <div class="raster" id="raster" role="group" aria-label="Rastergröße">
         <button data-c="3">3</button><button data-c="6">6</button><button data-c="8">8</button>
       </div>
@@ -258,13 +267,13 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 
 
 <script>
 // Bei jeder Änderung an index.html hochsetzen (Datum Uhrzeit, deutsche Zeit) – wird unten auf der Seite angezeigt.
-const VERSION = "19.10.2026 10:05";  // gleichen Wert in version.json eintragen
+const VERSION = "30.11.2026 00:09";  // gleichen Wert in version.json eintragen
 const $ = s => document.querySelector(s);
 const eur = n => n == null ? "" : n.toFixed(2).replace(".", ",") + " €";
 const fmtDate = iso => { const [y, m, d] = iso.split("-"); return `${d}.${m}.`; };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-const state = { markt: "alle", kat: null, q: "", sort: "kat", rabatt: false, modus: "hl" };
+const state = { markt: "alle", kat: null, q: "", modus: "hl" };
 let DATA, ALL = [], HL = [], NORM = [];
 let SEL = new Set();  // markierte Angebote (Schlüssel = selKey)
 const selKey = a => `${a.markt}|${a.id}|${a.produkt}`;
@@ -294,7 +303,6 @@ async function init() {
   const zeitraum = DATA.von ? ` · ${fmtDate(DATA.von)}–${fmtDate(DATA.bis)}` : "";
   $("#meta").textContent = `KW ${DATA.kw}${zeitraum} · ${HL.length} Highlights` + (NORM.length ? ` · ${ALL.length} Angebote` : "") + ` · Stand ${fmtDate(DATA.stand)}`;
   $("#hinweise").textContent = DATA.hinweise ? "Diese Woche: " + DATA.hinweise : "";
-  if (DATA.ausgeblendet?.length) $("#aus").textContent = "Nicht als Highlight gezeigt, weil im Prospekt nicht als Angebot hervorgehoben (stehen unter „Alle“): " + DATA.ausgeblendet.join(" · ");
   $("#foot").innerHTML = (DATA.quellen ? esc("Quellen: " + DATA.quellen) + "<br>" : "") + esc("Version " + VERSION + " · Daten Stand " + fmtDate(DATA.stand));
 
   const setCols = c => {
@@ -305,23 +313,20 @@ async function init() {
   };
   setCols(load("cols", "6"));
   document.querySelectorAll("#raster button").forEach(b => b.onclick = () => setCols(b.dataset.c));
-  state.sort = load("sort", "kat");
-  $("#sort").value = state.sort;
   $("#q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
-  $("#sort").addEventListener("change", e => { state.sort = e.target.value; save("sort", state.sort); render(); });
   render();
 }
 
 // Highlights-Modus zeigt nur Watchlist-Treffer; "Alle" und jede Suche umfassen alle Angebote.
 const alleModus = () => state.modus === "alle" || !!state.q || !NORM.length;
-const katFeld = () => alleModus() ? "gruppe" : "kategorie";
+// Filter immer über die ~10 Grobkategorien (Obst, Gemüse, Fisch …) statt über jede Watchlist-Kategorie
+const katFeld = () => "gruppe";
 
 function filtered(markt = state.markt, ignoreKat = false) {
   const base = (state.modus === "alle" || state.q) ? ALL : HL;
   return base.filter(a =>
     (markt === "alle" || a.markt === markt) &&
     (ignoreKat || !state.kat || a[katFeld()] === state.kat) &&
-    (!state.rabatt || a.ersparnis || a.aktion) &&
     (!state.q || `${a.produkt} ${a.info} ${a.kategorie} ${a.gruppe || ""}`.toLowerCase().includes(state.q)));
 }
 
@@ -333,23 +338,24 @@ function renderTabs() {
 }
 
 function renderChips() {
+  // Emoji-Leiste: ~11 Grobkategorien als Kacheln (Symbol + Anzahl), dazu der Schalter "Alle Angebote".
   const pool = filtered(state.markt, true);
-  const quelle = alleModus() ? (DATA.gruppen || {}) : DATA.legende;
-  const kats = Object.entries(quelle).filter(([, k]) => pool.some(a => a[katFeld()] === k));
-  const reduziert = pool.filter(a => a.ersparnis || a.aktion).length;
-  const seg = NORM.length ? `<button class="toggle" role="switch" aria-checked="${state.modus === "alle"}">Alle Angebote<span class="sw"></span></button>` : "";
-  $("#chips").innerHTML = seg +
-    `<button class="chip" data-k="" aria-pressed="${!state.kat && !state.rabatt}">Alles</button>` +
-    `<button class="chip" data-r="1" aria-pressed="${state.rabatt}">🔻 Mit Rabatt/Aktion (${reduziert})</button>` +
-    kats.map(([e, k]) => `<button class="chip" data-k="${esc(k)}" aria-pressed="${state.kat === k}">${e} ${esc(k)}</button>`).join("");
-  $("#chips").querySelectorAll(".toggle").forEach(b => b.onclick = () => {
-    state.modus = state.modus === "alle" ? "hl" : "alle"; state.kat = null; render();
+  const kats = Object.entries(DATA.gruppen || {}).map(([e, k]) => [e, k, pool.filter(a => a.gruppe === k).length]).filter(x => x[2]);
+  if (state.kat && !kats.some(x => x[1] === state.kat)) state.kat = null;
+  const alle = NORM.length
+    ? `<button class="kat alle" data-alle="1" aria-pressed="${state.modus === "alle"}" title="Alle Angebote statt nur Highlights">
+         <span class="e">${state.modus === "alle" ? "☑" : "☐"}</span><small>Alle</small></button>` : "";
+  const aktiv = kats.find(x => x[1] === state.kat);
+  $("#chips").innerHTML = `<div class="katgrid">` +
+    kats.map(([e, k, n]) => `<button class="kat" data-k="${esc(k)}" aria-pressed="${state.kat === k}" title="${esc(k)}" aria-label="${esc(k)} (${n})">
+         <span class="e">${e}</span><small>${n}</small></button>`).join("") + alle + `</div>` +
+    (aktiv ? `<button class="katsel" data-k="">${aktiv[0]} ${esc(aktiv[1])} (${aktiv[2]}) <span aria-hidden="true">✕</span></button>`
+           : `<div class="kathint">${state.modus === "alle" ? "Alle Angebote" : "Highlights"} · Kategorie antippen zum Filtern</div>`);
+  $("#chips").querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+    state.kat = !b.dataset.k || state.kat === b.dataset.k ? null : b.dataset.k; render();
   });
-  $("#chips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
-    if (b.dataset.r) state.rabatt = !state.rabatt;
-    else if (!b.dataset.k) { state.kat = null; state.rabatt = false; }
-    else state.kat = state.kat === b.dataset.k ? null : b.dataset.k;
-    render();
+  $("#chips").querySelectorAll("[data-alle]").forEach(b => b.onclick = () => {
+    state.modus = state.modus === "alle" ? "hl" : "alle"; render();
   });
 }
 
@@ -422,7 +428,7 @@ function render() {
   const hinweis = state.modus === "hl" && state.q && list.some(a => !a.hl)
     ? `<p class="hint">Die Suche zeigt auch Angebote außerhalb der Highlights.</p>` : "";
 
-  if (state.sort === "kat") {
+  {
     // Gruppiert nach Markt: erst Highlights (Reihenfolge wie im Scraper), dann weitere Angebote
     const html = DATA.maerkte.map(m => {
       const items = list.filter(a => a.markt === m.id);
@@ -433,10 +439,6 @@ function render() {
         + (n.length ? (h.length ? `<div class="subhead">Weitere Angebote</div>` : "") + `<div class="list">${n.map(a => card(a, false, false)).join("")}</div>` : "");
     }).join("");
     $("#out").innerHTML = hinweis + html;
-  } else {
-    const key = state.sort === "preis" ? (a => a.preis ?? 1e9) : (a => -(a.ersparnis ?? -1));
-    list = [...list].sort((x, y) => key(x) - key(y));
-    $("#out").innerHTML = hinweis + `<div class="list" style="margin-top:14px">${list.map(a => card(a, true, gemischt)).join("")}</div>`;
   }
 }
 
