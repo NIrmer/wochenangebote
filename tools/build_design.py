@@ -76,46 +76,86 @@ THEMES = [
    "radial-gradient(45% 35% at 85% 0%, rgba(255,90,54,.22) 0%, transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(90,120,255,.16) 0%, transparent 70%), #141517"),
 ]
 
-# ---------- Varianten MIT Hintergrund-Motiv (damit der Glas-Effekt sichtbar wird) ----------
+# ---------- Varianten MIT Hintergrund-Motiv + starkem Milchglas ----------
 from PIL import Image, ImageFilter, ImageEnhance
 import io, glob, random
-def collage(dunkel=False):
-    random.seed(7)
+def jpg(C, q=60):
+    b = io.BytesIO(); C.save(b, "JPEG", quality=q)
+    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+def collage(seed=7):
+    random.seed(seed)
     files = sorted(glob.glob(f"{R}/img/*-p.webp")); random.shuffle(files)
-    cols, rows, t = 6, 9, 180
-    C = Image.new("RGB", (cols * t, rows * t), "white")
-    k = 0
+    cols, rows, t = 5, 8, 150
+    C = Image.new("RGB", (cols * t, rows * t), "white"); k = 0
     for f in files:
         if k >= cols * rows: break
         try: im = Image.open(f).convert("RGB")
         except Exception: continue
         w, h = im.size; s0 = min(w, h)
-        im = im.crop(((w - s0) // 2, (h - s0) // 2, (w + s0) // 2, (h + s0) // 2)).resize((t, t))
-        C.paste(im, ((k % cols) * t, (k // cols) * t)); k += 1
-    C = C.filter(ImageFilter.GaussianBlur(2))
-    C = ImageEnhance.Color(C).enhance(1.35)
-    if dunkel: C = ImageEnhance.Brightness(C).enhance(0.45)
-    b = io.BytesIO(); C.save(b, "JPEG", quality=62)
-    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
-COLL_HELL, COLL_DUNKEL = collage(), collage(True)
+        C.paste(im.crop(((w - s0) // 2, (h - s0) // 2, (w + s0) // 2, (h + s0) // 2)).resize((t, t)), ((k % cols) * t, (k // cols) * t)); k += 1
+    return C
+def produktwand(bg=(250, 236, 214), seed=3):
+    """Freigestellte Produktfotos (weißer Hintergrund) verstreut auf Farbe."""
+    random.seed(seed)
+    files = [f for f in sorted(glob.glob(f"{R}/img/*.webp")) if not f.endswith("-p.webp") and "/w-" not in f]
+    random.shuffle(files)
+    C = Image.new("RGB", (900, 1400), bg)
+    for f in files[:70]:
+        try: im = Image.open(f).convert("RGBA")
+        except Exception: continue
+        g = im.convert("L").point(lambda v: 0 if v > 238 else 255)   # Weiß -> transparent
+        im.putalpha(g.filter(ImageFilter.GaussianBlur(1)))
+        sz = random.randint(140, 300); im.thumbnail((sz, sz))
+        C.paste(im, (random.randint(-60, 840), random.randint(-60, 1340)), im)
+    return C
+def hell(C, f): return Image.blend(C, Image.new("RGB", C.size, "white"), f)
+def dunkel(C, f): return ImageEnhance.Brightness(C).enhance(f)
+coll = ImageEnhance.Color(collage()).enhance(1.25)
+IMG = {
+  "weich": jpg(coll.filter(ImageFilter.GaussianBlur(6))),
+  "pastell": jpg(hell(coll, .45).filter(ImageFilter.GaussianBlur(6))),
+  "nacht": jpg(dunkel(coll, .4).filter(ImageFilter.GaussianBlur(6))),
+  "wand": jpg(produktwand()),
+  "wand-gruen": jpg(produktwand((214, 236, 214), 11)),
+}
 
 GLAS_HELL = dict(bg="#f3efe8", text="#1d1a16", muted="#4f4840", accent="#e0481b", accent_soft="rgba(224,72,27,.16)",
-        surface="rgba(255,255,255,.52)", surface2="rgba(255,255,255,.38)", border="rgba(255,255,255,.7)", line="rgba(0,0,0,.08)",
-        chip="rgba(255,255,255,.5)", pic="rgba(255,255,255,.9)", bar="rgba(255,255,255,.45)", hl="rgba(255,255,255,.95)", shadow="rgba(0,0,0,.18)",
+        surface="rgba(255,255,255,.62)", surface2="rgba(255,255,255,.48)", border="rgba(255,255,255,.75)", line="rgba(0,0,0,.08)",
+        chip="rgba(255,255,255,.55)", pic="rgba(255,255,255,.92)", bar="rgba(255,255,255,.55)", hl="rgba(255,255,255,.95)", shadow="rgba(0,0,0,.18)",
         ok="#1f7a45", ok_soft="rgba(31,122,69,.15)", warn="#8a5600", warn_soft="rgba(255,190,60,.3)")
 GLAS_DUNKEL = dict(bg="#121212", text="#fbf7f2", muted="#d4cbc0", accent="#ffb347", accent_soft="rgba(255,179,71,.2)",
-        surface="rgba(20,20,22,.42)", surface2="rgba(20,20,22,.3)", border="rgba(255,255,255,.2)", line="rgba(255,255,255,.14)",
-        chip="rgba(255,255,255,.14)", pic="rgba(255,255,255,.92)", bar="rgba(15,15,17,.4)", hl="rgba(255,255,255,.22)", shadow="rgba(0,0,0,.45)",
+        surface="rgba(24,22,24,.5)", surface2="rgba(24,22,24,.38)", border="rgba(255,255,255,.2)", line="rgba(255,255,255,.14)",
+        chip="rgba(255,255,255,.14)", pic="rgba(255,255,255,.92)", bar="rgba(18,16,18,.5)", hl="rgba(255,255,255,.22)", shadow="rgba(0,0,0,.45)",
         ok="#7ee2a8", ok_soft="rgba(126,226,168,.16)", warn="#ffd27a", warn_soft="rgba(255,210,122,.18)")
-EMO_OBST = "🍊🥦🍋🍓🥕🍇🥑🍎🍆🫑🍌🥬🍅🍐🌽🍉🥝🍒"
+H = lambda **kw: {**GLAS_HELL, **kw}
+D = lambda **kw: {**GLAS_DUNKEL, **kw}
+# (id, Name, Schema, Farben, Hintergrund-CSS, Ebene: blur = Unschärfe Hintergrund, emo/bokeh/lava = Motiv-Elemente)
 NEU = [
-  ("collage", "Marktcollage", "light", GLAS_HELL, f"url({COLL_HELL}) center / cover", "bild"),
-  ("collage-dunkel", "Collage dunkel", "dark", GLAS_DUNKEL, f"url({COLL_DUNKEL}) center / cover", "bild"),
-  ("obst", "Obst & Gemüse", "light", {**GLAS_HELL, "accent": "#d23c6a", "accent_soft": "rgba(210,60,106,.15)"},
-   "radial-gradient(60% 50% at 0% 0%, #ffe2c2 0%, transparent 60%), radial-gradient(60% 50% at 100% 100%, #d4f2d0 0%, transparent 60%), #fff6ea", "emoji"),
-  ("markise", "Markise", "light", {**GLAS_HELL, "accent": "#c4122e", "accent_soft": "rgba(196,18,46,.14)"},
-   "repeating-linear-gradient(115deg, #e8363c 0 46px, #fff6ec 46px 92px)", "streifen"),
-  ("lava", "Lava", "dark", {**GLAS_DUNKEL, "accent": "#ff8a3d"}, "#1a0f1f", "lava"),
+  ("collage", "Marktcollage weich", "light", H(), f"url({IMG['weich']}) center / cover", dict(blur=22)),
+  ("collage-pastell", "Collage Pastell", "light", H(accent="#d4412a"), f"url({IMG['pastell']}) center / cover", dict(blur=18)),
+  ("collage-nacht", "Collage Nacht", "dark", D(), f"url({IMG['nacht']}) center / cover", dict(blur=20)),
+  ("produktwand", "Produktwand", "light", H(accent="#c2410c"), f"url({IMG['wand']}) center / cover", dict(blur=14)),
+  ("produktwand-gruen", "Produktwand Grün", "light", H(accent="#2f7d4f", accent_soft="rgba(47,125,79,.15)"), f"url({IMG['wand-gruen']}) center / cover", dict(blur=14)),
+  ("obstschale", "Obstschale", "light", H(accent="#d23c6a", accent_soft="rgba(210,60,106,.15)"),
+   "radial-gradient(70% 50% at 0% 0%, #ffd9b0 0%, transparent 60%), radial-gradient(70% 50% at 100% 100%, #ffe9a8 0%, transparent 60%), #fff4e4",
+   dict(blur=0, emo="🍊🍎🍐🍇🍌🍓🍋🥝🍑🍒🍍🥭", size=150, n=26, emblur=9)),
+  ("gemuesebeet", "Gemüsebeet", "light", H(accent="#2f7d4f", accent_soft="rgba(47,125,79,.15)"),
+   "linear-gradient(180deg, #e3f3d6, #c8e6b5)", dict(blur=0, emo="🥦🥬🥒🫑🥕🌽🍅🧅🥔🍆", size=150, n=26, emblur=9)),
+  ("zitrus", "Zitrus", "light", H(accent="#d9480f"),
+   "linear-gradient(160deg, #fff3a6, #ffc76b 55%, #ff9a4d)", dict(blur=0, emo="🍋🍊🍋🍊🍈", size=170, n=22, emblur=10)),
+  ("beeren", "Beeren", "dark", D(accent="#ff7eb6", accent_soft="rgba(255,126,182,.18)"),
+   "linear-gradient(160deg, #4a0d2e, #2a0a3a 60%, #12061c)", dict(blur=0, emo="🍓🫐🍒🍇🍓🫐", size=160, n=24, emblur=10)),
+  ("holzkiste", "Holzkiste", "light", H(accent="#b4461a"),
+   "repeating-linear-gradient(0deg, #c8915a 0 120px, #b97e48 120px 124px, #d39d66 124px 240px, #a86f3d 240px 244px)",
+   dict(blur=4, emo="🍎🥕🍐🥬🍊🥔🍅🧅", size=130, n=22, emblur=7)),
+  ("markise", "Markise rot", "light", H(accent="#c4122e", accent_soft="rgba(196,18,46,.14)"),
+   "repeating-linear-gradient(115deg, #e8363c 0 56px, #fff6ec 56px 112px)", dict(blur=10)),
+  ("markise-gruen", "Markise grün", "light", H(accent="#1f6f43", accent_soft="rgba(31,111,67,.14)"),
+   "repeating-linear-gradient(115deg, #2f8f57 0 56px, #f6f2e6 56px 112px)", dict(blur=10)),
+  ("lichter", "Weihnachtsmarkt", "dark", D(accent="#ffc24b"),
+   "radial-gradient(80% 60% at 50% 110%, #5a1f0c 0%, transparent 70%), linear-gradient(180deg, #0d1020, #1d0f14)",
+   dict(blur=0, bokeh=["#ffcf6b", "#ff9f43", "#ffe8a3", "#ff6b4a", "#fff3d1"], n=38)),
+  ("lava", "Lava", "dark", D(accent="#ff8a3d"), "#1a0f1f", dict(blur=0, lava=True)),
 ]
 
 css = ["/* ===== DESIGN-VORSCHLÄGE (Branch design-vorschlaege) ===== */"]
@@ -156,31 +196,29 @@ html[data-theme="tiefsee"] .now, html[data-theme="neon"] .now { color: var(--tex
 #bgl { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; display: none; }
 html[data-layer] #bgl { display: block; }
 html[data-layer] body::before { display: none; }
-#bgl .b { position: absolute; inset: -4%; background: var(--bgimg); }
-html[data-layer="bild"] #bgl .b { filter: blur(1.5px) saturate(1.1); }
-html[data-layer="streifen"] #bgl .b { filter: blur(1px); }
-#bgl .em { position: absolute; font-size: 92px; line-height: 1; filter: saturate(1.3); }
-html:not([data-layer="emoji"]) #bgl .em { display: none; }
+#bgl .b { position: absolute; inset: -8%; background: var(--bgimg); }
+#bgl .ems { position: absolute; inset: -5%; }
+#bgl .em { position: absolute; line-height: 1; filter: saturate(1.25); }
+#bgl .bk { position: absolute; border-radius: 50%; filter: blur(6px); mix-blend-mode: screen; }
 #bgl .blob { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(40px); opacity: .85; mix-blend-mode: screen; }
-html:not([data-layer="lava"]) #bgl .blob { display: none; }
-#bgl .blob:nth-child(1) { background: #ff3d6e; left: -20vmax; top: -10vmax; animation: lava1 22s ease-in-out infinite alternate; }
-#bgl .blob:nth-child(2) { background: #ff9f1c; right: -25vmax; top: 20vh; animation: lava2 26s ease-in-out infinite alternate; }
-#bgl .blob:nth-child(3) { background: #7b2ff7; left: 10vw; bottom: -30vmax; animation: lava3 30s ease-in-out infinite alternate; }
+#bgl .blob.b1 { background: #ff3d6e; left: -20vmax; top: -10vmax; animation: lava1 22s ease-in-out infinite alternate; }
+#bgl .blob.b2 { background: #ff9f1c; right: -25vmax; top: 20vh; animation: lava2 26s ease-in-out infinite alternate; }
+#bgl .blob.b3 { background: #7b2ff7; left: 10vw; bottom: -30vmax; animation: lava3 30s ease-in-out infinite alternate; }
 @keyframes lava1 { to { transform: translate(30vw, 40vh) scale(1.2); } }
 @keyframes lava2 { to { transform: translate(-40vw, 30vh) scale(.8); } }
 @keyframes lava3 { to { transform: translate(20vw, -50vh) scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { #bgl .blob { animation: none; } }
-/* starker Milchglas-Effekt bei Motiv-Hintergründen */
+/* starkes Milchglas bei Motiv-Hintergründen */
 html[data-layer] :is(.card, .tab, .search, .chips select, .toggle, .raster) {
-  -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%); }
-html[data-layer] .controls { -webkit-backdrop-filter: blur(34px) saturate(190%); backdrop-filter: blur(34px) saturate(190%); }
-html[data-layer] header { text-shadow: 0 1px 12px var(--glass-hl); }
-html[data-layer] header .meta, html[data-layer] h2, html[data-layer] .subhead, html[data-layer] .hint { 
-  display: inline-block; }
+  -webkit-backdrop-filter: blur(40px) saturate(200%); backdrop-filter: blur(40px) saturate(200%);
+  box-shadow: inset 0 1px 0 var(--glass-hl), inset 0 0 0 1px rgba(255,255,255,.08), 0 10px 30px -12px var(--glass-shadow); }
+html[data-layer] .controls { -webkit-backdrop-filter: blur(44px) saturate(200%); backdrop-filter: blur(44px) saturate(200%); }
 html[data-layer] header h1, html[data-layer] header .meta { background: var(--glass-bar); padding: 2px 10px; border-radius: 12px;
-  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); width: fit-content; }
-html[data-layer] h2 { background: var(--glass-bar); padding: 6px 12px; border-radius: 999px; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-html[data-layer] footer, html[data-layer] .wrap > section, html[data-layer] #hinweise { color: var(--text); }
+  -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); width: fit-content; }
+html[data-layer] header .meta { margin-top: 6px; }
+html[data-layer] h2 { background: var(--glass-bar); padding: 6px 12px; border-radius: 999px; -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); width: fit-content; }
+html[data-layer] :is(.subhead, footer, #hinweise, .hint) { background: var(--glass-bar); padding: 4px 10px; border-radius: 10px; width: fit-content;
+  -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); color: var(--text); }
 /* Umschalter */
 .themebar { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom));
   display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; max-width: calc(100vw - 24px);
@@ -194,7 +232,7 @@ html[data-layer] footer, html[data-layer] .wrap > section, html[data-layer] #hin
 .sharebar { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
 ''')
 
-names = [(t[0], t[1], t[5] if len(t) > 5 else "") for t in THEMES]
+names = [(t[0], t[1], t[5] if len(t) > 5 else None) for t in THEMES]
 js = '''
 // ===== Design-Umschalter (nur im Branch design-vorschlaege) =====
 const THEMES = %s;
@@ -202,18 +240,29 @@ function setTheme(i) {
   i = (i + THEMES.length) %% THEMES.length;
   const [id, name, layer] = THEMES[i];
   document.documentElement.dataset.theme = id;
-  if (layer) document.documentElement.dataset.layer = layer; else delete document.documentElement.dataset.layer;
+  if (layer) { document.documentElement.dataset.layer = "1"; baueHintergrund(layer); } else delete document.documentElement.dataset.layer;
   document.querySelector("#tname").innerHTML = name + `<small>Design ${i + 1} von ${THEMES.length}</small>`;
   const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
   try { localStorage.setItem("design", id); } catch {}
   window.__ti = i;
   try { history.replaceState(null, "", "?design=" + id); } catch {}  // in Vorschau-Rahmen (srcdoc) nicht erlaubt
 }
-{ // Hintergrund-Ebene: Bild/Streifen (.b), große Obst-Emojis, Lava-Blasen
-  const emo = [..."__EMO__"]; let h = '<div class="b"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div>';
-  let r = 3; const rnd = () => (r = (r * 9301 + 49297) %% 233280) / 233280;
-  for (let k = 0; k < 34; k++) h += `<span class="em" style="left:${(k %% 5) * 22 - 6 + rnd() * 12}%%;top:${Math.floor(k / 5) * 15 - 4 + rnd() * 8}%%;transform:rotate(${rnd() * 60 - 30}deg) scale(${.7 + rnd() * .8})">${emo[k %% emo.length]}</span>`;
-  document.body.insertAdjacentHTML("afterbegin", `<div id="bgl" aria-hidden="true">${h}</div>`);
+document.body.insertAdjacentHTML("afterbegin", `<div id="bgl" aria-hidden="true"></div>`);
+function baueHintergrund(c) {  // Ebene aus Hintergrund (.b) + Emojis / Lichtpunkten / Lava-Blasen
+  let r = 7; const rnd = () => (r = (r * 9301 + 49297) %% 233280) / 233280;
+  let h = `<div class="b" style="filter:blur(${c.blur || 0}px) saturate(1.15)"></div>`;
+  if (c.emo) {
+    const emo = [...c.emo], n = c.n || 24, sp = 4;
+    h += `<div class="ems" style="filter:blur(${c.emblur || 0}px)">`;
+    for (let k = 0; k < n; k++) h += `<span class="em" style="font-size:${c.size || 120}px;left:${(k %% sp) * 27 - 8 + rnd() * 14}%%;top:${Math.floor(k / sp) * (100 / Math.ceil(n / sp)) - 6 + rnd() * 8}%%;transform:rotate(${rnd() * 70 - 35}deg) scale(${.7 + rnd() * .7})">${emo[k %% emo.length]}</span>`;
+    h += `</div>`;
+  }
+  if (c.bokeh) for (let k = 0; k < (c.n || 30); k++) {
+    const s = 20 + rnd() * 120;
+    h += `<span class="bk" style="width:${s}px;height:${s}px;left:${rnd() * 100 - 5}%%;top:${rnd() * 100 - 5}%%;background:${c.bokeh[k %% c.bokeh.length]};opacity:${.25 + rnd() * .6}"></span>`;
+  }
+  if (c.lava) h += `<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>`;
+  document.querySelector("#bgl").innerHTML = h;
 }
 document.body.insertAdjacentHTML("beforeend", `<div class="themebar" role="group" aria-label="Design wählen">
   <button class="pfeil" id="tprev" aria-label="Vorheriges Design">‹</button><button class="name" id="tname"></button>
@@ -235,7 +284,6 @@ out = out[:a] + "// (Versionsprüfung in der Vorschau aus)" + out[b:]
 out = out.replace('''    const r = await fetch("angebote.json", { cache: "no-cache" });
     DATA = await r.json();''', "    DATA = DUMMY;")
 out = out.replace("<script>", "<script>\nconst DUMMY = " + json.dumps(dd, ensure_ascii=False) + ";\n", 1)
-js = js.replace("__EMO__", EMO_OBST)
 out = out.replace("init();\n</script>", "init();\n" + js + "</script>", 1)
 assert "DATA = DUMMY;" in out
 os.makedirs(f"{R}/design", exist_ok=True)
