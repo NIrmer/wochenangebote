@@ -406,6 +406,54 @@ EMOJI.update({"Gemüsebrühe": "🍲", "Rama Cremefine & Kochcreme": "🥛", "Mi
               "Rindergulasch": "🥘", "Geriebener Käse": "🧀", "Patros": "🐐", "Knorr Suppen & Fix": "🥣",
               "Tomatenmark": "🍅", "Passierte Tomaten": "🥫"})
 EMOJI.update({"H-Milch": "📦", "Butcher's Burger Buns": "🍔", "Salakis": "🐑", "Somersby": "🍏", "Eingelegte Gurken": "🥒"})
+# Highlights-Runde (Noah, 29.11.2026)
+# RAUS: Pfannen, Heizkissen, Wärmeunterbetten u. ä. (Geräte/Gebrauchsgüter, nur Verbrauchsartikel gewünscht)
+GEBRAUCHSGUT = [r"pfanne", r"\bwok", r"bräter", r"heizkissen", r"heizdecke", r"wärme.?(unterbett|zudecke|decke|kissen|flasche)",
+                r"sanitas", r"silit", r"\bwmf\b", r"fissler", r"tefal", r"kühltonne", r"kühlbox", r"\btonne\b",
+                r"eau de (parfum|toilette)", r"parfum", r"geschenk.?(set|packung|box)", r"washbag", r"waage", r"topper",
+                r"massage", r"elektr", r"\bgerät"]
+for w in WATCHLIST:
+    if w["name"] in ("Drogerie & Haushalt", "Softdrinks & Energy"):
+        w["exclude"] = list(w.get("exclude") or []) + GEBRAUCHSGUT
+    # REIN: generell Obst und Gemüse (auch Kohl, Sellerie, Süßkartoffel, Rote Bete, Kohlrabi; frisch & TK)
+    if w["name"] == "Gemüse (frisch & TK)":
+        frei = {r"rotkohl", r"weißkohl", r"rosenkohl", r"wirsing", r"spitzkohl", r"grünkohl", r"kohlrabi", r"süßkartoffel",
+                r"rote bete", r"rote beete", r"sellerie"}
+        w["exclude"] = [x for x in w["exclude"] if x not in frei] + [r"kaffee", r"bohnen.{0,30}(gemahlen|ganze)", r"käse",
+                                                                    r"baguette", r"thunfisch", r"tuna", r"puffer",
+                                                                    r"gemahlen", r"prodomo", r"fett i\.? ?tr", r"roulade",
+                                                                    r"knallerbse", r"wunderkerze", r"feuerwerk", r"silvester"]
+        w["any"] = w["any"] + [r"grünkohl", r"rote bete", r"rote beete", r"chicorée", r"pastinake", r"rübe", r"\bkohl\b"]
+    if w["name"] == "Obst":
+        w["any"] = w["any"] + [r"äpfel", r"kaki", r"tafeltrauben"]
+        w["exclude"] = w["exclude"] + [r"zwerg", r"soft ?cake", r"frischkäse", r"zauber", r"rotkohl", r"preiselbeere"]
+    if w["name"] == "Toast":
+        w["exclude"] = w["exclude"] + [r"\beis\b", r"waffel"]
+    if w["name"] == "Käse":
+        w["any"] = w["any"] + [r"stracciatella"]
+LACHS_RX = [r"lachs"]
+WATCHLIST += [
+    {"name": "Iglo Filegro", "prio": 1, "any": [r"filegro"], "exclude": OHNE_ALK},
+    {"name": "Lachs", "prio": 1, "any": LACHS_RX,
+     "exclude": NIE + [r"lachsschinken", r"lachs-?schinken", r"lachsfarben", r"katze", r"futter", r"schlemmer", r"wildlachs & garnelen", r"lachsbraten",
+                      r"kasseler"]},
+    {"name": "Bresso", "prio": 1, "any": [r"bresso"], "exclude": OHNE_ALK},
+    {"name": "Burrata & Stracciatella", "prio": 1, "any": [r"burrata", r"buratta", r"stracciatella"],
+     "exclude": OHNE_ALK + [r"\beis\b", r"eiscreme", r"schoko", r"joghurt", r"pizza"]},
+    {"name": "Salat", "prio": 2,
+     "any": [r"blattsalat", r"feldsalat", r"eisbergsalat", r"kopfsalat", r"salatherz", r"mischsalat", r"romana", r"rucola",
+             r"lollo", r"endivie", r"radicchio", r"babyleaf", r"baby leaf", r"pflücksalat", r"bunter salat", r"eichblatt", r"batavia"],
+     "exclude": NIE + [r"dressing", r"krönung", r"fix\b", r"kräuter", r"sauce", r"chips", r"pesto", r"bowl", r"nudel", r"kartoffel", r"fleisch",
+                       r"salami", r"baguette", r"thunfisch", r"tuna", r"sandwich", r"wrap"]},
+    {"name": "Burger Buns", "prio": 2, "any": [r"burger.?(buns?|brötchen)", r"\bbuns?\b"], "exclude": NIE + [r"hot.?dog"]},
+]
+# Butcher's Buns gehen in der allgemeinen Burger-Buns-Regel auf
+WATCHLIST = [w for w in WATCHLIST if w["name"] != "Butcher's Burger Buns"]
+IMMER_NAMEN |= {"Kartoffeln", "Salat", "Iglo Filegro", "Lachs", "Pute", "Bresso", "Burrata & Stracciatella",
+                "Gemüse (frisch & TK)", "Obst", "Burger Buns"}
+EMOJI.update({"Iglo Filegro": "🐟", "Lachs": "🍣", "Bresso": "🧀", "Burrata & Stracciatella": "🤍", "Salat": "🥬", "Burger Buns": "🍔"})
+_ZUERST = ["Iglo Filegro", "Lachs", "Bresso", "Burrata & Stracciatella", "Salat", "Kartoffeln"]   # spezifische Regeln vor allgemeinen
+WATCHLIST.sort(key=lambda w: (w.get("nonfood", False), w["prio"], w["name"] not in _ZUERST))
 MARKT_TITEL = {"LIDL": "LIDL – Celler Straße 81", "REWE": "REWE – Wendenring 2", "EDEKA": "EDEKA Center Görge – Hamburger Str. 280"}
 VARIANT_RX = re.compile(r"versch\.?\s*sorten|verschiedene\s+sorten|versch\.\s|sortiert|sorten|\boder\b|weitere|auswahl", re.I)
 
@@ -555,7 +603,10 @@ def match(o):
     text = " | ".join(str(o.get(k) or "") for k in ("produkt", "marke", "info", "kategorie"))
     # Ausschlüsse nicht auf die Händler-Kategorie anwenden (sonst trifft z. B. "wurst" auf "Fleisch und Wurst")
     text_ohne_kat = " | ".join(str(o.get(k) or "") for k in ("produkt", "marke", "info"))
-    nonfood = bool(NONFOOD_RX.search((o.get("kategorie") or "").strip()))
+    kat = (o.get("kategorie") or "").strip()
+    # kaufDA-Markenpfade ("… > Marken für Tiere", "Marken > R > REWE …") sagen nichts über das Produkt
+    # (z. B. Lachsfilet/Tomaten unter "Tierbedarf und Tierfutter > Marken für Tiere") -> nicht als Non-Food werten
+    nonfood = bool(NONFOOD_RX.search(kat)) and not re.search(r"(^|> )marken\b", kat, re.I)
     hits = []
     for w in WATCHLIST:
         if w.get("store") and w["store"] != o["markt"]:
