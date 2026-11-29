@@ -63,7 +63,10 @@ select {
   border: 1px solid var(--line); background: var(--surface); color: var(--text);
   border-radius: 10px; padding: 9px 8px; font: inherit; font-size: 14px;
 }
-.chips { margin-top: 8px; }
+.chips { margin-top: 8px; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
+.chips select { flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 600;
+  background: var(--chip); border: 0; }
+.chips select.aktiv { background: var(--accent); color: #fff; }
 .katgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .kat { border: 0; background: var(--chip); color: var(--text); border-radius: 12px; padding: 6px 0 4px; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; gap: 1px; font: inherit; min-width: 0; }
@@ -267,7 +270,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 
 
 <script>
 // Bei jeder Änderung an index.html hochsetzen (Datum Uhrzeit, deutsche Zeit) – wird unten auf der Seite angezeigt.
-const VERSION = "30.11.2026 00:23";  // gleichen Wert in version.json eintragen
+const VERSION = "30.11.2026 00:28";  // gleichen Wert in version.json eintragen
 const $ = s => document.querySelector(s);
 const eur = n => n == null ? "" : n.toFixed(2).replace(".", ",") + " €";
 const fmtDate = iso => { const [y, m, d] = iso.split("-"); return `${d}.${m}.`; };
@@ -338,13 +341,21 @@ function renderTabs() {
 }
 
 function renderChips() {
-  // Keine Kategorie-Filter mehr (Noah, 30.11.2026) – nur der Schalter Highlights/Alle Angebote.
-  state.kat = null;
-  $("#chips").innerHTML = NORM.length
+  // Schalter Highlights/Alle Angebote + Kategorie als Dropdown (Grobkategorien mit Anzahl)
+  const pool = filtered(state.markt, true);
+  const kats = Object.entries(DATA.gruppen || {}).map(([e, k]) => [e, k, pool.filter(a => a.gruppe === k).length]).filter(x => x[2]);
+  if (state.kat && !kats.some(x => x[1] === state.kat)) state.kat = null;
+  const toggle = NORM.length
     ? `<button class="toggle" role="switch" aria-checked="${state.modus === "alle"}">Alle Angebote<span class="sw"></span></button>` : "";
+  const sel = `<select id="kat" aria-label="Kategorie" class="${state.kat ? "aktiv" : ""}">
+      <option value="">Alle Kategorien</option>
+      ${kats.map(([e, k, n]) => `<option value="${esc(k)}"${state.kat === k ? " selected" : ""}>${e} ${esc(k)} (${n})</option>`).join("")}
+    </select>`;
+  $("#chips").innerHTML = toggle + sel;
   $("#chips").querySelectorAll(".toggle").forEach(b => b.onclick = () => {
     state.modus = state.modus === "alle" ? "hl" : "alle"; render();
   });
+  $("#kat").onchange = e => { state.kat = e.target.value || null; render(); };
 }
 
 function card(a, showMarkt, stern) {
