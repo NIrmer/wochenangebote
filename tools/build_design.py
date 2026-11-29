@@ -113,6 +113,7 @@ def dunkel(C, f): return ImageEnhance.Brightness(C).enhance(f)
 coll = ImageEnhance.Color(collage()).enhance(1.25)
 IMG = {
   "weich": jpg(coll.filter(ImageFilter.GaussianBlur(6))),
+  "roh": jpg(coll.filter(ImageFilter.GaussianBlur(3)), 55),
   "pastell": jpg(hell(coll, .45).filter(ImageFilter.GaussianBlur(6))),
   "nacht": jpg(dunkel(coll, .4).filter(ImageFilter.GaussianBlur(6))),
   "wand": jpg(produktwand()),
@@ -130,7 +131,16 @@ GLAS_DUNKEL = dict(bg="#121212", text="#fbf7f2", muted="#d4cbc0", accent="#ffb34
 H = lambda **kw: {**GLAS_HELL, **kw}
 D = lambda **kw: {**GLAS_DUNKEL, **kw}
 # (id, Name, Schema, Farben, Hintergrund-CSS, Ebene: blur = Unschärfe Hintergrund, emo/bokeh/lava = Motiv-Elemente)
+LIQ = H(text="#1a1410", muted="#3d332b", line="rgba(255,255,255,.35)", pic="rgba(255,255,255,.88)",
+        bar="rgba(255,255,255,.22)", chip="rgba(255,255,255,.22)", surface="rgba(255,255,255,.2)", surface2="rgba(255,255,255,.12)")
 NEU = [
+  # Liquid Glass: Milchglas NUR auf dem Hintergrund (Unschärfe + weißer Schleier), Karten fast klar mit Lichtkanten
+  ("liquid", "Marktcollage Liquid", "light", LIQ, f"url({IMG['roh']}) center / cover",
+   dict(blur=12, veil=.24, glass=dict(a1=.30, a2=.06, blur=1.5))),
+  ("liquid-klar", "Liquid ganz klar", "light", LIQ, f"url({IMG['roh']}) center / cover",
+   dict(blur=9, veil=.32, glass=dict(a1=.16, a2=.02, blur=0))),
+  ("liquid-nacht", "Liquid Nacht", "dark", D(surface="rgba(255,255,255,.08)", bar="rgba(20,16,14,.25)", chip="rgba(255,255,255,.1)"),
+   f"url({IMG['roh']}) center / cover", dict(blur=12, veil=-.5, glass=dict(a1=.16, a2=.03, blur=1.5))),
   ("collage", "Marktcollage weich", "light", H(), f"url({IMG['weich']}) center / cover", dict(blur=22)),
   ("collage-pastell", "Collage Pastell", "light", H(accent="#d4412a"), f"url({IMG['pastell']}) center / cover", dict(blur=18)),
   ("collage-nacht", "Collage Nacht", "dark", D(), f"url({IMG['nacht']}) center / cover", dict(blur=20)),
@@ -219,6 +229,47 @@ html[data-layer] header .meta { margin-top: 6px; }
 html[data-layer] h2 { background: var(--glass-bar); padding: 6px 12px; border-radius: 999px; -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); width: fit-content; }
 html[data-layer] :is(.subhead, footer, #hinweise, .hint) { background: var(--glass-bar); padding: 4px 10px; border-radius: 10px; width: fit-content;
   -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); color: var(--text); }
+#bgl .veil { position: absolute; inset: 0; }
+/* ===== Liquid Glass: klare Flächen, nur Lichtkanten + Glanz, kaum Unschärfe ===== */
+html[data-glass] :is(.card, .tab, .search, .chips select, .toggle, .raster) {
+  background: linear-gradient(135deg, rgba(255,255,255,var(--ga1)) 0%, rgba(255,255,255,var(--ga2)) 55%, rgba(255,255,255,calc(var(--ga1) * .6)) 100%);
+  -webkit-backdrop-filter: blur(var(--gb)) saturate(175%) brightness(1.04); backdrop-filter: blur(var(--gb)) saturate(175%) brightness(1.04);
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 1px 0 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(255,255,255,.25),
+              inset 0 0 22px rgba(255,255,255,.14), 0 12px 32px -16px rgba(40,10,0,.45); }
+html[data-glass][data-theme="liquid-nacht"] :is(.card, .tab, .search, .chips select, .toggle, .raster) {
+  border-color: rgba(255,255,255,.22); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), inset 1px 0 0 rgba(255,255,255,.18),
+  inset 0 0 22px rgba(255,255,255,.06), 0 12px 32px -16px rgba(0,0,0,.6); }
+html[data-glass] .card { overflow: visible; }
+html[data-glass] .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 70% at 0% 0%, rgba(255,255,255,.38) 0%, transparent 45%),
+              radial-gradient(80% 50% at 100% 100%, rgba(255,255,255,.16) 0%, transparent 55%); mix-blend-mode: soft-light; }
+html[data-glass] .card.normal { background: linear-gradient(135deg, rgba(255,255,255,calc(var(--ga1) * .7)), rgba(255,255,255,var(--ga2))); }
+html[data-glass] .tab[aria-pressed="true"] { background: rgba(255,255,255,.85); color: #1a1410; }
+html[data-glass][data-theme="liquid-nacht"] .tab[aria-pressed="true"] { background: rgba(255,255,255,.9); }
+html[data-glass] .pic { box-shadow: 0 4px 14px -6px rgba(0,0,0,.25); }
+html[data-glass] :is(.name, .now) { text-shadow: 0 0 14px rgba(255,255,255,.55); }
+html[data-glass] .save { color: #a8190a; text-shadow: 0 0 8px rgba(255,255,255,.8); }
+html[data-glass][data-theme="liquid-nacht"] .save { color: #ffc46b; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+html[data-glass] .was s { color: var(--muted); }
+html[data-glass][data-theme="liquid-nacht"] :is(.name, .now) { text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+/* Die klebende Leiste liegt über dem Inhalt -> leichte Unschärfe nötig, damit Reiter lesbar bleiben */
+html[data-glass] .controls { background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
+  border-bottom: 1px solid rgba(255,255,255,.5); box-shadow: inset 0 -1px 0 rgba(255,255,255,.3); }
+html[data-glass][data-theme="liquid-nacht"] .controls { background: rgba(10,8,8,.22); border-bottom-color: rgba(255,255,255,.18); }
+html[data-glass] :is(header h1, header .meta, h2, .subhead, footer, #hinweise, .hint) { background: rgba(255,255,255,.16);
+  -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid rgba(255,255,255,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+html[data-glass][data-theme="liquid-nacht"] :is(header h1, header .meta, h2, .subhead, footer, #hinweise, .hint) { background: rgba(0,0,0,.12); border-color: rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+/* ===== Querformat: Leiste als schwebendes Glas-Panel statt randlos ===== */
+@media (orientation: landscape) and (min-width: 600px) {
+  html[data-theme]:not([data-theme="aktuell"]) .controls { margin: 0 0 6px; padding: 8px 10px; border-radius: 20px; border: 1px solid var(--glass-border); }
+  html[data-glass] .controls { border: 1px solid rgba(255,255,255,.5); }
+  html[data-layer] header { padding-top: calc(12px + env(safe-area-inset-top)); }
+  html[data-layer] header .meta { margin-top: 0; }
+  .themebar { bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .themebar .name { min-width: 150px; }
+  .sharebar { bottom: calc(64px + env(safe-area-inset-bottom)) !important; }
+}
 /* Umschalter */
 .themebar { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom));
   display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; max-width: calc(100vw - 24px);
@@ -240,7 +291,8 @@ function setTheme(i) {
   i = (i + THEMES.length) %% THEMES.length;
   const [id, name, layer] = THEMES[i];
   document.documentElement.dataset.theme = id;
-  if (layer) { document.documentElement.dataset.layer = "1"; baueHintergrund(layer); } else delete document.documentElement.dataset.layer;
+  if (layer) { document.documentElement.dataset.layer = "1"; baueHintergrund(layer); }
+  else { delete document.documentElement.dataset.layer; delete document.documentElement.dataset.glass; }
   document.querySelector("#tname").innerHTML = name + `<small>Design ${i + 1} von ${THEMES.length}</small>`;
   const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
   try { localStorage.setItem("design", id); } catch {}
@@ -251,6 +303,10 @@ document.body.insertAdjacentHTML("afterbegin", `<div id="bgl" aria-hidden="true"
 function baueHintergrund(c) {  // Ebene aus Hintergrund (.b) + Emojis / Lichtpunkten / Lava-Blasen
   let r = 7; const rnd = () => (r = (r * 9301 + 49297) %% 233280) / 233280;
   let h = `<div class="b" style="filter:blur(${c.blur || 0}px) saturate(1.15)"></div>`;
+  if (c.veil) h += `<div class="veil" style="background:${c.veil > 0 ? `rgba(255,255,255,${c.veil})` : `rgba(0,0,0,${-c.veil})`}"></div>`;
+  const de = document.documentElement;
+  if (c.glass) { de.dataset.glass = "liquid"; de.style.setProperty("--ga1", c.glass.a1); de.style.setProperty("--ga2", c.glass.a2); de.style.setProperty("--gb", c.glass.blur + "px"); }
+  else delete de.dataset.glass;
   if (c.emo) {
     const emo = [...c.emo], n = c.n || 24, sp = 4;
     h += `<div class="ems" style="filter:blur(${c.emblur || 0}px)">`;
