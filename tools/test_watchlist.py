@@ -1,0 +1,77 @@
+"""
+Regressionstests für die Watchlist. Aufruf:  python3 tools/test_watchlist.py
+Jeder Fehltreffer / jeder verpasste Treffer, der korrigiert wird, bekommt hier eine Zeile – so kommt er nicht wieder.
+Format: (markt, produkt, marke, info, kategorie, erwartete Regel oder None)
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prospekt_scraper as P
+
+FAELLE = [
+    # ---- KW 49: Geräte/Gebrauchsgüter raus (Noah 29.11.2026)
+    ("LIDL", "Silit Edelstahl-Antihaft-Pfanne", "Silit", "Ø 28 cm", "Drogerie und Haushalt > Küche", None),
+    ("LIDL", "Silit Edelstahl-Wokpfanne", "Silit", "", "Drogerie und Haushalt > Küche", None),
+    ("LIDL", "Sanitas Heizkissen SHK 22", "Sanitas", "", "Drogerie und Haushalt > Gesundheit", None),
+    ("LIDL", "Sanitas Wärmeunterbett", "Sanitas", "", "Drogerie und Haushalt", None),
+    ("LIDL", "Coca-Cola Kühltonne", "Coca-Cola", "inkl. 24 Dosen", "Lebensmittel und Getränke > Getränke", None),
+    ("LIDL", "Jawhara Eau de Parfum", "", "", "Drogerie und Haushalt > Körperpflege", None),
+    ("EDEKA", "Geschenkset „Hydro Koala“", "Vandini", "Shower Gel", "Drogerie und Haushalt", None),
+    ("LIDL", "Wunderkerzen / Knallerbsen / Bodenkreisel", "Weco", "", "Saison > Silvester", None),
+    # ---- KW 49: neu rein
+    ("LIDL", "Deutsche Speisekartoffeln, vorwiegend festkochend", "", "2,5 kg", "Lebensmittel > Obst & Gemüse", "Kartoffeln"),
+    ("LIDL", "Mini Romana Salat", "", "2 Stück", "Lebensmittel > Obst & Gemüse", "Salat"),
+    ("EDEKA", "Schlemmerfilet oder Filegro", "Iglo", "versch. Sorten", "Tiefkühlkost", "Iglo Filegro"),
+    ("REWE", "Lachsfilet", "Deutsche See", "mit Haut 250-g-Schale", "Tierbedarf und Tierfutter > Marken für Tiere", "Lachs"),
+    ("LIDL", "Putenbrustfilet", "Metzgerfrisch", "", "Lebensmittel > Fleisch", "Pute"),
+    ("LIDL", "Bresso Frischkäse", "Bresso", "", "Lebensmittel > Käse", "Bresso"),
+    ("LIDL", "Stracciatella di Burrata", "Deluxe", "", "Lebensmittel > Käse", "Burrata & Stracciatella"),
+    ("REWE", "Buns »Brioche«", "Butcher's", "je 250-g-Pckg.", "Lebensmittel", "Burger Buns"),
+    ("EDEKA", "Laugen-Burger-Buns", "EDEKA Herzstücke", "4 Stück", "Brot und Backwaren", "Burger Buns"),
+    ("REWE", "Rotkohl", "", "geschnitten, je 300-g-Btl.", "Lebensmittel", "Gemüse"),
+    ("REWE", "Rosenkohl", "REWE Bio", "tiefgefroren, je 300-g-Pckg.", "Lebensmittel", "Gemüse"),
+    ("REWE", "Mini Cherry Rispentomaten", "REWE Beste Wahl", "Kl. I", "Tierbedarf und Tierfutter > Marken für Tiere", "Gemüse"),
+    ("REWE", "Cripps Pink", "Pink Lady", "Rote Tafeläpfel, Kl. I", "Lebensmittel > Marken", "Obst"),
+    ("REWE", "Helle Tafeltrauben", "", "kernlos 500-g-Schale", "Tierbedarf und Tierfutter > Marken für Tiere", "Obst"),
+    ("EDEKA", "Kaki", "", "Spanien, Stück", "Obst", "Obst"),
+    # ---- KW 49: Fehltreffer, die vorher durchgerutscht sind
+    ("EDEKA", "Diplomat Paprika", "Bauer", "55% Fett i. Tr. z. B.: 150g Frischpack", "Molkerei", None),
+    ("EDEKA", "Prodomo", "Dallmayr", "gemahlen oder ganze Bohnen, versch. Sorten 500g Packung", "Getränke", None),
+    ("EDEKA", "Feuriges Tuna-Chefbaguette", "", "Thunfisch, mit Rucola, Röstzwiebeln", "Fisch", None),
+    ("EDEKA", "Apfel-Zimt-Zauber", "", "Frischkäsezubereitung mit Apfelkompott", "Molkerei", None),
+    ("EDEKA", "Wirsing- oder Kohlroulade nach Hausfrauenart", "", "", "Fleisch und Wurst", None),
+    ("EDEKA", "Kasseler-Lachsbraten", "Bauerngut", "", "Fleisch und Wurst", None),
+    ("LIDL", "Waffel-Sandwich-Eis", "Bon Gelati", "", "Tiefkühlkost", None),
+    ("REWE", "Frucht Zwerge Erdbeere Aprikose Banane", "Danone", "", "Lebensmittel > Molkerei", None),
+    ("REWE", "Soft Cake", "Griesson", "Orange", "Lebensmittel > Süßwaren", None),
+    ("REWE", "Pfefferminze / Waldbeere", "Teekanne", "", "Lebensmittel > Tee", "Marken-Tee"),
+    ("EDEKA", "Bio Lassi Mango oder Himbeere", "EDEKA", "", "Molkerei", None),
+    ("EDEKA", "Geflügel-Broccoli-Pastete", "Müller & Müller", "", "Fleisch und Wurst", None),
+    ("EDEKA", "Mini-Hähnchen Cordon-Bleu", "", "", "Fleisch und Wurst", None),
+    ("LIDL", "Kartoffelgratin Mozzarella & Tomate", "Chef Select", "", "Lebensmittel", None),
+    ("LIDL", "Milbona 20 % Rabatt", "Milbona", "auf Milbona, z.B. Schlagsahne", "Lebensmittel > Molkerei", None),  # Preis 0
+    ("REWE", "Shot Vitamin B / Shot Ingwer", "True Fruits", "", "Lebensmittel > Getränke", None),
+    # ---- Bestand, der weiter funktionieren muss
+    ("LIDL", "Frische Hähnchen-Brustfilets", "Metzgerfrisch", "Teilstücke. 600 g", "Lebensmittel > Fleisch", "Hähnchen"),
+    ("EDEKA", "Skyr", "Arla", "Molkereiprodukt nach isländischer Tradition", "Molkerei", "Skyr"),
+    ("EDEKA", "Blütenzarte oder kernige Haferflocken", "Kölln", "500g Packung", "Lebensmittel", "Haferflocken"),
+    ("LIDL", "Frisches Rinder-Hackfleisch", "Metzgerfrisch", "Je 500 g", "Lebensmittel > Fleisch", "Rinderhack"),
+    ("LIDL", "Fairy Spülmittelkonzentrat", "Fairy", "", "Drogerie und Haushalt > Haushalt", "Drogerie & Haushalt"),
+    ("REWE", "Coca-Cola Zero Sugar / Original Taste", "Coca-Cola", "1,25 l", "Lebensmittel > Getränke", "Softdrinks & Energy"),
+    ("EDEKA", "Hähnchenbrustfilet Teilstück", "Bauerngut", "das zarteste Stück vom Hähnchen, zum Braten in der Pfanne", "Fleisch und Wurst", "Hähnchen"),
+]
+
+def main():
+    fehler = 0
+    for markt, produkt, marke, info, kat, erwartet in FAELLE:
+        preis = 0 if "Rabatt" in produkt else 1.99
+        o = {"markt": markt, "produkt": produkt, "marke": marke, "info": info, "kategorie": kat, "preis": preis}
+        hits = P.match(o)
+        ist = hits[0][0]["name"] if hits else None
+        if ist != erwartet:
+            fehler += 1
+            print(f"FEHLER  {markt:5} {produkt[:45]:45} -> {ist!s:30} erwartet {erwartet}")
+    print(f"{len(FAELLE) - fehler}/{len(FAELLE)} Watchlist-Tests ok")
+    return fehler
+
+if __name__ == "__main__":
+    raise SystemExit(1 if main() else 0)
