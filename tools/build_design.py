@@ -76,8 +76,51 @@ THEMES = [
    "radial-gradient(45% 35% at 85% 0%, rgba(255,90,54,.22) 0%, transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(90,120,255,.16) 0%, transparent 70%), #141517"),
 ]
 
+# ---------- Varianten MIT Hintergrund-Motiv (damit der Glas-Effekt sichtbar wird) ----------
+from PIL import Image, ImageFilter, ImageEnhance
+import io, glob, random
+def collage(dunkel=False):
+    random.seed(7)
+    files = sorted(glob.glob(f"{R}/img/*-p.webp")); random.shuffle(files)
+    cols, rows, t = 6, 9, 180
+    C = Image.new("RGB", (cols * t, rows * t), "white")
+    k = 0
+    for f in files:
+        if k >= cols * rows: break
+        try: im = Image.open(f).convert("RGB")
+        except Exception: continue
+        w, h = im.size; s0 = min(w, h)
+        im = im.crop(((w - s0) // 2, (h - s0) // 2, (w + s0) // 2, (h + s0) // 2)).resize((t, t))
+        C.paste(im, ((k % cols) * t, (k // cols) * t)); k += 1
+    C = C.filter(ImageFilter.GaussianBlur(2))
+    C = ImageEnhance.Color(C).enhance(1.35)
+    if dunkel: C = ImageEnhance.Brightness(C).enhance(0.45)
+    b = io.BytesIO(); C.save(b, "JPEG", quality=62)
+    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+COLL_HELL, COLL_DUNKEL = collage(), collage(True)
+
+GLAS_HELL = dict(bg="#f3efe8", text="#1d1a16", muted="#4f4840", accent="#e0481b", accent_soft="rgba(224,72,27,.16)",
+        surface="rgba(255,255,255,.52)", surface2="rgba(255,255,255,.38)", border="rgba(255,255,255,.7)", line="rgba(0,0,0,.08)",
+        chip="rgba(255,255,255,.5)", pic="rgba(255,255,255,.9)", bar="rgba(255,255,255,.45)", hl="rgba(255,255,255,.95)", shadow="rgba(0,0,0,.18)",
+        ok="#1f7a45", ok_soft="rgba(31,122,69,.15)", warn="#8a5600", warn_soft="rgba(255,190,60,.3)")
+GLAS_DUNKEL = dict(bg="#121212", text="#fbf7f2", muted="#d4cbc0", accent="#ffb347", accent_soft="rgba(255,179,71,.2)",
+        surface="rgba(20,20,22,.42)", surface2="rgba(20,20,22,.3)", border="rgba(255,255,255,.2)", line="rgba(255,255,255,.14)",
+        chip="rgba(255,255,255,.14)", pic="rgba(255,255,255,.92)", bar="rgba(15,15,17,.4)", hl="rgba(255,255,255,.22)", shadow="rgba(0,0,0,.45)",
+        ok="#7ee2a8", ok_soft="rgba(126,226,168,.16)", warn="#ffd27a", warn_soft="rgba(255,210,122,.18)")
+EMO_OBST = "🍊🥦🍋🍓🥕🍇🥑🍎🍆🫑🍌🥬🍅🍐🌽🍉🥝🍒"
+NEU = [
+  ("collage", "Marktcollage", "light", GLAS_HELL, f"url({COLL_HELL}) center / cover", "bild"),
+  ("collage-dunkel", "Collage dunkel", "dark", GLAS_DUNKEL, f"url({COLL_DUNKEL}) center / cover", "bild"),
+  ("obst", "Obst & Gemüse", "light", {**GLAS_HELL, "accent": "#d23c6a", "accent_soft": "rgba(210,60,106,.15)"},
+   "radial-gradient(60% 50% at 0% 0%, #ffe2c2 0%, transparent 60%), radial-gradient(60% 50% at 100% 100%, #d4f2d0 0%, transparent 60%), #fff6ea", "emoji"),
+  ("markise", "Markise", "light", {**GLAS_HELL, "accent": "#c4122e", "accent_soft": "rgba(196,18,46,.14)"},
+   "repeating-linear-gradient(115deg, #e8363c 0 46px, #fff6ec 46px 92px)", "streifen"),
+  ("lava", "Lava", "dark", {**GLAS_DUNKEL, "accent": "#ff8a3d"}, "#1a0f1f", "lava"),
+]
+
 css = ["/* ===== DESIGN-VORSCHLÄGE (Branch design-vorschlaege) ===== */"]
-for tid, name, scheme, v, bgimg in THEMES:
+THEMES = THEMES[:1] + NEU + THEMES[1:]
+for tid, name, scheme, v, bgimg, *_ in THEMES:
     if not v: continue
     css.append(f'''html[data-theme="{tid}"] {{ color-scheme: {scheme};
   --bg: {v["bg"]}; --surface: {v["surface"]}; --line: {v["line"]}; --text: {v["text"]}; --muted: {v["muted"]};
@@ -109,6 +152,35 @@ html[data-theme]:not([data-theme="aktuell"]) .search::placeholder { color: var(-
 html[data-theme="sunset"] .search::placeholder { color: rgba(255,255,255,.75); }
 html[data-theme="sunset"] h1 span, html[data-theme="neon"] h1 span { color: var(--accent); }
 html[data-theme="tiefsee"] .now, html[data-theme="neon"] .now { color: var(--text); }
+/* Hintergrund-Motive */
+#bgl { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; display: none; }
+html[data-layer] #bgl { display: block; }
+html[data-layer] body::before { display: none; }
+#bgl .b { position: absolute; inset: -4%; background: var(--bgimg); }
+html[data-layer="bild"] #bgl .b { filter: blur(1.5px) saturate(1.1); }
+html[data-layer="streifen"] #bgl .b { filter: blur(1px); }
+#bgl .em { position: absolute; font-size: 92px; line-height: 1; filter: saturate(1.3); }
+html:not([data-layer="emoji"]) #bgl .em { display: none; }
+#bgl .blob { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(40px); opacity: .85; mix-blend-mode: screen; }
+html:not([data-layer="lava"]) #bgl .blob { display: none; }
+#bgl .blob:nth-child(1) { background: #ff3d6e; left: -20vmax; top: -10vmax; animation: lava1 22s ease-in-out infinite alternate; }
+#bgl .blob:nth-child(2) { background: #ff9f1c; right: -25vmax; top: 20vh; animation: lava2 26s ease-in-out infinite alternate; }
+#bgl .blob:nth-child(3) { background: #7b2ff7; left: 10vw; bottom: -30vmax; animation: lava3 30s ease-in-out infinite alternate; }
+@keyframes lava1 { to { transform: translate(30vw, 40vh) scale(1.2); } }
+@keyframes lava2 { to { transform: translate(-40vw, 30vh) scale(.8); } }
+@keyframes lava3 { to { transform: translate(20vw, -50vh) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { #bgl .blob { animation: none; } }
+/* starker Milchglas-Effekt bei Motiv-Hintergründen */
+html[data-layer] :is(.card, .tab, .search, .chips select, .toggle, .raster) {
+  -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%); }
+html[data-layer] .controls { -webkit-backdrop-filter: blur(34px) saturate(190%); backdrop-filter: blur(34px) saturate(190%); }
+html[data-layer] header { text-shadow: 0 1px 12px var(--glass-hl); }
+html[data-layer] header .meta, html[data-layer] h2, html[data-layer] .subhead, html[data-layer] .hint { 
+  display: inline-block; }
+html[data-layer] header h1, html[data-layer] header .meta { background: var(--glass-bar); padding: 2px 10px; border-radius: 12px;
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); width: fit-content; }
+html[data-layer] h2 { background: var(--glass-bar); padding: 6px 12px; border-radius: 999px; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+html[data-layer] footer, html[data-layer] .wrap > section, html[data-layer] #hinweise { color: var(--text); }
 /* Umschalter */
 .themebar { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom));
   display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; max-width: calc(100vw - 24px);
@@ -122,19 +194,26 @@ html[data-theme="tiefsee"] .now, html[data-theme="neon"] .now { color: var(--tex
 .sharebar { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
 ''')
 
-names = [(t[0], t[1]) for t in THEMES]
+names = [(t[0], t[1], t[5] if len(t) > 5 else "") for t in THEMES]
 js = '''
 // ===== Design-Umschalter (nur im Branch design-vorschlaege) =====
 const THEMES = %s;
 function setTheme(i) {
   i = (i + THEMES.length) %% THEMES.length;
-  const [id, name] = THEMES[i];
+  const [id, name, layer] = THEMES[i];
   document.documentElement.dataset.theme = id;
+  if (layer) document.documentElement.dataset.layer = layer; else delete document.documentElement.dataset.layer;
   document.querySelector("#tname").innerHTML = name + `<small>Design ${i + 1} von ${THEMES.length}</small>`;
   const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
   try { localStorage.setItem("design", id); } catch {}
   window.__ti = i;
   try { history.replaceState(null, "", "?design=" + id); } catch {}  // in Vorschau-Rahmen (srcdoc) nicht erlaubt
+}
+{ // Hintergrund-Ebene: Bild/Streifen (.b), große Obst-Emojis, Lava-Blasen
+  const emo = [..."__EMO__"]; let h = '<div class="b"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div>';
+  let r = 3; const rnd = () => (r = (r * 9301 + 49297) %% 233280) / 233280;
+  for (let k = 0; k < 34; k++) h += `<span class="em" style="left:${(k %% 5) * 22 - 6 + rnd() * 12}%%;top:${Math.floor(k / 5) * 15 - 4 + rnd() * 8}%%;transform:rotate(${rnd() * 60 - 30}deg) scale(${.7 + rnd() * .8})">${emo[k %% emo.length]}</span>`;
+  document.body.insertAdjacentHTML("afterbegin", `<div id="bgl" aria-hidden="true">${h}</div>`);
 }
 document.body.insertAdjacentHTML("beforeend", `<div class="themebar" role="group" aria-label="Design wählen">
   <button class="pfeil" id="tprev" aria-label="Vorheriges Design">‹</button><button class="name" id="tname"></button>
@@ -156,6 +235,7 @@ out = out[:a] + "// (Versionsprüfung in der Vorschau aus)" + out[b:]
 out = out.replace('''    const r = await fetch("angebote.json", { cache: "no-cache" });
     DATA = await r.json();''', "    DATA = DUMMY;")
 out = out.replace("<script>", "<script>\nconst DUMMY = " + json.dumps(dd, ensure_ascii=False) + ";\n", 1)
+js = js.replace("__EMO__", EMO_OBST)
 out = out.replace("init();\n</script>", "init();\n" + js + "</script>", 1)
 assert "DATA = DUMMY;" in out
 os.makedirs(f"{R}/design", exist_ok=True)
