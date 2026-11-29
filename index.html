@@ -267,7 +267,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 
 
 <script>
 // Bei jeder Änderung an index.html hochsetzen (Datum Uhrzeit, deutsche Zeit) – wird unten auf der Seite angezeigt.
-const VERSION = "30.11.2026 00:09";  // gleichen Wert in version.json eintragen
+const VERSION = "30.11.2026 00:23";  // gleichen Wert in version.json eintragen
 const $ = s => document.querySelector(s);
 const eur = n => n == null ? "" : n.toFixed(2).replace(".", ",") + " €";
 const fmtDate = iso => { const [y, m, d] = iso.split("-"); return `${d}.${m}.`; };
@@ -338,23 +338,11 @@ function renderTabs() {
 }
 
 function renderChips() {
-  // Emoji-Leiste: ~11 Grobkategorien als Kacheln (Symbol + Anzahl), dazu der Schalter "Alle Angebote".
-  const pool = filtered(state.markt, true);
-  const kats = Object.entries(DATA.gruppen || {}).map(([e, k]) => [e, k, pool.filter(a => a.gruppe === k).length]).filter(x => x[2]);
-  if (state.kat && !kats.some(x => x[1] === state.kat)) state.kat = null;
-  const alle = NORM.length
-    ? `<button class="kat alle" data-alle="1" aria-pressed="${state.modus === "alle"}" title="Alle Angebote statt nur Highlights">
-         <span class="e">${state.modus === "alle" ? "☑" : "☐"}</span><small>Alle</small></button>` : "";
-  const aktiv = kats.find(x => x[1] === state.kat);
-  $("#chips").innerHTML = `<div class="katgrid">` +
-    kats.map(([e, k, n]) => `<button class="kat" data-k="${esc(k)}" aria-pressed="${state.kat === k}" title="${esc(k)}" aria-label="${esc(k)} (${n})">
-         <span class="e">${e}</span><small>${n}</small></button>`).join("") + alle + `</div>` +
-    (aktiv ? `<button class="katsel" data-k="">${aktiv[0]} ${esc(aktiv[1])} (${aktiv[2]}) <span aria-hidden="true">✕</span></button>`
-           : `<div class="kathint">${state.modus === "alle" ? "Alle Angebote" : "Highlights"} · Kategorie antippen zum Filtern</div>`);
-  $("#chips").querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
-    state.kat = !b.dataset.k || state.kat === b.dataset.k ? null : b.dataset.k; render();
-  });
-  $("#chips").querySelectorAll("[data-alle]").forEach(b => b.onclick = () => {
+  // Keine Kategorie-Filter mehr (Noah, 30.11.2026) – nur der Schalter Highlights/Alle Angebote.
+  state.kat = null;
+  $("#chips").innerHTML = NORM.length
+    ? `<button class="toggle" role="switch" aria-checked="${state.modus === "alle"}">Alle Angebote<span class="sw"></span></button>` : "";
+  $("#chips").querySelectorAll(".toggle").forEach(b => b.onclick = () => {
     state.modus = state.modus === "alle" ? "hl" : "alle"; render();
   });
 }
