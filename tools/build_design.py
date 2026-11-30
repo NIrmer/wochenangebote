@@ -174,6 +174,7 @@ THEMES = THEMES[:1] + NEU + THEMES[1:]
 THEMES = [t for t in THEMES if t[0] in ("aktuell", "clear", "clear-nacht")]   # Vorschau nutzt nur noch diese beiden Grundstile
 for tid, name, scheme, v, bgimg, *_ in THEMES:
     if not v: continue
+    bgimg = "none"   # Hintergrund kommt aus der Foto-Ebene
     css.append(f'''html[data-theme="{tid}"] {{ color-scheme: {scheme};
   --bg: {v["bg"]}; --surface: {v["surface"]}; --line: {v["line"]}; --text: {v["text"]}; --muted: {v["muted"]};
   --accent: {v["accent"]}; --accent-soft: {v["accent_soft"]}; --ok: {v["ok"]}; --ok-soft: {v["ok_soft"]};
@@ -362,7 +363,9 @@ FOTOS = [  # id, Name, Datei, Bildausschnitt, Fotograf, Unsplash-ID
   ("weihnachtsmarkt", "Weihnachtsmarkt Bremen", "weihnachtsmarkt.jpg", "center 70%", "Peter Schulz", "ricCG4Bvg7o"),
   ("lichterkette", "Lichterkette", "lichterkette.jpg", "center", "Jez Timms", "iRj4ZDsPZ20"),
 ]
-IMGS = {f[0]: "data:image/jpeg;base64," + base64.b64encode(open(f"{R}/design/stock/{f[2]}", "rb").read()).decode() for f in FOTOS}
+def klein(pfad, w=760, q=52):   # für die eingebettete Vorschau verkleinern (Datei muss unter ~1,5 MB bleiben)
+    im = Image.open(pfad).convert("RGB"); im.thumbnail((w, w)); return jpg(im, q)
+IMGS = {f[0]: klein(f"{R}/design/stock/{f[2]}") for f in FOTOS}
 BGS = [dict(id=i, name=n, pos=pos, credit=f"Foto: {fo} / Unsplash", link=f"https://unsplash.com/photos/{uid}",
             hell=dict(foto=i, blur=4, veil=.42), dunkel=dict(foto=i, blur=4, veil=-.58)) for i, n, _, pos, fo, uid in FOTOS]
 js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "design_vorschau.js"), encoding="utf-8").read()
