@@ -44,10 +44,10 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-header { padding: calc(20px + env(safe-area-inset-top)) 0 8px; }
+header { padding: calc(20px + env(safe-area-inset-top)) 0 8px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 h1 { font-size: 28px; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
 h1 span { color: var(--accent); }
-.meta { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.meta { color: var(--muted); font-size: 15px; font-weight: 600; margin-top: 0; font-variant-numeric: tabular-nums; }
 
 .controls {
   position: sticky; top: 0; z-index: 5; background: var(--bg);
@@ -353,7 +353,7 @@ footer, #hinweise, .hint, .subhead { color: var(--muted); }
 
 <script>
 // Bei jeder Änderung an index.html hochsetzen (Datum Uhrzeit, deutsche Zeit) – wird unten auf der Seite angezeigt.
-const VERSION = "30.11.2026 01:59";  // gleichen Wert in version.json eintragen
+const VERSION = "30.11.2026 02:30";  // gleichen Wert in version.json eintragen
 const $ = s => document.querySelector(s);
 const eur = n => n == null ? "" : n.toFixed(2).replace(".", ",") + " €";
 const fmtDate = iso => { const [y, m, d] = iso.split("-"); return `${d}.${m}.`; };
@@ -387,7 +387,9 @@ async function init() {
   try { SEL = new Set(JSON.parse(load("auswahl-" + DATA.von, "[]"))); } catch { SEL = new Set(); }
   const bekannt = new Set(ALL.map(selKey)); SEL = new Set([...SEL].filter(k => bekannt.has(k)));
   const zeitraum = DATA.von ? ` · ${fmtDate(DATA.von)}–${fmtDate(DATA.bis)}` : "";
-  $("#meta").textContent = `KW ${DATA.kw}${zeitraum} · ${HL.length} Highlights` + (NORM.length ? ` · ${ALL.length} Angebote` : "") + ` · Stand ${fmtDate(DATA.stand)}`;
+  // Nur der Zeitraum, platzsparend neben dem Titel (Noah, 30.11.2026)
+  $("#meta").textContent = DATA.von ? `${fmtDate(DATA.von)}–${fmtDate(DATA.bis)}` : `KW ${DATA.kw}`;
+  $("#meta").title = `KW ${DATA.kw} · ${HL.length} Highlights · ${ALL.length} Angebote · Stand ${fmtDate(DATA.stand)}`;
   $("#hinweise").textContent = DATA.hinweise ? "Diese Woche: " + DATA.hinweise : "";
   $("#foot").innerHTML = (DATA.quellen ? esc("Quellen: " + DATA.quellen) + "<br>" : "") + esc("Version " + VERSION + " · Daten Stand " + fmtDate(DATA.stand));
 
