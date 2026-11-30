@@ -136,7 +136,7 @@ LIQ = H(text="#1a1410", muted="#3d332b", line="rgba(255,255,255,.35)", pic="rgba
 NEU = [
   # Liquid Glass: Milchglas NUR auf dem Hintergrund (Unschärfe + weißer Schleier), Karten fast klar mit Lichtkanten
   ("liquid", "Marktcollage Liquid", "light", LIQ, f"url({IMG['roh']}) center / cover",
-   dict(blur=12, veil=.24, glass=dict(a1=.30, a2=.06, blur=1.5))),
+   dict(blur=12, veil=.24, glass=dict(a1=.07, a2=0, blur=0, sat=115, glow=.03, rim=1))),
   ("liquid-klar", "Liquid ganz klar", "light", LIQ, f"url({IMG['roh']}) center / cover",
    dict(blur=9, veil=.32, glass=dict(a1=.16, a2=.02, blur=0))),
   ("liquid-nacht", "Liquid Nacht", "dark", D(surface="rgba(255,255,255,.08)", bar="rgba(20,16,14,.25)", chip="rgba(255,255,255,.1)"),
@@ -233,10 +233,20 @@ html[data-layer] :is(.subhead, footer, #hinweise, .hint) { background: var(--gla
 /* ===== Liquid Glass: klare Flächen, nur Lichtkanten + Glanz, kaum Unschärfe ===== */
 html[data-glass] :is(.card, .tab, .search, .chips select, .toggle, .raster) {
   background: linear-gradient(135deg, rgba(255,255,255,var(--ga1)) 0%, rgba(255,255,255,var(--ga2)) 55%, rgba(255,255,255,calc(var(--ga1) * .6)) 100%);
-  -webkit-backdrop-filter: blur(var(--gb)) saturate(175%) brightness(1.04); backdrop-filter: blur(var(--gb)) saturate(175%) brightness(1.04);
+  -webkit-backdrop-filter: blur(var(--gb)) saturate(var(--gsat)); backdrop-filter: blur(var(--gb)) saturate(var(--gsat));
   border: 1px solid rgba(255,255,255,.55);
   box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 1px 0 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(255,255,255,.25),
-              inset 0 0 22px rgba(255,255,255,.14), 0 12px 32px -16px rgba(40,10,0,.45); }
+              inset 0 0 22px rgba(255,255,255,var(--gglow)), 0 12px 32px -16px rgba(40,10,0,.45); }
+/* ganz klares Glas: kein Schleier, nur Kanten – helle Lichtkante oben/links, dunkle Brechungskante unten/rechts */
+html[data-rim] :is(.card, .tab, .search, .chips select, .toggle, .raster) {
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: inset 0 2px 1px -1px rgba(255,255,255,1), inset 2px 0 1px -1px rgba(255,255,255,.7),
+              inset 0 -2px 2px -1px rgba(90,30,0,.18), inset -2px 0 2px -1px rgba(90,30,0,.12),
+              inset 0 0 0 1px rgba(255,255,255,.12), 0 14px 30px -18px rgba(40,10,0,.5); }
+html[data-rim] .card::after { background: linear-gradient(160deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 22%),
+  radial-gradient(60% 30% at 85% 100%, rgba(255,255,255,.18) 0%, transparent 70%); mix-blend-mode: normal; }
+html[data-rim] :is(.name, .now) { text-shadow: 0 1px 2px rgba(255,255,255,.45); }
+html[data-rim] .card.normal { background: transparent; }
 html[data-glass][data-theme="liquid-nacht"] :is(.card, .tab, .search, .chips select, .toggle, .raster) {
   border-color: rgba(255,255,255,.22); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), inset 1px 0 0 rgba(255,255,255,.18),
   inset 0 0 22px rgba(255,255,255,.06), 0 12px 32px -16px rgba(0,0,0,.6); }
@@ -292,7 +302,7 @@ function setTheme(i) {
   const [id, name, layer] = THEMES[i];
   document.documentElement.dataset.theme = id;
   if (layer) { document.documentElement.dataset.layer = "1"; baueHintergrund(layer); }
-  else { delete document.documentElement.dataset.layer; delete document.documentElement.dataset.glass; }
+  else { delete document.documentElement.dataset.layer; delete document.documentElement.dataset.glass; delete document.documentElement.dataset.rim; }
   document.querySelector("#tname").innerHTML = name + `<small>Design ${i + 1} von ${THEMES.length}</small>`;
   const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
   try { localStorage.setItem("design", id); } catch {}
@@ -305,8 +315,11 @@ function baueHintergrund(c) {  // Ebene aus Hintergrund (.b) + Emojis / Lichtpun
   let h = `<div class="b" style="filter:blur(${c.blur || 0}px) saturate(1.15)"></div>`;
   if (c.veil) h += `<div class="veil" style="background:${c.veil > 0 ? `rgba(255,255,255,${c.veil})` : `rgba(0,0,0,${-c.veil})`}"></div>`;
   const de = document.documentElement;
-  if (c.glass) { de.dataset.glass = "liquid"; de.style.setProperty("--ga1", c.glass.a1); de.style.setProperty("--ga2", c.glass.a2); de.style.setProperty("--gb", c.glass.blur + "px"); }
-  else delete de.dataset.glass;
+  if (c.glass) { de.dataset.glass = "liquid"; const g = c.glass;
+    de.style.setProperty("--ga1", g.a1); de.style.setProperty("--ga2", g.a2); de.style.setProperty("--gb", g.blur + "px");
+    de.style.setProperty("--gsat", (g.sat ?? 175) + "%%"); de.style.setProperty("--gglow", g.glow ?? .14);
+    if (g.rim) de.dataset.rim = "1"; else delete de.dataset.rim; }
+  else { delete de.dataset.glass; delete de.dataset.rim; }
   if (c.emo) {
     const emo = [...c.emo], n = c.n || 24, sp = 4;
     h += `<div class="ems" style="filter:blur(${c.emblur || 0}px)">`;
