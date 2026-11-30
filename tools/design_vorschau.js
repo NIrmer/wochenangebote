@@ -1,5 +1,6 @@
 // ===== Design-Vorschau: Hintergrund x Stil x Hell/Dunkel (nur im Branch design-vorschlaege) =====
 const BGS = __BGS__;
+const IMGS = __IMGS__;
 const STILE = [["karten", "Glas-Karten"], ["apple", "Apple-Regel"]];
 const ST = { bg: 0, stil: "karten", modus: "hell" };
 document.body.insertAdjacentHTML("afterbegin", `<div id="bgl" aria-hidden="true"></div>`);
@@ -19,7 +20,8 @@ document.body.insertAdjacentHTML("afterbegin", `<div id="bgl" aria-hidden="true"
 }
 function baueHintergrund(c) {
   let r = 7; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
-  let h = `<div class="b" style="background:${c.bg};filter:blur(${c.blur || 0}px) saturate(1.15)"></div>`;
+  const bg = c.foto ? `url(${IMGS[c.foto]}) ${c.pos || "center"} / cover` : c.bg;
+  let h = `<div class="b" style="background:${bg};filter:blur(${c.blur || 0}px) saturate(1.1)"></div>`;
   if (c.emo) {
     const emo = [...c.emo], n = c.n || 24, sp = 4;
     h += `<div class="ems" style="filter:blur(${c.emblur || 0}px)">`;
@@ -37,8 +39,8 @@ function zeige() {
   const de = document.documentElement, b = BGS[ST.bg];
   de.dataset.theme = ST.modus === "dunkel" ? "clear-nacht" : "clear";
   de.dataset.layer = "1"; de.dataset.clear = ST.stil; de.dataset.modus = ST.modus;
-  baueHintergrund(b[ST.modus]);
-  document.querySelector("#tname").innerHTML = b.name + `<small>Hintergrund ${ST.bg + 1} von ${BGS.length}</small>`;
+  baueHintergrund({ ...b[ST.modus], pos: b.pos });
+  document.querySelector("#tname").innerHTML = b.name + `<small>${ST.bg + 1}/${BGS.length} · ${b.credit.replace(" / Unsplash", "")}</small>`;
   document.querySelector("#tstil").textContent = STILE.find(x => x[0] === ST.stil)[1];
   document.querySelector("#tmodus").textContent = ST.modus === "dunkel" ? "☾" : "☀";
   const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = ST.modus === "dunkel" ? "#120e0c" : "#f3efe8";

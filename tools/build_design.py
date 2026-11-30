@@ -340,6 +340,8 @@ html[data-theme="clear-nacht"] .controls::before { background: linear-gradient(r
 .themebar .pfeil { font-size: 18px; padding: 4px 12px; }
 .themebar .name { min-width: 128px; text-align: center; display: flex; flex-direction: column; line-height: 1.1; }
 .themebar .name small { font-weight: 400; opacity: .7; font-size: 11px; }
+#credit { position: fixed; z-index: 29; right: 8px; bottom: calc(66px + env(safe-area-inset-bottom)); font-size: 10px; }
+#credit a { color: #fff; text-decoration: none; background: rgba(0,0,0,.35); padding: 2px 7px; border-radius: 999px; }
 .themebar .opt { background: rgba(255,255,255,.16); padding: 8px 11px; }
 .themebar .mod { font-size: 16px; padding: 6px 11px; }
 @media (max-width: 420px) { .themebar .name { min-width: 104px; } .themebar .pfeil { padding: 4px 8px; } }
@@ -348,28 +350,23 @@ html[data-theme="clear-nacht"] .controls::before { background: linear-gradient(r
 
 # ---------- Vorschau-Auswahl: 6 Hintergründe x Stil (Glas-Karten / Apple-Regel) x Hell/Dunkel ----------
 U = lambda k: f"url({IMG[k]}) center / cover"
-BGS = [
-  dict(id="collage", name="Marktcollage",
-       hell=dict(bg=U("roh"), blur=12, veil=.24), dunkel=dict(bg=U("roh"), blur=12, veil=-.55)),
-  dict(id="produkte", name="Produktwand",
-       hell=dict(bg=U("wand"), blur=10, veil=.22), dunkel=dict(bg=U("wand"), blur=10, veil=-.62)),
-  dict(id="obst", name="Obstschale",
-       hell=dict(bg="radial-gradient(70% 50% at 0% 0%, #ffd9b0 0%, transparent 60%), radial-gradient(70% 50% at 100% 100%, #ffe9a8 0%, transparent 60%), #fff4e4",
-                 emo="🍊🍎🍐🍇🍌🍓🍋🥝🍑🍒🍍🥭", size=150, n=26, emblur=11, veil=.12),
-       dunkel=dict(bg="linear-gradient(160deg, #3a1608, #241018 60%, #120a0e)", emo="🍊🍎🍐🍇🍌🍓🍋🥝🍑🍒🍍🥭", size=150, n=26, emblur=11, veil=-.35)),
-  dict(id="gemuese", name="Gemüsebeet",
-       hell=dict(bg="linear-gradient(180deg, #e3f3d6, #c8e6b5)", emo="🥦🥬🥒🫑🥕🌽🍅🧅🥔🍆", size=150, n=26, emblur=11, veil=.12),
-       dunkel=dict(bg="linear-gradient(180deg, #10241a, #0a160f)", emo="🥦🥬🥒🫑🥕🌽🍅🧅🥔🍆", size=150, n=26, emblur=11, veil=-.35)),
-  dict(id="markise", name="Markise",
-       hell=dict(bg="repeating-linear-gradient(115deg, #e8363c 0 70px, #fff6ec 70px 140px)", blur=16, veil=.2),
-       dunkel=dict(bg="repeating-linear-gradient(115deg, #b3202a 0 70px, #2a1414 70px 140px)", blur=16, veil=-.4)),
-  dict(id="lichter", name="Weihnachtsmarkt",
-       hell=dict(bg="linear-gradient(180deg, #fff3e2, #ffe4c4)", bokeh=["#ff9f43", "#ffc24b", "#ff6b4a", "#f7b267", "#e85d75"], n=40, mix="multiply", veil=0),
-       dunkel=dict(bg="radial-gradient(80% 60% at 50% 110%, #5a1f0c 0%, transparent 70%), linear-gradient(180deg, #0d1020, #1d0f14)",
-                   bokeh=["#ffcf6b", "#ff9f43", "#ffd38a", "#ff6b4a", "#f5c46e"], n=40, veil=-.3)),
+# Stockfotos von Unsplash (Unsplash-Lizenz: frei nutzbar, Nennung freiwillig) – liegen in design/stock/
+FOTOS = [  # id, Name, Datei, Bildausschnitt, Fotograf, Unsplash-ID
+  ("marktstand", "Marktstand", "marktstand.jpg", "center", "Alexander Schimmeck", "EgQFo9WzaP8"),
+  ("obstauslage", "Obstauslage", "obstauslage.jpg", "center", "Markus Winkler", "9YruHV5FqMA"),
+  ("bauernmarkt", "Bauernmarkt", "bauernmarkt.jpg", "center", "Lumin Osity", "GPxxXAbzsXU"),
+  ("gemuesestand", "Gemüsestand", "gemuesestand.jpg", "center", "Shelley Pauls", "Zaiuy5dKeCk"),
+  ("aepfel", "Äpfel & Birnen", "aepfel.jpg", "center", "Nathan Jeon", "JqSMv9pxPrE"),
+  ("bunter-markt", "Bunter Markt", "bunter-markt.jpg", "center", "Ivan Sabayuki", "2WmVYrCwEKg"),
+  ("brokkoli", "Brokkoli & Möhren", "brokkoli.jpg", "center", "Anastasiya Badun", "HRqHaLhil64"),
+  ("weihnachtsmarkt", "Weihnachtsmarkt Bremen", "weihnachtsmarkt.jpg", "center 70%", "Peter Schulz", "ricCG4Bvg7o"),
+  ("lichterkette", "Lichterkette", "lichterkette.jpg", "center", "Jez Timms", "iRj4ZDsPZ20"),
 ]
+IMGS = {f[0]: "data:image/jpeg;base64," + base64.b64encode(open(f"{R}/design/stock/{f[2]}", "rb").read()).decode() for f in FOTOS}
+BGS = [dict(id=i, name=n, pos=pos, credit=f"Foto: {fo} / Unsplash", link=f"https://unsplash.com/photos/{uid}",
+            hell=dict(foto=i, blur=4, veil=.42), dunkel=dict(foto=i, blur=4, veil=-.58)) for i, n, _, pos, fo, uid in FOTOS]
 js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "design_vorschau.js"), encoding="utf-8").read()
-js = js.replace("__BGS__", json.dumps(BGS, ensure_ascii=False))
+js = js.replace("__BGS__", json.dumps(BGS, ensure_ascii=False)).replace("__IMGS__", json.dumps(IMGS))
 
 
 out = src
