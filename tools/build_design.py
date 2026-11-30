@@ -171,6 +171,7 @@ NEU = [
 
 css = ["/* ===== DESIGN-VORSCHLÄGE (Branch design-vorschlaege) ===== */"]
 THEMES = THEMES[:1] + NEU + THEMES[1:]
+THEMES = [t for t in THEMES if t[0] in ("aktuell", "clear", "clear-nacht")]   # Vorschau nutzt nur noch diese beiden Grundstile
 for tid, name, scheme, v, bgimg, *_ in THEMES:
     if not v: continue
     css.append(f'''html[data-theme="{tid}"] {{ color-scheme: {scheme};
@@ -297,14 +298,20 @@ html.lens[data-clear] :is(.tab, .search, .chips select, .toggle, .raster), html.
   -webkit-backdrop-filter: url(#lens) !important; backdrop-filter: url(#lens) !important; }
 html[data-clear="karten"] .card.normal { box-shadow: inset 0 8px 12px -11px rgba(255,255,255,.45), inset 0 -10px 14px -12px rgba(60,20,0,.18); }
 /* Apple-Regel: Glas nur auf der Steuerungsebene, Angebote sind Inhalt -> ohne Glas, nur Bild + Text */
-html[data-clear="apple"] .card { box-shadow: none; border-radius: 0; border-bottom: 1px solid rgba(60,20,0,.12); padding-left: 4px; padding-right: 4px; }
+html[data-clear="apple"] .card, html[data-clear="apple"] .card.normal { box-shadow: none !important; background: transparent !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[data-clear="apple"] .list { gap: 4px; }
+html[data-clear="apple"] .card + .card::before { content: ""; position: absolute; left: 98px; right: 10px; top: -3px; height: 1px; background: rgba(60,20,0,.12); }
+html[data-modus="dunkel"][data-clear="apple"] .card + .card::before { background: rgba(255,255,255,.1); }
 html[data-clear="apple"] .card::after { display: none; }
-@media (orientation: landscape) and (min-width: 600px) { html[data-clear="apple"] .card { border-bottom: 0; } }
+@media (orientation: landscape) and (min-width: 600px) { html[data-clear="apple"] .card + .card::before { display: none; } }
 html[data-clear] .tab[aria-pressed="true"] { background: rgba(30,20,14,.82) !important; color: #fff !important; }
 html[data-clear] .tab[aria-pressed="true"] small { color: rgba(255,255,255,.75); }
 html[data-clear] .chips select.aktiv { background: rgba(30,20,14,.82) !important; color: #fff !important; }
 html[data-clear] :is(.name, .now) { text-shadow: none; }
 html[data-clear] .save { color: #a8190a; }
+html[data-modus="hell"] h1 span { color: #b3300c; }
+html[data-modus="dunkel"] h1 span { color: #ffb45e; }
 html[data-clear] .pic { box-shadow: 0 6px 16px -8px rgba(40,10,0,.35); }
 html[data-clear] h2 { padding-left: 0; }
 /* Leiste oben: kein Glaskasten, sondern Apples "Scroll-Kanten-Effekt" – Inhalt löst sich nach oben weich auf */
@@ -333,74 +340,37 @@ html[data-theme="clear-nacht"] .controls::before { background: linear-gradient(r
 .themebar .pfeil { font-size: 18px; padding: 4px 12px; }
 .themebar .name { min-width: 128px; text-align: center; display: flex; flex-direction: column; line-height: 1.1; }
 .themebar .name small { font-weight: 400; opacity: .7; font-size: 11px; }
+.themebar .opt { background: rgba(255,255,255,.16); padding: 8px 11px; }
+.themebar .mod { font-size: 16px; padding: 6px 11px; }
+@media (max-width: 420px) { .themebar .name { min-width: 104px; } .themebar .pfeil { padding: 4px 8px; } }
 .sharebar { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
 ''')
 
-names = [(t[0], t[1], t[5] if len(t) > 5 else None) for t in THEMES]
-js = '''
-// ===== Design-Umschalter (nur im Branch design-vorschlaege) =====
-const THEMES = %s;
-function setTheme(i) {
-  i = (i + THEMES.length) %% THEMES.length;
-  const [id, name, layer] = THEMES[i];
-  document.documentElement.dataset.theme = id;
-  if (layer) { document.documentElement.dataset.layer = "1"; baueHintergrund(layer); }
-  else { const de = document.documentElement; delete de.dataset.layer; delete de.dataset.glass; delete de.dataset.rim; delete de.dataset.clear; }
-  document.querySelector("#tname").innerHTML = name + `<small>Design ${i + 1} von ${THEMES.length}</small>`;
-  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
-  try { localStorage.setItem("design", id); } catch {}
-  window.__ti = i;
-  try { history.replaceState(null, "", "?design=" + id); } catch {}  // in Vorschau-Rahmen (srcdoc) nicht erlaubt
-}
-document.body.insertAdjacentHTML("afterbegin", `<div id="bgl" aria-hidden="true"></div>`);
-// Lensing: Verschiebungskarte = neutral (128/128) in der Mitte, Rot/Grün-Verlauf nur am Rand -> Licht wird nur am Rand gebrochen
-{ const map = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-<defs><linearGradient id="r"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>
-<linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient>
-<filter id="b"><feGaussianBlur stdDeviation="6"/></filter></defs>
-<rect width="100" height="100" fill="url(#r)"/><rect width="100" height="100" fill="url(#g)" style="mix-blend-mode:screen"/>
-<rect x="11" y="11" width="78" height="78" rx="14" fill="rgb(128,128,128)" filter="url(#b)"/></svg>`);
-  document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="lens" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-    <feImage href="data:image/svg+xml,${map}" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
-    <feDisplacementMap in="SourceGraphic" in2="map" scale=".06" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feColorMatrix in="d" type="saturate" values="1.25"/></filter></svg>`);
-  if (navigator.userAgentData?.brands?.some(b => /Chromium|Google Chrome|Edge/.test(b.brand))) document.documentElement.classList.add("lens");
-}
-function baueHintergrund(c) {  // Ebene aus Hintergrund (.b) + Emojis / Lichtpunkten / Lava-Blasen
-  let r = 7; const rnd = () => (r = (r * 9301 + 49297) %% 233280) / 233280;
-  let h = `<div class="b" style="filter:blur(${c.blur || 0}px) saturate(1.15)"></div>`;
-  if (c.veil) h += `<div class="veil" style="background:${c.veil > 0 ? `rgba(255,255,255,${c.veil})` : `rgba(0,0,0,${-c.veil})`}"></div>`;
-  const de = document.documentElement;
-  if (c.clear) de.dataset.clear = c.clear; else delete de.dataset.clear;
-  if (c.glass) { de.dataset.glass = "liquid"; const g = c.glass;
-    de.style.setProperty("--ga1", g.a1); de.style.setProperty("--ga2", g.a2); de.style.setProperty("--gb", g.blur + "px");
-    de.style.setProperty("--gsat", (g.sat ?? 175) + "%%"); de.style.setProperty("--gglow", g.glow ?? .14);
-    if (g.rim) de.dataset.rim = "1"; else delete de.dataset.rim; }
-  else { delete de.dataset.glass; delete de.dataset.rim; }
-  if (c.emo) {
-    const emo = [...c.emo], n = c.n || 24, sp = 4;
-    h += `<div class="ems" style="filter:blur(${c.emblur || 0}px)">`;
-    for (let k = 0; k < n; k++) h += `<span class="em" style="font-size:${c.size || 120}px;left:${(k %% sp) * 27 - 8 + rnd() * 14}%%;top:${Math.floor(k / sp) * (100 / Math.ceil(n / sp)) - 6 + rnd() * 8}%%;transform:rotate(${rnd() * 70 - 35}deg) scale(${.7 + rnd() * .7})">${emo[k %% emo.length]}</span>`;
-    h += `</div>`;
-  }
-  if (c.bokeh) for (let k = 0; k < (c.n || 30); k++) {
-    const s = 20 + rnd() * 120;
-    h += `<span class="bk" style="width:${s}px;height:${s}px;left:${rnd() * 100 - 5}%%;top:${rnd() * 100 - 5}%%;background:${c.bokeh[k %% c.bokeh.length]};opacity:${.25 + rnd() * .6}"></span>`;
-  }
-  if (c.lava) h += `<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>`;
-  document.querySelector("#bgl").innerHTML = h;
-}
-document.body.insertAdjacentHTML("beforeend", `<div class="themebar" role="group" aria-label="Design wählen">
-  <button class="pfeil" id="tprev" aria-label="Vorheriges Design">‹</button><button class="name" id="tname"></button>
-  <button class="pfeil" id="tnext" aria-label="Nächstes Design">›</button></div>`);
-document.querySelector("#tprev").onclick = () => setTheme(window.__ti - 1);
-document.querySelector("#tnext").onclick = () => setTheme(window.__ti + 1);
-document.querySelector("#tname").onclick = () => setTheme(window.__ti + 1);
-document.addEventListener("keydown", e => { if (e.key === "ArrowRight") setTheme(window.__ti + 1); if (e.key === "ArrowLeft") setTheme(window.__ti - 1); });
-{ let start = new URLSearchParams(location.search).get("design"); try { start = start || localStorage.getItem("design"); } catch {}
-  setTheme(Math.max(0, THEMES.findIndex(t => t[0] === start))); }
-''' % json.dumps(names, ensure_ascii=False)
+# ---------- Vorschau-Auswahl: 6 Hintergründe x Stil (Glas-Karten / Apple-Regel) x Hell/Dunkel ----------
+U = lambda k: f"url({IMG[k]}) center / cover"
+BGS = [
+  dict(id="collage", name="Marktcollage",
+       hell=dict(bg=U("roh"), blur=12, veil=.24), dunkel=dict(bg=U("roh"), blur=12, veil=-.55)),
+  dict(id="produkte", name="Produktwand",
+       hell=dict(bg=U("wand"), blur=10, veil=.22), dunkel=dict(bg=U("wand"), blur=10, veil=-.62)),
+  dict(id="obst", name="Obstschale",
+       hell=dict(bg="radial-gradient(70% 50% at 0% 0%, #ffd9b0 0%, transparent 60%), radial-gradient(70% 50% at 100% 100%, #ffe9a8 0%, transparent 60%), #fff4e4",
+                 emo="🍊🍎🍐🍇🍌🍓🍋🥝🍑🍒🍍🥭", size=150, n=26, emblur=11, veil=.12),
+       dunkel=dict(bg="linear-gradient(160deg, #3a1608, #241018 60%, #120a0e)", emo="🍊🍎🍐🍇🍌🍓🍋🥝🍑🍒🍍🥭", size=150, n=26, emblur=11, veil=-.35)),
+  dict(id="gemuese", name="Gemüsebeet",
+       hell=dict(bg="linear-gradient(180deg, #e3f3d6, #c8e6b5)", emo="🥦🥬🥒🫑🥕🌽🍅🧅🥔🍆", size=150, n=26, emblur=11, veil=.12),
+       dunkel=dict(bg="linear-gradient(180deg, #10241a, #0a160f)", emo="🥦🥬🥒🫑🥕🌽🍅🧅🥔🍆", size=150, n=26, emblur=11, veil=-.35)),
+  dict(id="markise", name="Markise",
+       hell=dict(bg="repeating-linear-gradient(115deg, #e8363c 0 70px, #fff6ec 70px 140px)", blur=16, veil=.2),
+       dunkel=dict(bg="repeating-linear-gradient(115deg, #b3202a 0 70px, #2a1414 70px 140px)", blur=16, veil=-.4)),
+  dict(id="lichter", name="Weihnachtsmarkt",
+       hell=dict(bg="linear-gradient(180deg, #fff3e2, #ffe4c4)", bokeh=["#ff9f43", "#ffc24b", "#ff6b4a", "#f7b267", "#e85d75"], n=40, mix="multiply", veil=0),
+       dunkel=dict(bg="radial-gradient(80% 60% at 50% 110%, #5a1f0c 0%, transparent 70%), linear-gradient(180deg, #0d1020, #1d0f14)",
+                   bokeh=["#ffcf6b", "#ff9f43", "#ffd38a", "#ff6b4a", "#f5c46e"], n=40, veil=-.3)),
+]
+js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "design_vorschau.js"), encoding="utf-8").read()
+js = js.replace("__BGS__", json.dumps(BGS, ensure_ascii=False))
+
 
 out = src
 out = out.replace("<title>Wochenangebote BS</title>", "<title>Design-Vorschläge</title>")
