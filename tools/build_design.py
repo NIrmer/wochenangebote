@@ -135,12 +135,13 @@ LIQ = H(text="#1a1410", muted="#3d332b", line="rgba(255,255,255,.35)", pic="rgba
         bar="rgba(255,255,255,.22)", chip="rgba(255,255,255,.22)", surface="rgba(255,255,255,.2)", surface2="rgba(255,255,255,.12)")
 NEU = [
   # Liquid Glass: Milchglas NUR auf dem Hintergrund (Unschärfe + weißer Schleier), Karten fast klar mit Lichtkanten
-  ("liquid", "Marktcollage Liquid", "light", LIQ, f"url({IMG['roh']}) center / cover",
-   dict(blur=12, veil=.24, glass=dict(a1=0, a2=0, blur=5, sat=110, glow=0, rim=1))),
-  ("liquid-klar", "Liquid ganz klar", "light", LIQ, f"url({IMG['roh']}) center / cover",
-   dict(blur=9, veil=.32, glass=dict(a1=.16, a2=.02, blur=0))),
-  ("liquid-nacht", "Liquid Nacht", "dark", D(surface="rgba(255,255,255,.08)", bar="rgba(20,16,14,.25)", chip="rgba(255,255,255,.1)"),
-   f"url({IMG['roh']}) center / cover", dict(blur=12, veil=-.5, glass=dict(a1=.16, a2=.03, blur=1.5))),
+  # Apple Liquid Glass, Variante "Clear" (WWDC25 "Meet Liquid Glass"): keine Füllung, kein Rand – sichtbar nur durch
+  # Lichtbrechung am Rand (Lensing), Glanzlicht, Tiefe und Schatten. Lesbarkeit über Abdunklungs-/Aufhellungsschicht hinter dem Glas.
+  ("clear", "Clear Glass", "light", LIQ, f"url({IMG['roh']}) center / cover", dict(blur=12, veil=.24, clear="karten")),
+  ("clear-apple", "Clear Glass nach Apple-Regel", "light", LIQ, f"url({IMG['roh']}) center / cover", dict(blur=12, veil=.24, clear="apple")),
+  ("clear-motiv", "Clear Glass, mehr Motiv", "light", LIQ, f"url({IMG['roh']}) center / cover", dict(blur=5, veil=.3, clear="karten")),
+  ("clear-nacht", "Clear Glass Nacht", "dark", D(surface="transparent", bar="transparent", chip="transparent"),
+   f"url({IMG['roh']}) center / cover", dict(blur=12, veil=-.5, clear="karten")),
   ("collage", "Marktcollage weich", "light", H(), f"url({IMG['weich']}) center / cover", dict(blur=22)),
   ("collage-pastell", "Collage Pastell", "light", H(accent="#d4412a"), f"url({IMG['pastell']}) center / cover", dict(blur=18)),
   ("collage-nacht", "Collage Nacht", "dark", D(), f"url({IMG['nacht']}) center / cover", dict(blur=20)),
@@ -279,6 +280,49 @@ html[data-glass][data-theme="liquid-nacht"] :is(header h1, header .meta, h2, .su
   .themebar .name { min-width: 150px; }
   .sharebar { bottom: calc(64px + env(safe-area-inset-bottom)) !important; }
 }
+/* ===== Apple Liquid Glass "Clear": keine Füllung, keine Kontur ===== */
+html[data-clear] :is(.card, .tab, .search, .chips select, .toggle, .raster, h2, header h1, header .meta, .subhead, footer, #hinweise, .hint) {
+  background: transparent; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Glas-Körper: Tiefe durch weiche Innenschatten (keine Linie), Glanzlicht oben links, weicher Schatten darunter */
+html[data-clear] :is(.tab, .search, .chips select, .toggle, .raster) , html[data-clear="karten"] .card {
+  box-shadow: inset 0 10px 14px -12px rgba(255,255,255,.55), inset 0 -12px 18px -14px rgba(60,20,0,.22),
+              inset 12px 0 16px -16px rgba(255,255,255,.35), inset -12px 0 16px -16px rgba(60,20,0,.12),
+              0 14px 30px -20px rgba(40,10,0,.45); }
+html[data-clear="karten"] .card::after, html[data-clear] .tab::after { content: ""; position: absolute; pointer-events: none; inset: 0; border-radius: inherit;
+  background: radial-gradient(34% 8% at 22% 2%, rgba(255,255,255,.45), transparent 100%),
+              radial-gradient(22% 6% at 84% 98.5%, rgba(255,255,255,.35), transparent 100%); filter: blur(1px); }
+html[data-clear] .tab { position: relative; }
+/* Lichtbrechung am Rand (Chrome/Edge; Safari/Firefox zeigen die Fläche ohne Brechung) */
+html.lens[data-clear] :is(.tab, .search, .chips select, .toggle, .raster), html.lens[data-clear="karten"] .card {
+  -webkit-backdrop-filter: url(#lens) !important; backdrop-filter: url(#lens) !important; }
+html[data-clear="karten"] .card.normal { box-shadow: inset 0 8px 12px -11px rgba(255,255,255,.45), inset 0 -10px 14px -12px rgba(60,20,0,.18); }
+/* Apple-Regel: Glas nur auf der Steuerungsebene, Angebote sind Inhalt -> ohne Glas, nur Bild + Text */
+html[data-clear="apple"] .card { box-shadow: none; border-radius: 0; border-bottom: 1px solid rgba(60,20,0,.12); padding-left: 4px; padding-right: 4px; }
+html[data-clear="apple"] .card::after { display: none; }
+@media (orientation: landscape) and (min-width: 600px) { html[data-clear="apple"] .card { border-bottom: 0; } }
+html[data-clear] .tab[aria-pressed="true"] { background: rgba(30,20,14,.82) !important; color: #fff !important; }
+html[data-clear] .tab[aria-pressed="true"] small { color: rgba(255,255,255,.75); }
+html[data-clear] .chips select.aktiv { background: rgba(30,20,14,.82) !important; color: #fff !important; }
+html[data-clear] :is(.name, .now) { text-shadow: none; }
+html[data-clear] .save { color: #a8190a; }
+html[data-clear] .pic { box-shadow: 0 6px 16px -8px rgba(40,10,0,.35); }
+html[data-clear] h2 { padding-left: 0; }
+/* Leiste oben: kein Glaskasten, sondern Apples "Scroll-Kanten-Effekt" – Inhalt löst sich nach oben weich auf */
+html[data-clear] .controls { background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-clear] .controls::before { content: ""; position: absolute; inset: 0 -16px -28px; z-index: -1; pointer-events: none;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent);
+  background: linear-gradient(rgba(255,240,230,.25), transparent); }
+@media (orientation: landscape) and (min-width: 600px) { html[data-clear] .controls { border: 0 !important; } html[data-clear] .controls::before { display: none; } }
+/* dunkle Variante */
+html[data-clear][data-theme="clear-nacht"] :is(.tab, .search, .chips select, .toggle, .raster), html[data-theme="clear-nacht"] .card {
+  box-shadow: inset 0 10px 14px -12px rgba(255,255,255,.28), inset 0 -12px 18px -14px rgba(0,0,0,.45),
+              inset 12px 0 16px -16px rgba(255,255,255,.18), 0 14px 30px -20px rgba(0,0,0,.7); }
+html[data-theme="clear-nacht"] .card::after, html[data-theme="clear-nacht"] .tab::after { opacity: .5; }
+html[data-theme="clear-nacht"] .tab[aria-pressed="true"] { background: rgba(255,255,255,.88) !important; color: #1a1410 !important; }
+html[data-theme="clear-nacht"] .tab[aria-pressed="true"] small { color: #5a4a40; }
+html[data-theme="clear-nacht"] .save { color: #ffc46b; }
+html[data-theme="clear-nacht"] .controls::before { background: linear-gradient(rgba(0,0,0,.25), transparent); }
 /* Umschalter */
 .themebar { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom));
   display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; max-width: calc(100vw - 24px);
@@ -301,7 +345,7 @@ function setTheme(i) {
   const [id, name, layer] = THEMES[i];
   document.documentElement.dataset.theme = id;
   if (layer) { document.documentElement.dataset.layer = "1"; baueHintergrund(layer); }
-  else { delete document.documentElement.dataset.layer; delete document.documentElement.dataset.glass; delete document.documentElement.dataset.rim; }
+  else { const de = document.documentElement; delete de.dataset.layer; delete de.dataset.glass; delete de.dataset.rim; delete de.dataset.clear; }
   document.querySelector("#tname").innerHTML = name + `<small>Design ${i + 1} von ${THEMES.length}</small>`;
   const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
   try { localStorage.setItem("design", id); } catch {}
@@ -309,11 +353,26 @@ function setTheme(i) {
   try { history.replaceState(null, "", "?design=" + id); } catch {}  // in Vorschau-Rahmen (srcdoc) nicht erlaubt
 }
 document.body.insertAdjacentHTML("afterbegin", `<div id="bgl" aria-hidden="true"></div>`);
+// Lensing: Verschiebungskarte = neutral (128/128) in der Mitte, Rot/Grün-Verlauf nur am Rand -> Licht wird nur am Rand gebrochen
+{ const map = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+<defs><linearGradient id="r"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>
+<linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient>
+<filter id="b"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<rect width="100" height="100" fill="url(#r)"/><rect width="100" height="100" fill="url(#g)" style="mix-blend-mode:screen"/>
+<rect x="11" y="11" width="78" height="78" rx="14" fill="rgb(128,128,128)" filter="url(#b)"/></svg>`);
+  document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="lens" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feImage href="data:image/svg+xml,${map}" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale=".06" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feColorMatrix in="d" type="saturate" values="1.25"/></filter></svg>`);
+  if (navigator.userAgentData?.brands?.some(b => /Chromium|Google Chrome|Edge/.test(b.brand))) document.documentElement.classList.add("lens");
+}
 function baueHintergrund(c) {  // Ebene aus Hintergrund (.b) + Emojis / Lichtpunkten / Lava-Blasen
   let r = 7; const rnd = () => (r = (r * 9301 + 49297) %% 233280) / 233280;
   let h = `<div class="b" style="filter:blur(${c.blur || 0}px) saturate(1.15)"></div>`;
   if (c.veil) h += `<div class="veil" style="background:${c.veil > 0 ? `rgba(255,255,255,${c.veil})` : `rgba(0,0,0,${-c.veil})`}"></div>`;
   const de = document.documentElement;
+  if (c.clear) de.dataset.clear = c.clear; else delete de.dataset.clear;
   if (c.glass) { de.dataset.glass = "liquid"; const g = c.glass;
     de.style.setProperty("--ga1", g.a1); de.style.setProperty("--ga2", g.a2); de.style.setProperty("--gb", g.blur + "px");
     de.style.setProperty("--gsat", (g.sat ?? 175) + "%%"); de.style.setProperty("--gglow", g.glow ?? .14);
