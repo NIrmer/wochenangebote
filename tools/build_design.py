@@ -136,7 +136,7 @@ LIQ = H(text="#1a1410", muted="#3d332b", line="rgba(255,255,255,.35)", pic="rgba
 NEU = [
   # Liquid Glass: Milchglas NUR auf dem Hintergrund (Unschärfe + weißer Schleier), Karten fast klar mit Lichtkanten
   ("liquid", "Marktcollage Liquid", "light", LIQ, f"url({IMG['roh']}) center / cover",
-   dict(blur=12, veil=.24, glass=dict(a1=.07, a2=0, blur=0, sat=115, glow=.03, rim=1))),
+   dict(blur=12, veil=.24, glass=dict(a1=0, a2=0, blur=5, sat=110, glow=0, rim=1))),
   ("liquid-klar", "Liquid ganz klar", "light", LIQ, f"url({IMG['roh']}) center / cover",
    dict(blur=9, veil=.32, glass=dict(a1=.16, a2=.02, blur=0))),
   ("liquid-nacht", "Liquid Nacht", "dark", D(surface="rgba(255,255,255,.08)", bar="rgba(20,16,14,.25)", chip="rgba(255,255,255,.1)"),
@@ -243,8 +243,7 @@ html[data-rim] :is(.card, .tab, .search, .chips select, .toggle, .raster) {
   box-shadow: inset 0 2px 1px -1px rgba(255,255,255,1), inset 2px 0 1px -1px rgba(255,255,255,.7),
               inset 0 -2px 2px -1px rgba(90,30,0,.18), inset -2px 0 2px -1px rgba(90,30,0,.12),
               inset 0 0 0 1px rgba(255,255,255,.12), 0 14px 30px -18px rgba(40,10,0,.5); }
-html[data-rim] .card::after { background: linear-gradient(160deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 22%),
-  radial-gradient(60% 30% at 85% 100%, rgba(255,255,255,.18) 0%, transparent 70%); mix-blend-mode: normal; }
+html[data-rim] .card::after { display: none; }  /* keine weiße Tönung – nur Unschärfe + Kanten */
 html[data-rim] :is(.name, .now) { text-shadow: 0 1px 2px rgba(255,255,255,.45); }
 html[data-rim] .card.normal { background: transparent; }
 html[data-glass][data-theme="liquid-nacht"] :is(.card, .tab, .search, .chips select, .toggle, .raster) {
