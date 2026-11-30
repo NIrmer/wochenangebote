@@ -344,7 +344,17 @@ html[data-theme="clear-nacht"] .controls::before { background: linear-gradient(r
 #credit { position: fixed; z-index: 29; right: 8px; bottom: calc(66px + env(safe-area-inset-bottom)); font-size: 10px; }
 #credit a { color: #fff; text-decoration: none; background: rgba(0,0,0,.35); padding: 2px 7px; border-radius: 999px; }
 .themebar .opt { background: rgba(255,255,255,.16); padding: 8px 11px; }
-.themebar .mod { font-size: 16px; padding: 6px 11px; }
+.themebar .mod { font-size: 12px; padding: 8px 11px; max-width: 128px; white-space: normal; line-height: 1.15; }
+/* Hell-Variante "Foto nur oben": Foto als Band, darunter ruhiges Papier */
+html[data-hell="band"] body { background: #f6f1ea; }
+#bgl .band { bottom: auto; height: 46vh; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+html[data-hell="band"] #bgl { background: linear-gradient(#f6f1ea, #efe7dc); }
+/* Hell-Variante "Helles Glas": Apples Variante "Regular" – Karten hell getönt, dafür sicher lesbar */
+html[data-hell="tint"][data-clear="karten"] .card, html[data-hell="tint"] :is(.tab, .search, .chips select, .toggle, .raster) {
+  background: rgba(255,255,255,.72) !important; -webkit-backdrop-filter: blur(20px) saturate(160%) !important; backdrop-filter: blur(20px) saturate(160%) !important; }
+html[data-hell="tint"][data-clear="karten"] .card.normal { background: rgba(255,255,255,.6) !important; }
+html[data-hell="tint"][data-clear="apple"] .list { background: rgba(255,255,255,.72); border-radius: 20px; padding: 6px;
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
 @media (max-width: 420px) { .themebar .name { min-width: 104px; } .themebar .pfeil { padding: 4px 8px; } }
 .sharebar { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
 ''')
