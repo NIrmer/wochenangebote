@@ -368,6 +368,30 @@ def klein(pfad, w=760, q=52):   # für die eingebettete Vorschau verkleinern (Da
 IMGS = {f[0]: klein(f"{R}/design/stock/{f[2]}") for f in FOTOS}
 BGS = [dict(id=i, name=n, pos=pos, credit=f"Foto: {fo} / Unsplash", link=f"https://unsplash.com/photos/{uid}",
             hell=dict(foto=i, blur=4, veil=.42), dunkel=dict(foto=i, blur=4, veil=-.58)) for i, n, _, pos, fo, uid in FOTOS]
+# Verläufe (reines CSS, keine Bilddatei): mehrere weiche Farbflecken übereinander ("Mesh-Verlauf")
+RG = lambda *f: ", ".join(f"radial-gradient({g} at {x}% {y}%, {c} 0%, transparent 62%)" for g, x, y, c in f)
+VERLAEUFE = [
+  ("aurora", "Aurora",
+   RG(("60% 50%", 5, 5, "#ffc6e3"), ("55% 45%", 95, 15, "#bcd0ff"), ("60% 50%", 85, 90, "#bff3dd"), ("50% 40%", 10, 95, "#e2ccff")) + ", #eef0fb",
+   RG(("60% 50%", 5, 5, "#5b2a7a"), ("55% 45%", 95, 20, "#1f3f8f"), ("60% 50%", 85, 90, "#0f5f57"), ("50% 40%", 10, 95, "#3b1f6b")) + ", #0d0b1a"),
+  ("sonnenuntergang", "Sonnenuntergang",
+   "linear-gradient(160deg, #ffb38a 0%, #ff8fa3 40%, #c99cff 75%, #a6b8ff 100%)",
+   "linear-gradient(160deg, #8a3418 0%, #7a1f4a 40%, #3e1a6b 75%, #141433 100%)"),
+  ("zitrus", "Zitrus",
+   RG(("65% 55%", 0, 0, "#fff38a"), ("60% 50%", 100, 30, "#ffc85a"), ("70% 55%", 40, 100, "#ff9e5e")) + ", #fff3d6",
+   RG(("65% 55%", 0, 0, "#6b5a0a"), ("60% 50%", 100, 30, "#7a4a0a"), ("70% 55%", 40, 100, "#7a2a10")) + ", #1a1208"),
+  ("minze", "Minze & Salbei",
+   RG(("60% 50%", 0, 10, "#c9f2dc"), ("55% 45%", 100, 20, "#f2efd0"), ("65% 55%", 70, 100, "#a9e3d2")) + ", #eaf4ec",
+   RG(("60% 50%", 0, 10, "#1d4a35"), ("55% 45%", 100, 20, "#3a3a1a"), ("65% 55%", 70, 100, "#0f4a44")) + ", #08140f"),
+  ("ozean", "Ozean",
+   RG(("60% 50%", 10, 0, "#bfe8ff"), ("60% 50%", 95, 40, "#9fd8e8"), ("70% 55%", 20, 100, "#c5d2ff")) + ", #edf5fb",
+   RG(("70% 55%", 15, 0, "#0d5c7d"), ("60% 50%", 100, 40, "#0b3d6b"), ("70% 60%", 30, 100, "#06514f")) + ", #050d16"),
+  ("beere", "Beere",
+   RG(("60% 50%", 0, 0, "#ffc2d9"), ("60% 50%", 100, 25, "#e3b5ff"), ("70% 55%", 50, 100, "#ff9ec4")) + ", #fbeef4",
+   RG(("60% 50%", 0, 0, "#6b1240"), ("60% 50%", 100, 25, "#4a1a7a"), ("70% 55%", 50, 100, "#7a0f3a")) + ", #12060d"),
+]
+BGS += [dict(id=i, name=n, pos="center", credit="Verlauf", link="",
+             hell=dict(bg=h, blur=0, veil=0), dunkel=dict(bg=d, blur=0, veil=0)) for i, n, h, d in VERLAEUFE]
 js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "design_vorschau.js"), encoding="utf-8").read()
 js = js.replace("__BGS__", json.dumps(BGS, ensure_ascii=False)).replace("__IMGS__", json.dumps(IMGS))
 
