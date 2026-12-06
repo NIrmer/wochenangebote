@@ -58,6 +58,27 @@ FAELLE = [
     ("LIDL", "Fairy Spülmittelkonzentrat", "Fairy", "", "Drogerie und Haushalt > Haushalt", "Drogerie & Haushalt"),
     ("REWE", "Coca-Cola Zero Sugar / Original Taste", "Coca-Cola", "1,25 l", "Lebensmittel > Getränke", "Softdrinks & Energy"),
     ("EDEKA", "Hähnchenbrustfilet Teilstück", "Bauerngut", "das zarteste Stück vom Hähnchen, zum Braten in der Pfanne", "Fleisch und Wurst", "Hähnchen"),
+    # ---- KW 50: Fehltreffer raus
+    ("REWE", "Big City Pizza BBQ Chicken / Die Backfrische Mozzarella", "Wagner", "tiefgefroren 440-g-Pckg.", "Lebensmittel", None),
+    ("EDEKA", "Geflügelsalami", "Gutfried", "versch. Sorten 80g Packung", "Fleisch und Wurst", None),
+    ("EDEKA", "Hähnchendöner", "", "gefüllte Teigtasche mit Hähnchenfleisch", "Brot und Backwaren", None),
+    ("EDEKA", "Lachsfilet gebraten", "", "mit Beilage und Sauce nach Wahl Portion", "Fisch", None),
+    ("LIDL", "Griechisches Natives Olivenöl Extra Chania Kreta g.g.A.", "Sansibar Deluxe", "0,5 l", "Lebensmittel", None),
+    ("LIDL", "Griechische Spinattasche", "", "Je Stück", "Lebensmittel", None),
+    ("EDEKA", "High-Protein-Linsen-, Erbsen- oder Kichererbsenwaffeln", "EDEKA Bio", "90/100g Packung", "Süßigkeiten und Snacks", None),
+    ("EDEKA", "Dinkelbrötchen Tomate-Mozzarella", "", "rustikales Dinkelbrötchen", "Brot und Backwaren", None),
+    ("LIDL", "Monster High-Puppe", "MATTEL", "Altersempfehlung: ab 4 Jahren", "Lebensmittel", None),
+    ("REWE", "Parmesan Dressing", "REWE Feine Welt", "je 200-ml-Fl.", "Lebensmittel", None),
+    ("REWE", "Tasty Bites Italian Parmesan / Tasty Bites Hungarian Paprika", "Bifi", "50-g-Btl.", "Lebensmittel", None),
+    ("EDEKA", "Edle Tropfen in Nuss", "Trumpf", "Pralinen, versch. Sorten 200g Packung", "Süßigkeiten und Snacks", None),
+    ("EDEKA", "Zwiebel- oder Griebenschmalz", "Bauerngut", "100g", "Fleisch und Wurst", None),
+    ("EDEKA", "Granatapfel-Traum", "", "Frischkäsezubereitung in Doppelrahmstufe", "Molkerei", None),
+    ("REWE", "Froop Pfirsich-Maracuja / Froop Erdbeere", "Müller", "versch. Sorten 150-g-Becher", "Lebensmittel", None),
+    # ---- KW 50: verpasste Treffer rein
+    ("LIDL", "Salat-Mix", "", "Klasse I, je 125g", "Lebensmittel > Gemüse > Salat", "Salat"),
+    ("EDEKA", "Salatmischung", "GUT&GÜNSTIG", "versch. Sorten 150g/200g Beutel", "Gemüse", "Salat"),
+    ("REWE", "Gelbfleischige Honeypomelo / Pinkfleischige Honeypomelo", "", "China Kl. I", "Lebensmittel > Obst", "Obst"),
+    ("EDEKA", "Steinpilze oder Pfifferlinge", "EDEKA Herzstücke", "handverlesen 300g Schale", "Gemüse", "Gemüse"),
 ]
 
 def main():

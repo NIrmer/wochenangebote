@@ -1645,6 +1645,136 @@
     "preis": 24.99,
     "eur_l": 2.5
    }
+  ],
+  "2026-W50": [
+   {
+    "markt": "Kaufland",
+    "marke": "Beck's",
+    "produkt": "Pils / Gold",
+    "gebinde": "20 × 0,5 l",
+    "preis": 9.99,
+    "eur_l": 1.0
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "König-Brauerei",
+    "produkt": "König Pilsener",
+    "gebinde": "20 × 0,5 l",
+    "preis": 9.99,
+    "eur_l": 1.0
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Warsteiner",
+    "produkt": "Premium Pilsener",
+    "gebinde": "20 × 0,5 l",
+    "preis": 10.99,
+    "eur_l": 1.1
+   },
+   {
+    "markt": "Netto",
+    "marke": "Bitburger",
+    "produkt": "Premium Pils / Alkoholfrei 0,0%",
+    "gebinde": "20 × 0,5 l",
+    "preis": 11.99,
+    "eur_l": 1.2
+   },
+   {
+    "markt": "Netto",
+    "marke": "Veltins",
+    "produkt": "Pilsener",
+    "gebinde": "48 × 0,33 l",
+    "preis": 20,
+    "eur_l": 1.26
+   },
+   {
+    "markt": "Netto",
+    "marke": "Budweiser Budvar",
+    "produkt": "Original Czech Imported Lager",
+    "gebinde": "20 × 0,5 l",
+    "preis": 13.99,
+    "eur_l": 1.4
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Benediktiner",
+    "produkt": "Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 13.99,
+    "eur_l": 1.4
+   },
+   {
+    "markt": "METRO",
+    "marke": "Warsteiner",
+    "produkt": "Pilsener",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.27,
+    "eur_l": 1.43
+   },
+   {
+    "markt": "METRO",
+    "marke": "Paulaner",
+    "produkt": "Münchner Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.27,
+    "eur_l": 1.43
+   },
+   {
+    "markt": "METRO",
+    "marke": "Paulaner",
+    "produkt": "Hefe-Weißbier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 15.46,
+    "eur_l": 1.55
+   },
+   {
+    "markt": "Netto",
+    "marke": "Einbecker",
+    "produkt": "Brauherren Pils",
+    "gebinde": "20 × 0,33 l",
+    "preis": 10.49,
+    "eur_l": 1.59
+   },
+   {
+    "markt": "METRO",
+    "marke": "Budweiser Budvar",
+    "produkt": "Bier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 17.84,
+    "eur_l": 1.78
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Heineken",
+    "produkt": "Original Lager",
+    "gebinde": "20 × 0,4 l",
+    "preis": 14.99,
+    "eur_l": 1.87
+   },
+   {
+    "markt": "Netto",
+    "marke": "Flensburger",
+    "produkt": "Pilsener",
+    "gebinde": "20 × 0,33 l",
+    "preis": 12.99,
+    "eur_l": 1.97
+   },
+   {
+    "markt": "METRO",
+    "marke": "Heineken",
+    "produkt": "",
+    "gebinde": "20 × 0,4 l",
+    "preis": 17.84,
+    "eur_l": 2.23
+   },
+   {
+    "markt": "Penny",
+    "marke": "Corona",
+    "produkt": "Extra",
+    "gebinde": "12 × 0,33 l",
+    "preis": 8.88,
+    "eur_l": 2.24
+   }
   ]
  }
 }

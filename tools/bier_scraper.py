@@ -84,7 +84,7 @@ EDEKA_FORMAT = """Liste von Objekten, je Bier-Angebot:
 BIER_RX = re.compile(r"\bbier|pils|pilsener|pilsner|weizen|weißbier|weissbier|radler|lager|\bhell\b|helles|urtyp|"
                      r"export|alster|bock\b|kellerbier|landbier|schwarzbier|altbier|kölsch|\bipa\b|porter|stout", re.I)
 KEIN_BIER_RX = re.compile(r"wein\b|weißwein|rotwein|sekt|prosecco|brötchen|\bbrot\b|bratwurst|senf|essig|"
-                          r"bierzelt|garnitur|krug|gläser|\bglas\b(?!.*fl)|kühlschrank|zapfanlage(?!.*fass)|\b[2-9]\d\s*%\s*vol", re.I)
+                          r"cider|bierzelt|garnitur|krug|gläser|\bglas\b(?!.*fl)|kühlschrank|zapfanlage(?!.*fass)|\b[2-9]\d\s*%\s*vol", re.I)
 
 
 # ======================= Woche =======================
@@ -109,6 +109,8 @@ def gebinde_parsen(text):
     """'20 x 0,5 / 24 x 0,33 Liter' -> [(20, 0.5), (24, 0.33)]; '0,5-L-Dose' -> [(1, 0.5)]; '4 x 355 ml' -> [(4, .355)]"""
     t = (text or "").replace("×", "x")
     t = re.sub(r"\d{1,2}\s*x\s*\d+[.,]\d+\s*=\s*\d+[.,]\d+", " ", t)   # Pfand-Rechnung "4 x 0.25 = 1.00"
+    # "2 x 24 x 0,33 Liter" (zwei Kästen) -> "48 x 0,33 Liter"
+    t = re.sub(r"\b(\d)\s*x\s*(\d{1,2})\s*x\s*(?=\d+[.,]\d+)", lambda m: f"{int(m.group(1)) * int(m.group(2))} x ", t)
     res = []
     # "20 x 0,4 / 28 x 0,25 Liter": Einheit steht nur am Ende -> Liter, wenn < 2
     for anz, menge, einheit in re.findall(r"(\d{1,2})\s*x\s*(\d+(?:[.,]\d+)?)\s*-?\s*(ml|l\b|liter|l-|)", t, re.I):
