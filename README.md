@@ -14,3 +14,34 @@ Zeigt die gefilterten Prospekt-Angebote von LIDL (Celler Str.), REWE (Wendenring
 - Daten live in **Firebase Firestore** (Collection `restaurants`, `personen`); Login mit Google, schreiben dürfen nur die in den Firestore-Regeln eingetragenen Konten.
 - `restaurants/data.json` – Startliste (wird beim ersten Login einmalig nach Firestore übernommen) und Anzeige, solange Firebase nicht erreichbar ist.
 - `restaurants/config.json` – `firebase` (Web-App-Konfiguration, öffentlich unbedenklich) und optional `google_maps_api_key` (Places API New + Maps JavaScript API, auf `wochenangebote-bs.de/*` beschränkt) für Fotos, Live-Öffnungszeiten und Google-Bewertungen.
+
+## /apple-news
+
+- `apple-news/index.html` : Apple-News-Seite (Liquid-Glass-Design, statisch, ohne Build). Lädt `apple-news.json` und zeigt immer nur den aktuellen Stand, kein Archiv.
+- `apple-news/apple-news.json` : Daten der Seite. Werden täglich um 7:20 Uhr vom geplanten Auftrag "Apple News täglich (Fokus EU/Siri AI)" komplett überschrieben.
+- Nicht von der Angebotsseite verlinkt, `noindex`.
+
+Format von `apple-news.json`:
+
+```json
+{
+  "stand": "09.12.2026, 07:25",
+  "gruppen": [
+    {
+      "titel": "EU, Siri und Apple Intelligence",
+      "leer": "Text, falls es in dieser Gruppe nichts Neues gibt",
+      "eintraege": [
+        {
+          "titel": "Schlagzeile",
+          "text": "Ein bis zwei Sätze",
+          "quelle": "Golem",
+          "url": "https://...",
+          "zeit": "09.12.2026, 08:49"
+        }
+      ]
+    }
+  ]
+}
+```
+
+Die erste Gruppe wird farblich als Fokus hervorgehoben. `leer`, `url`, `quelle` und `zeit` sind optional.

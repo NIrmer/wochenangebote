@@ -1,0 +1,52 @@
+{
+  "stand": "09.12.2026, 14:40",
+  "gruppen": [
+    {
+      "titel": "EU, Siri und Apple Intelligence",
+      "leer": "Heute keine neuen Meldungen zum EU-Streit.",
+      "eintraege": [
+        {
+          "titel": "Apple-Chef weist der EU die Schuld an fehlender Siri AI zu",
+          "text": "John Ternus bekräftigt, dass Apple die KI-Version von Siri auf iPhone und iPad in der EU nur unter seinen eigenen Datenschutzgrundsätzen einführen will. Bisher läuft Siri AI in der EU nur auf dem Mac.",
+          "quelle": "Golem",
+          "url": "https://www.golem.de/news/ki-und-datenschutz-apple-chef-weist-eu-schuld-an-fehlender-siri-ai-zu-2612-216159.html",
+          "zeit": "09.12.2026, 08:49"
+        },
+        {
+          "titel": "DMA-Streit bremst laut Bericht auch das neue Homeview aus",
+          "text": "Apple begründet die Zurückhaltung mit der Forderung der EU-Kommission, iPhone und iPad vollständig für KI-Assistenten anderer Anbieter zu öffnen. Betroffen ist demnach nicht nur Siri AI, sondern auch Apples neues Homeview. Apple spricht weiter von konstruktiven Gesprächen.",
+          "quelle": "CIO",
+          "url": "https://www.cio.de/article/4258453/apple-blockiert-siri-ai-wie-der-dma-streit-eu-iphones-ausbremst.html",
+          "zeit": "09.12.2026"
+        },
+        {
+          "titel": "Hintergrund: Siri AI fehlt in der EU seit iOS 27",
+          "text": "Apple hatte im Juni angekündigt, Siri AI wegen des DMA nicht mit iOS 27 und iPadOS 27 in der EU zu starten. Die EU-Kommission hält dagegen, Apple habe eine pauschale Ausnahme von 18 Monaten verlangt und starte freiwillig nicht.",
+          "quelle": "Apple Newsroom",
+          "url": "https://www.apple.com/newsroom/2026/06/due-to-dma-siri-ai-delayed-in-eu-for-ios-27-and-ipados-27/",
+          "zeit": "Juni 2026"
+        }
+      ]
+    },
+    {
+      "titel": "Sonstiges zu Apple",
+      "leer": "Heute keine weiteren relevanten Meldungen.",
+      "eintraege": [
+        {
+          "titel": "Apple TV Countdown, Tag 9",
+          "text": "Wicked Teil 2 kostet im Rahmen der täglichen Countdown-Aktion aktuell 4,99 Euro, in 4K mit Dolby Vision und Dolby Atmos.",
+          "quelle": "appgefahren",
+          "url": "https://www.appgefahren.de/apple-countdown-2026-alle-angebote-409274.html",
+          "zeit": "09.12.2026, 10:30"
+        },
+        {
+          "titel": "Apples Holiday-Deals laufen, vor allem in den USA",
+          "text": "AirPods Pro 3 sind 100 Dollar günstiger, das MacBook Air bis zu 400 Dollar, die Apple Watch Series 12 liegt in mehreren Varianten auf einem Allzeittief.",
+          "quelle": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/08/apple-2026-holiday-deals-now-live/",
+          "zeit": "08.12.2026"
+        }
+      ]
+    }
+  ]
+}
