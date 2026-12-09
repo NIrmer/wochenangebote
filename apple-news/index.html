@@ -133,7 +133,7 @@ function eintrag(n) {
     (n.text ? "<p>" + E(n.text) + "</p>" : "") +
     foot;
   return n.url
-    ? '<a class="card glass" href="' + E(n.url) + '" target="_blank" rel="noopener noreferrer">' + body + "</a>"
+    ? '<a class="card glass" href="' + E(n.url) + '" target="_blank" rel="noopener">' + body + "</a>"
     : '<div class="card glass">' + body + "</div>";
 }
 
