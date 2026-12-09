@@ -1,5 +1,10 @@
 {
   "stand": "09.12.2026, 14:40",
+  "status": {
+    "label": "Status",
+    "titel": "Siri AI auf iPhone und iPad in der EU",
+    "wert": "weiterhin blockiert"
+  },
   "gruppen": [
     {
       "titel": "EU, Siri und Apple Intelligence",

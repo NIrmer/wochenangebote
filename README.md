@@ -26,6 +26,11 @@ Format von `apple-news.json`:
 ```json
 {
   "stand": "09.12.2026, 07:25",
+  "status": {
+    "label": "Status",
+    "titel": "Siri AI auf iPhone und iPad in der EU",
+    "wert": "weiterhin blockiert"
+  },
   "gruppen": [
     {
       "titel": "EU, Siri und Apple Intelligence",
@@ -44,4 +49,4 @@ Format von `apple-news.json`:
 }
 ```
 
-Die erste Gruppe wird farblich als Fokus hervorgehoben. `leer`, `url`, `quelle` und `zeit` sind optional.
+Die erste Gruppe wird blau getönt, ihr erster Eintrag läuft als große Top-Kachel. Die `status`-Kachel steht ganz oben und entfällt, wenn `status` fehlt. `leer`, `url`, `quelle` und `zeit` sind optional. Hell- und Dunkelmodus folgen dem System.

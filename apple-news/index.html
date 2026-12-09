@@ -6,112 +6,103 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Apple News</title>
 <meta name="description" content="Täglich aktualisierte Apple-News mit Fokus auf EU, Siri und Apple Intelligence.">
-<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eff1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090b" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Apple News">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%8E%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root {
-  --text: #14161a; --muted: #656c78; --faint: #9aa1ad;
-  --glass: rgba(255, 255, 255, .55); --glass-strong: rgba(255, 255, 255, .74);
-  --glass-line: rgba(255, 255, 255, .8); --glass-edge: rgba(0, 0, 0, .06);
-  --shadow: 0 12px 44px rgba(20, 35, 70, .13), 0 2px 8px rgba(20, 35, 70, .05);
-  --accent: #0a84ff; --accent2: #5e5ce6;
-  --blob1: #a8c8ff; --blob2: #c9b6ff; --blob3: #9fe3e0; --blob4: #ffc9d8; --bg: #eef1f6;
-  --r: 22px;
+  --bg: #eff1f4; --fg: #15171c; --muted: #5a606b; --faint: #767c87;
+  --tile: #ffffff; --tile-line: #e3e5ea;
+  --tile-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 28px rgba(16,24,40,.06);
+  --eu-tile: #e9efff; --eu-line: #cbd9ff; --eu-label: #1c58d9; --eu-text: #4a5468;
+  --warn-tile: #fdf1e0; --warn-line: #e8c89a; --warn-label: #8a5208; --warn-dot: #d1760a;
+  --glow-a: rgba(92,124,255,.20); --glow-b: rgba(0,170,180,.14);
+  --r: 26px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #f2f4f8; --muted: #a7aeba; --faint: #6d747f;
-    --glass: rgba(32, 36, 46, .52); --glass-strong: rgba(38, 42, 54, .74);
-    --glass-line: rgba(255, 255, 255, .13); --glass-edge: rgba(255, 255, 255, .05);
-    --shadow: 0 12px 44px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .32);
-    --accent: #4aa3ff; --accent2: #8f8dff;
-    --blob1: #123a6b; --blob2: #2e2370; --blob3: #0d4a46; --blob4: #4a1b33; --bg: #0d1016;
+    --bg: #08090b; --fg: #f2f3f5; --muted: #abaeb6; --faint: #6e707a;
+    --tile: rgba(255,255,255,.05); --tile-line: rgba(255,255,255,.09);
+    --tile-shadow: none;
+    --eu-tile: rgba(90,120,255,.12); --eu-line: rgba(130,160,255,.26); --eu-label: #9ab6ff; --eu-text: #b3b9c8;
+    --warn-tile: rgba(255,159,67,.10); --warn-line: rgba(255,159,67,.3); --warn-label: #ffc48a; --warn-dot: #ff9f43;
+    --glow-a: rgba(255,122,61,.24); --glow-b: rgba(60,100,255,.22);
   }
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); overflow-x: hidden;
-  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); overflow-x: hidden;
+  font: 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
 
-/* ---------- Hintergrund ---------- */
-.bg { position: fixed; inset: -20vmax; z-index: -1; filter: blur(64px) saturate(135%); opacity: .92; pointer-events: none; }
-.bg i { position: absolute; width: 58vmax; height: 58vmax; border-radius: 50%; }
-.bg i:nth-child(1) { background: radial-gradient(circle, var(--blob1) 0, transparent 66%); left: -4vmax; top: -2vmax; animation: d1 30s ease-in-out infinite alternate; }
-.bg i:nth-child(2) { background: radial-gradient(circle, var(--blob2) 0, transparent 66%); right: -6vmax; top: 8vmax; animation: d2 36s ease-in-out infinite alternate; }
-.bg i:nth-child(3) { background: radial-gradient(circle, var(--blob3) 0, transparent 66%); left: 10vmax; bottom: -4vmax; animation: d3 33s ease-in-out infinite alternate; }
-.bg i:nth-child(4) { background: radial-gradient(circle, var(--blob4) 0, transparent 62%); right: 2vmax; bottom: 6vmax; opacity: .66; animation: d1 40s ease-in-out infinite alternate-reverse; }
-@keyframes d1 { to { transform: translate(16vmax, 11vmax) scale(1.14); } }
-@keyframes d2 { to { transform: translate(-15vmax, 16vmax) scale(.92); } }
-@keyframes d3 { to { transform: translate(11vmax, -14vmax) scale(1.1); } }
-@media (prefers-reduced-motion: reduce) { .bg i { animation: none !important; } }
+.glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.glow i { position: absolute; border-radius: 50%; display: block; }
+.glow i:nth-child(1) { top: -260px; right: -200px; width: 860px; height: 860px; background: radial-gradient(circle, var(--glow-a) 0%, transparent 70%); }
+.glow i:nth-child(2) { bottom: -300px; left: -220px; width: 740px; height: 740px; background: radial-gradient(circle, var(--glow-b) 0%, transparent 70%); }
 
-/* ---------- Liquid Glass ---------- */
-.glass {
-  position: relative; background: var(--glass);
-  -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid var(--glass-line);
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 var(--glass-edge);
+.wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px calc(44px + env(safe-area-inset-bottom)); }
+@media (min-width: 700px) { .wrap { padding: 44px 40px 48px; } }
+
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 0 6px 16px; }
+h1 { margin: 0; font-size: clamp(22px, 5.2vw, 26px); font-weight: 600; letter-spacing: -.03em; }
+.stand { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+@media (min-width: 700px) { .grid { gap: 16px; } }
+.grid + .grid { margin-top: 14px; }
+
+.tile {
+  display: block; background: var(--tile); border: 1px solid var(--tile-line);
+  border-radius: var(--r); box-shadow: var(--tile-shadow); padding: 20px;
+  transition: transform .18s cubic-bezier(.3,.7,.4,1.3), border-color .2s;
 }
-.glass::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(135deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 72%, rgba(255,255,255,.16) 100%);
-  mix-blend-mode: soft-light;
-}
-@media (prefers-color-scheme: dark) { .glass { box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.1); } }
+@media (min-width: 700px) { .tile { padding: 22px 24px; } }
+a.tile:active { transform: scale(.985); }
+@media (hover: hover) { a.tile:hover { border-color: var(--eu-label); } }
+.wide { grid-column: 1 / -1; }
+.eu { background: var(--eu-tile); border-color: var(--eu-line); }
+.eu .label { color: var(--eu-label); }
+.eu p { color: var(--eu-text); }
 
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px calc(48px + env(safe-area-inset-bottom)); }
+.label { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.label .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.tile h2 { margin: 12px 0 0; font-size: clamp(22px, 5.6vw, 31px); line-height: 1.18; font-weight: 600; letter-spacing: -.035em; text-wrap: pretty; }
+.tile h3 { margin: 10px 0 0; font-size: clamp(17px, 4.4vw, 19px); line-height: 1.28; font-weight: 600; letter-spacing: -.02em; text-wrap: pretty; }
+.tile p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 640px; }
+.hero p { font-size: 15.5px; }
 
-/* ---------- Kopf ---------- */
-header { padding: calc(26px + env(safe-area-inset-top)) 0 4px; }
-.eyebrow { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
-h1 { margin: 3px 0 0; font-size: 36px; line-height: 1.04; letter-spacing: -.035em; font-weight: 800; }
-h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.stand { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.stand b { color: var(--text); font-weight: 600; }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); flex: none; }
+.status { background: var(--warn-tile); border-color: var(--warn-line); display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.status .was { font-size: clamp(18px, 4.6vw, 25px); font-weight: 600; letter-spacing: -.025em; line-height: 1.25; margin-top: 7px; }
+.status .label { color: var(--warn-label); }
+.pill { display: inline-flex; align-items: center; gap: 10px; background: var(--warn-tile); border: 1px solid var(--warn-line); border-radius: 999px; padding: 8px 15px; font-size: 14px; font-weight: 600; color: var(--warn-label); }
+.pill span.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--warn-dot); flex: none; }
 
-/* ---------- Gruppen ---------- */
-section { margin-top: 30px; }
-h2 { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding-left: 2px; }
-section.fokus h2 { color: transparent; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; }
-.list { display: grid; gap: 10px; }
-.card { display: block; border-radius: var(--r); padding: 16px 18px; transition: transform .2s cubic-bezier(.3,.7,.4,1.3), box-shadow .2s; }
-a.card:active { transform: scale(.985); }
-@media (hover: hover) { a.card:hover { box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 1px rgba(10,132,255,.35); } }
-.card h3 { margin: 0; font-size: 17.5px; line-height: 1.3; font-weight: 650; letter-spacing: -.012em; overflow-wrap: anywhere; }
-.card p { margin: 7px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
-.foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12.5px; color: var(--faint); }
-.src { font-weight: 650; color: var(--muted); background: var(--glass-strong); border: 1px solid var(--glass-edge); border-radius: 999px; padding: 3px 9px; }
-.sep { width: 3px; height: 3px; border-radius: 50%; background: var(--faint); flex: none; }
-.arrow { margin-left: auto; opacity: .5; font-size: 15px; }
-.leer { border-radius: var(--r); padding: 16px 18px; font-size: 15px; color: var(--muted); }
-footer { margin-top: 34px; text-align: center; font-size: 12.5px; line-height: 1.6; color: var(--faint); }
+.leer { color: var(--muted); font-size: 14.5px; }
+footer { margin-top: 24px; text-align: center; font-size: 12.5px; line-height: 1.7; color: var(--faint); }
 </style>
 </head>
 <body>
-<div class="bg"><i></i><i></i><i></i><i></i></div>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">wochenangebote-bs.de</div>
-    <h1>Apple <em>News</em></h1>
-    <div class="stand glass" id="stand"><span class="dot"></span>wird geladen</div>
+    <h1>Apple News</h1>
+    <div class="stand" id="stand">wird geladen</div>
   </header>
 
   <main id="inhalt"></main>
 
   <footer>
     Täglich um 7:20 Uhr automatisch aktualisiert.<br>
-    Es werden immer nur die aktuellen News gezeigt, kein Archiv.
+    Immer nur die aktuellen News, kein Archiv.
   </footer>
 </div>
 
@@ -122,42 +113,68 @@ function host(url) {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
 }
 
-function eintrag(n) {
-  const quelle = n.quelle || host(n.url) || "";
+function meta(n) {
   const teile = [];
-  if (quelle) teile.push('<span class="src">' + E(quelle) + "</span>");
-  if (n.zeit) teile.push('<span class="sep"></span><span>' + E(n.zeit) + "</span>");
-  const foot = teile.length ? '<div class="foot">' + teile.join("") + (n.url ? '<span class="arrow">↗</span>' : "") + "</div>" : "";
-  const body =
-    "<h3>" + E(n.titel) + "</h3>" +
-    (n.text ? "<p>" + E(n.text) + "</p>" : "") +
-    foot;
+  const quelle = n.quelle || host(n.url);
+  if (quelle) teile.push(E(quelle));
+  if (n.zeit) teile.push(E(n.zeit));
+  return teile.join(" · ");
+}
+
+function kachel(n, opt) {
+  const klassen = ["tile"];
+  if (opt.eu) klassen.push("eu");
+  if (opt.hero) klassen.push("wide", "hero");
+  const titel = opt.hero ? "h2" : "h3";
+  const vorn = opt.hero ? '<span class="dot"></span>' : "";
+  const kopf = (opt.hero && opt.eu ? "EU-Streit · " : "") + meta(n);
+  const inhalt =
+    '<div class="label">' + vorn + kopf + "</div>" +
+    "<" + titel + ">" + E(n.titel) + "</" + titel + ">" +
+    (n.text ? "<p>" + E(n.text) + "</p>" : "");
   return n.url
-    ? '<a class="card glass" href="' + E(n.url) + '" target="_blank" rel="noopener">' + body + "</a>"
-    : '<div class="card glass">' + body + "</div>";
+    ? '<a class="' + klassen.join(" ") + '" href="' + E(n.url) + '" target="_blank" rel="noopener">' + inhalt + "</a>"
+    : '<div class="' + klassen.join(" ") + '">' + inhalt + "</div>";
+}
+
+function statusKachel(s) {
+  if (!s || !s.titel) return "";
+  return '<div class="tile wide status">' +
+    "<div>" +
+      '<div class="label">' + E(s.label || "Status") + "</div>" +
+      '<div class="was">' + E(s.titel) + "</div>" +
+    "</div>" +
+    (s.wert ? '<div class="pill"><span class="dot"></span>' + E(s.wert) + "</div>" : "") +
+  "</div>";
 }
 
 function zeichne(daten) {
-  document.getElementById("stand").innerHTML =
-    '<span class="dot"></span>Stand <b>' + E(daten.stand || "unbekannt") + "</b>";
+  document.getElementById("stand").textContent = daten.stand || "";
 
   const gruppen = Array.isArray(daten.gruppen) ? daten.gruppen : [];
-  document.getElementById("inhalt").innerHTML = gruppen.map((g, i) => {
+  let html = statusKachel(daten.status);
+
+  gruppen.forEach((g, gi) => {
+    const eu = gi === 0;
     const eintraege = Array.isArray(g.eintraege) ? g.eintraege : [];
-    const inhalt = eintraege.length
-      ? '<div class="list">' + eintraege.map(eintrag).join("") + "</div>"
-      : '<div class="leer glass">' + E(g.leer || "Keine neuen Meldungen.") + "</div>";
-    return '<section class="' + (i === 0 ? "fokus" : "") + '"><h2>' + E(g.titel || "News") + "</h2>" + inhalt + "</section>";
-  }).join("");
+    if (!eintraege.length) {
+      html += '<div class="grid"><div class="tile wide leer">' + E(g.leer || "Keine neuen Meldungen.") + "</div></div>";
+      return;
+    }
+    const teile = eintraege.map((n, i) => kachel(n, { eu: eu, hero: eu && i === 0 }));
+    html += '<div class="grid">' + teile.join("") + "</div>";
+  });
+
+  document.getElementById("inhalt").innerHTML = html;
 }
 
 fetch("apple-news.json?t=" + Date.now())
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(zeichne)
   .catch(() => {
-    document.getElementById("stand").innerHTML = '<span class="dot"></span>keine Daten';
+    document.getElementById("stand").textContent = "keine Daten";
     document.getElementById("inhalt").innerHTML =
-      '<section><h2>Hinweis</h2><div class="leer glass">Die News konnten nicht geladen werden. Der nächste automatische Lauf füllt die Seite wieder.</div></section>';
+      '<div class="grid"><div class="tile wide leer">Die News konnten nicht geladen werden. Der nächste automatische Lauf füllt die Seite wieder.</div></div>';
   });
 </script>
 </body>
