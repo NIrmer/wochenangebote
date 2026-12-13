@@ -1,5 +1,5 @@
 {
-  "stand": "09.12.2026, 14:40",
+  "stand": "13.12.2026, 20:31",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
@@ -11,25 +11,18 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "Apple-Chef weist der EU die Schuld an fehlender Siri AI zu",
-          "text": "John Ternus bekräftigt, dass Apple die KI-Version von Siri auf iPhone und iPad in der EU nur unter seinen eigenen Datenschutzgrundsätzen einführen will. Bisher läuft Siri AI in der EU nur auf dem Mac.",
-          "quelle": "Golem",
-          "url": "https://www.golem.de/news/ki-und-datenschutz-apple-chef-weist-eu-schuld-an-fehlender-siri-ai-zu-2612-216159.html",
-          "zeit": "09.12.2026, 08:49"
+          "titel": "iOS 27.3 wird für Montag erwartet, Siri AI bleibt in der EU außen vor",
+          "text": "Das Update soll laut Berichten am 14. Dezember erscheinen, einen Termin bestätigt hat Apple bislang nicht. Auf iPhone, iPad und Apple Watch bleibt die KI-Version von Siri in der EU gesperrt, Deutsch fehlt weiterhin als Sprache. Apple verweist auf die Vorgaben des Digital Markets Act, die EU-Kommission sieht die Entscheidung dagegen allein bei Apple.",
+          "quelle": "Borncity",
+          "url": "https://borncity.com/news/ios-27-3-apple-koennte-update-am-14-dezember-ab-19-uhr-freigeben/",
+          "zeit": "13.12.2026, 12:28"
         },
         {
-          "titel": "DMA-Streit bremst laut Bericht auch das neue Homeview aus",
-          "text": "Apple begründet die Zurückhaltung mit der Forderung der EU-Kommission, iPhone und iPad vollständig für KI-Assistenten anderer Anbieter zu öffnen. Betroffen ist demnach nicht nur Siri AI, sondern auch Apples neues Homeview. Apple spricht weiter von konstruktiven Gesprächen.",
-          "quelle": "CIO",
-          "url": "https://www.cio.de/article/4258453/apple-blockiert-siri-ai-wie-der-dma-streit-eu-iphones-ausbremst.html",
-          "zeit": "09.12.2026"
-        },
-        {
-          "titel": "Hintergrund: Siri AI fehlt in der EU seit iOS 27",
-          "text": "Apple hatte im Juni angekündigt, Siri AI wegen des DMA nicht mit iOS 27 und iPadOS 27 in der EU zu starten. Die EU-Kommission hält dagegen, Apple habe eine pauschale Ausnahme von 18 Monaten verlangt und starte freiwillig nicht.",
-          "quelle": "Apple Newsroom",
-          "url": "https://www.apple.com/newsroom/2026/06/due-to-dma-siri-ai-delayed-in-eu-for-ios-27-and-ipados-27/",
-          "zeit": "Juni 2026"
+          "titel": "Hintergrund: Apple-Chef Ternus nennt weiter keinen EU-Starttermin",
+          "text": "Ternus sagte Anfang der Woche, Apple wolle Siri AI auch europäischen Nutzern auf iPhone und iPad anbieten, arbeite aber noch an einer Lösung nach eigenen Datenschutz- und Sicherheitsmaßstäben. Die EU-Kommission erklärt, Apple habe bisher keinen DMA-konformen Vorschlag zur Interoperabilität vorgelegt, und betont, der DMA halte Apple nicht von Produktstarts in der EU ab.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/11/siri-ai-eu-apple-chef/",
+          "zeit": "11.12.2026, 11:37"
         }
       ]
     },
@@ -38,18 +31,39 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "Apple TV Countdown, Tag 9",
-          "text": "Wicked Teil 2 kostet im Rahmen der täglichen Countdown-Aktion aktuell 4,99 Euro, in 4K mit Dolby Vision und Dolby Atmos.",
-          "quelle": "appgefahren",
-          "url": "https://www.appgefahren.de/apple-countdown-2026-alle-angebote-409274.html",
-          "zeit": "09.12.2026, 10:30"
+          "titel": "Bericht: Neue iPhones, iPad und MacBooks bis Ende März",
+          "text": "Mark Gurman von Bloomberg erwartet bis März ein iPhone 18e, ein iPhone 18, ein neues Einsteiger-iPad sowie neue MacBook-Neo- und MacBook-Air-Modelle. Apple hat dazu nichts angekündigt.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/13/new-apple-products-by-march-report/",
+          "zeit": "13.12.2026, 17:24"
         },
         {
-          "titel": "Apples Holiday-Deals laufen, vor allem in den USA",
-          "text": "AirPods Pro 3 sind 100 Dollar günstiger, das MacBook Air bis zu 400 Dollar, die Apple Watch Series 12 liegt in mehreren Varianten auf einem Allzeittief.",
+          "titel": "Bericht: Alle Apple-Watch-Modelle sollen 2027 ein neues Design bekommen",
+          "text": "Laut Bloomberg sollen Series, Ultra und SE im kommenden Jahr neu gestaltet werden. Apple erwäge zudem einen grundlegenden Umbau von watchOS mit stärkerem Fokus auf Gesundheitsfunktionen, weil sich die Erwartung vieler regelmäßig genutzter Apps nicht erfüllt habe.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/13/apple-watch-alle-modelle-design/",
+          "zeit": "13.12.2026, 19:45"
+        },
+        {
+          "titel": "Bericht: iOS 28 soll das Multitasking auf dem iPhone umbauen",
+          "text": "Gurman schreibt, Apple arbeite an einem neuen Multitasking- und App-Wechsel-Konzept, das zur WWDC im Juni ein Schwerpunkt werden solle. Details nennt der Bericht nicht, profitieren würden vor allem iPhone Duo und künftige Pro-Modelle mit größeren Displays.",
           "quelle": "9to5Mac",
-          "url": "https://9to5mac.com/2026/12/08/apple-2026-holiday-deals-now-live/",
-          "zeit": "08.12.2026"
+          "url": "https://9to5mac.com/2026/12/13/ios-28-could-revamp-iphone-multitasking-per-report/",
+          "zeit": "13.12.2026, 16:25"
+        },
+        {
+          "titel": "AirPods: Apple erklärt den bewusst einfachen Equalizer",
+          "text": "Im Interview mit Engadget begründen Akustikingenieur Andy Greenwood und Produktmanager Ashish Raj Kumar die Beschränkung auf drei Regler für Bass, Mitten und Höhen. Nutzerstudien hätten gezeigt, dass die meisten Menschen eine einzige Klangeinstellung bevorzugen, zudem solle die künstlerische Absicht der Aufnahme erhalten bleiben.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/13/airpods-apple-erklaert-warum-der-neue-equalizer-so-einfach-gehalten-ist/",
+          "zeit": "13.12.2026, 18:33"
+        },
+        {
+          "titel": "Gerücht: Kein iPhone Air 3 in Apples Planung für 2028",
+          "text": "Der Leaker Fixed Focus Digital verweist auf eine Liste von Modellkennungen für 2027 und 2028, in der kein iPhone Air 3 auftaucht. Entschieden ist das nicht, Apple dürfte zunächst den Verkauf des für 2027 erwarteten iPhone Air 2 abwarten.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/13/leaker-kein-iphone-air3-planung/",
+          "zeit": "13.12.2026, 11:55"
         }
       ]
     }
