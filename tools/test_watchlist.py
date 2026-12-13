@@ -8,6 +8,23 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prospekt_scraper as P
 
 FAELLE = [
+    # ---- KW 51: verpasste Treffer
+    ("LIDL", "Brombieren", "", "Marokko/Portugal Klasse I 125 g", "Lebensmittel > Obst > Beeren > Brombeeren", "Obst"),
+    ("REWE", "Wildkräuter Salat", "REWE Beste Wahl", "Italien 125-g-Schale", "Lebensmittel", "Salat"),
+    ("EDEKA", "Rispentomaten oder XXL-Basilikum", "EDEKA Bio / EDEKA Herzstücke", "Spanien / Deutschland", "Gemüse", "Gemüse"),
+    ("EDEKA", "Feigen, frisch", "", "Brasilien, Kl. I, Stück", "Obst", "Obst"),
+    ("REWE", "Schnittlauch / Petersilie", "REWE Beste Wahl", "25-g-Pckg.", "Pflanzen > Kräuter", None),
+    # ---- KW 51: Fehltreffer
+    ("LIDL", "Monsieur Cuisine compact", "Silvercrest", "Typ SMCC 1100 A1", "Drogerie und Haushalt > Küche", None),
+    ("LIDL", "Steirisches Kürbiskernöl g.g.A.", "DELUXE", "Aus der Steiermark je 250 ml", "Lebensmittel", None),
+    ("EDEKA", "Truthahnbrust mit Paprikarand", "Müller & Müller", "100g", "Fleisch und Wurst", None),
+    ("LIDL", "Premium Prinzessbohnen", "FRESHONA", "Im Speckmantel. Tiefgefroren. 360 g", "Lebensmittel > Tiefkühl", None),
+    ("LIDL", "Birnen-Feigen-Haselnuss-Baguette", "DELUXE", "Je 400 g", "Lebensmittel > Brot", None),
+    ("LIDL", "Bitter Orange Spritz", "ALLINI", "fruchtig & spritzig 0,75 l", "Getränke", None),
+    ("REWE", "Orange / Multi-Vitamin", "Valensina", "versch. Sorten 1-l-Fl. zzgl. 0.25 Pfand", "Getränke", None),
+    ("EDEKA", "Geflügelrolle „Premium“", "GUT&GÜNSTIG", "lockerer Plunderteig", "Brot und Backwaren", None),
+    ("EDEKA", "Bagel Bengel Lachs", "", "mit Guacamole und Räucherlachs; Stück", "Brot und Backwaren", None),
+    ("EDEKA", "Seelachsfilet", "", "Aus der norwegischen See", "Fisch", None),
     # ---- KW 49: Geräte/Gebrauchsgüter raus (Noah 29.11.2026)
     ("LIDL", "Silit Edelstahl-Antihaft-Pfanne", "Silit", "Ø 28 cm", "Drogerie und Haushalt > Küche", None),
     ("LIDL", "Silit Edelstahl-Wokpfanne", "Silit", "", "Drogerie und Haushalt > Küche", None),

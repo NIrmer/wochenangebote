@@ -1775,6 +1775,360 @@
     "preis": 8.88,
     "eur_l": 2.24
    }
+  ],
+  "2026-W51": [
+   {
+    "markt": "Trinkgut",
+    "marke": "Kloster Andechs",
+    "produkt": "Bergbock Hell / Doppelbock Dunkel",
+    "gebinde": "20 × 0,5 l",
+    "preis": 9.99,
+    "eur_l": 1.0
+   },
+   {
+    "markt": "Netto",
+    "marke": "Einbecker",
+    "produkt": "Premium Pilsener / Landbier Hell",
+    "gebinde": "30 × 0,33 l",
+    "preis": 10.49,
+    "eur_l": 1.06
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Veltins",
+    "produkt": "Pilsener 20 x 0,5 l / Pilsener 24 x 0,33 l / Radler 20 x 0,5 l / Radler 24 x 0,33 l / 0,0% Alkoholfrei 20 x 0,5 l / 0,0% Alkoholfrei 24 x 0,33 l",
+    "gebinde": "20 × 0,5 l",
+    "preis": 10.79,
+    "eur_l": 1.08
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Radeberger",
+    "produkt": "Pilsner / Alkoholfrei",
+    "gebinde": "20 × 0,5 l",
+    "preis": 10.99,
+    "eur_l": 1.1
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Jever",
+    "produkt": "Pilsener / Fun Alkoholfrei",
+    "gebinde": "20 × 0,5 l",
+    "preis": 10.99,
+    "eur_l": 1.1
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Warsteiner",
+    "produkt": "Pilsener",
+    "gebinde": "20 × 0,5 l",
+    "preis": 10.99,
+    "eur_l": 1.1
+   },
+   {
+    "markt": "Netto",
+    "marke": "Krombacher",
+    "produkt": "Bier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 11.99,
+    "eur_l": 1.2
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Radeberger",
+    "produkt": "Pilsner / Pilsner Alkoholfrei",
+    "gebinde": "20 × 0,5 l",
+    "preis": 11.99,
+    "eur_l": 1.2
+   },
+   {
+    "markt": "Netto",
+    "marke": "Beck’s",
+    "produkt": "Bier",
+    "gebinde": "24 × 0,33 l",
+    "preis": 9.99,
+    "eur_l": 1.26
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Kulmbacher",
+    "produkt": "Edelherb",
+    "gebinde": "20 × 0,5 l",
+    "preis": 12.99,
+    "eur_l": 1.3
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Dithmarscher",
+    "produkt": "Urtyp",
+    "gebinde": "30 × 0,33 l",
+    "preis": 12.99,
+    "eur_l": 1.31
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Gilde",
+    "produkt": "Pilsener",
+    "gebinde": "24 × 0,33 l",
+    "preis": 10.99,
+    "eur_l": 1.39
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Franziskaner",
+    "produkt": "Premium-Weißbier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 13.99,
+    "eur_l": 1.4
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Franziskaner",
+    "produkt": "Weissbier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 13.99,
+    "eur_l": 1.4
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Maximilian",
+    "produkt": "Bayrisch Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 13.99,
+    "eur_l": 1.4
+   },
+   {
+    "markt": "Netto",
+    "marke": "Franziskaner",
+    "produkt": "Premium Hefe Weißbier Naturtrüb",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.5
+   },
+   {
+    "markt": "Netto",
+    "marke": "Spaten",
+    "produkt": "Münchner Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.5
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Paulaner",
+    "produkt": "Münchner Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.5
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Gambrinus",
+    "produkt": "Premium",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.5
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Mönchshof",
+    "produkt": "Weihnachtsbier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.5
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Tucher",
+    "produkt": "Urbräu Hell / Rotes / Helles naturtrüb",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.5
+   },
+   {
+    "markt": "METRO",
+    "marke": "Bayreuther Brauhaus",
+    "produkt": "Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 15.46,
+    "eur_l": 1.55
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Tucher",
+    "produkt": "Christkindlesmarkt Bier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 15.99,
+    "eur_l": 1.6
+   },
+   {
+    "markt": "METRO",
+    "marke": "Beck's",
+    "produkt": "Pils",
+    "gebinde": "20 × 0,5 l",
+    "preis": 16.65,
+    "eur_l": 1.66
+   },
+   {
+    "markt": "METRO",
+    "marke": "Erdinger",
+    "produkt": "Weißbier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 17.12,
+    "eur_l": 1.71
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Löwenbräu",
+    "produkt": "Original / Alkoholfrei",
+    "gebinde": "20 × 0,5 l",
+    "preis": 17.99,
+    "eur_l": 1.8
+   },
+   {
+    "markt": "Netto",
+    "marke": "Mönchshof",
+    "produkt": "Pils / Hell",
+    "gebinde": "20 × 0,33 l",
+    "preis": 11.99,
+    "eur_l": 1.82
+   },
+   {
+    "markt": "Netto",
+    "marke": "Heineken",
+    "produkt": "Premium Beer",
+    "gebinde": "20 × 0,4 l",
+    "preis": 14.99,
+    "eur_l": 1.87
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "C. & A. Veltins",
+    "produkt": "Grevensteiner",
+    "gebinde": "16 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.87
+   },
+   {
+    "markt": "Netto",
+    "marke": "Veltins",
+    "produkt": "Helles Pülleken",
+    "gebinde": "24 × 0,33 l",
+    "preis": 14.99,
+    "eur_l": 1.89
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Ayinger",
+    "produkt": "Lager Hel",
+    "gebinde": "20 × 0,5 l",
+    "preis": 18.99,
+    "eur_l": 1.9
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Chiemseer",
+    "produkt": "Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 18.99,
+    "eur_l": 1.9
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Th. König",
+    "produkt": "Zwickl",
+    "gebinde": "20 × 0,33 l",
+    "preis": 12.99,
+    "eur_l": 1.97
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Augustiner",
+    "produkt": "Lagerbier Hell / Edelstoff",
+    "gebinde": "20 × 0,5 l",
+    "preis": 19.99,
+    "eur_l": 2.0
+   },
+   {
+    "markt": "METRO",
+    "marke": "Benediktiner",
+    "produkt": "Hell oder Weissbier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 20.22,
+    "eur_l": 2.02
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Einbecker",
+    "produkt": "Winter-Bock / Null Bock / Ur-Bock hell / Ur-Bock dunkel",
+    "gebinde": "20 × 0,33 l",
+    "preis": 13.99,
+    "eur_l": 2.12
+   },
+   {
+    "markt": "METRO",
+    "marke": "Anheuser-Busch Bud",
+    "produkt": "",
+    "gebinde": "24 × 0,3 l",
+    "preis": 15.46,
+    "eur_l": 2.15
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Corona",
+    "produkt": "Extra",
+    "gebinde": "12 × 0,355 l",
+    "preis": 9.99,
+    "eur_l": 2.35
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Heineken",
+    "produkt": "0. / Heineken 0,0%",
+    "gebinde": "28 × 0,25 l",
+    "preis": 16.49,
+    "eur_l": 2.36
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Rothaus",
+    "produkt": "Tannenzäpfle Pils / Tannenzäpfle Tafelbier",
+    "gebinde": "24 × 0,33 l",
+    "preis": 18.99,
+    "eur_l": 2.4
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Bayreuther Brauhaus",
+    "produkt": "Bayreuther Hell",
+    "gebinde": "20 × 0,33 l",
+    "preis": 15.99,
+    "eur_l": 2.42
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Arcobräu",
+    "produkt": "Mooser Liesl",
+    "gebinde": "20 × 0,33 l",
+    "preis": 17.99,
+    "eur_l": 2.73
+   },
+   {
+    "markt": "METRO",
+    "marke": "Heineken",
+    "produkt": "",
+    "gebinde": "28 × 0,25 l",
+    "preis": 19.98,
+    "eur_l": 2.85
+   },
+   {
+    "markt": "METRO",
+    "marke": "Corona Extra",
+    "produkt": "Bier",
+    "gebinde": "20 × 0,355 l",
+    "preis": 22.6,
+    "eur_l": 3.18
+   }
   ]
  }
 }
