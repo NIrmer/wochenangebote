@@ -1,5 +1,5 @@
 {
-  "stand": "13.12.2026, 20:31",
+  "stand": "14.12.2026, 07:30",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
@@ -11,15 +11,8 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "iOS 27.3 wird für Montag erwartet, Siri AI bleibt in der EU außen vor",
-          "text": "Das Update soll laut Berichten am 14. Dezember erscheinen, einen Termin bestätigt hat Apple bislang nicht. Auf iPhone, iPad und Apple Watch bleibt die KI-Version von Siri in der EU gesperrt, Deutsch fehlt weiterhin als Sprache. Apple verweist auf die Vorgaben des Digital Markets Act, die EU-Kommission sieht die Entscheidung dagegen allein bei Apple.",
-          "quelle": "Borncity",
-          "url": "https://borncity.com/news/ios-27-3-apple-koennte-update-am-14-dezember-ab-19-uhr-freigeben/",
-          "zeit": "13.12.2026, 12:28"
-        },
-        {
-          "titel": "Hintergrund: Apple-Chef Ternus nennt weiter keinen EU-Starttermin",
-          "text": "Ternus sagte Anfang der Woche, Apple wolle Siri AI auch europäischen Nutzern auf iPhone und iPad anbieten, arbeite aber noch an einer Lösung nach eigenen Datenschutz- und Sicherheitsmaßstäben. Die EU-Kommission erklärt, Apple habe bisher keinen DMA-konformen Vorschlag zur Interoperabilität vorgelegt, und betont, der DMA halte Apple nicht von Produktstarts in der EU ab.",
+          "titel": "Hintergrund: Im Streit um Siri AI in der EU bewegt sich weiter nichts",
+          "text": "In den vergangenen 24 Stunden gab es keine neue Meldung zum Verfahren. Zuletzt bekräftigte Apple-Chef John Ternus bei der Eröffnung des Berliner Developer Centers, Apple wolle Siri AI auch europäischen Nutzern anbieten, arbeite aber noch an einer Lösung nach eigenen Datenschutz- und Sicherheitsmaßstäben; einen Termin nannte er nicht. Apple verweist auf die Vorgaben des Digital Markets Act zur Gleichbehandlung konkurrierender KI-Assistenten, die EU-Kommission hält dagegen, der DMA halte Apple nicht von Produktstarts in der EU ab. Auf Mac und Vision Pro ist Siri AI in der EU bereits nutzbar, weil diese Plattformen nicht unter dieselben Gatekeeper-Pflichten fallen.",
           "quelle": "Macerkopf",
           "url": "https://www.macerkopf.de/2026/12/11/siri-ai-eu-apple-chef/",
           "zeit": "11.12.2026, 11:37"
@@ -31,39 +24,46 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "Bericht: Neue iPhones, iPad und MacBooks bis Ende März",
-          "text": "Mark Gurman von Bloomberg erwartet bis März ein iPhone 18e, ein iPhone 18, ein neues Einsteiger-iPad sowie neue MacBook-Neo- und MacBook-Air-Modelle. Apple hat dazu nichts angekündigt.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/13/new-apple-products-by-march-report/",
-          "zeit": "13.12.2026, 17:24"
+          "titel": "Bericht: Sechs iPhones und die erste smarte Brille für 2027",
+          "text": "Zum 20. Jahrestag des iPhone erwartet Mark Gurman von Bloomberg die bislang größte Produktwelle in Apples Geschichte, darunter iPhone 18 und 18e, später iPhone Air 2 sowie im Herbst iPhone 20 Pro, 20 Pro Max und iPhone Duo 2. Zur WWDC 2027 könnte zudem Apples erste smarte Brille folgen. Bestätigt sind weder Geräte noch Namen oder Termine.",
+          "quelle": "Apfeltalk",
+          "url": "https://www.apfeltalk.de/magazin/news/apple-koennte-2027-besonders-viele-iphones-und-eine-smarte-brille-vorstellen/",
+          "zeit": "14.12.2026, 00:00"
         },
         {
-          "titel": "Bericht: Alle Apple-Watch-Modelle sollen 2027 ein neues Design bekommen",
-          "text": "Laut Bloomberg sollen Series, Ultra und SE im kommenden Jahr neu gestaltet werden. Apple erwäge zudem einen grundlegenden Umbau von watchOS mit stärkerem Fokus auf Gesundheitsfunktionen, weil sich die Erwartung vieler regelmäßig genutzter Apps nicht erfüllt habe.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/13/apple-watch-alle-modelle-design/",
-          "zeit": "13.12.2026, 19:45"
+          "titel": "Bericht: Private Cloud Compute soll ab 2027 auf M5 Ultra umsteigen",
+          "text": "Die heutigen Server für Apples KI-Cloud laufen mit M2 Ultra und sollen laut Gurman ab 2027 durch M5-Ultra-Chips ersetzt werden, 2029 dann durch M7 Ultra. Über Private Cloud Compute laufen unter anderem Anfragen zur Bilderstellung und Bildbearbeitung.",
+          "quelle": "Apfeltalk",
+          "url": "https://www.apfeltalk.de/magazin/news/apple-will-continue-to-upgrade-private-cloud-compute-through-2027/",
+          "zeit": "13.12.2026, 23:00"
+        },
+        {
+          "titel": "Bericht: Neue MacBook Neo, Air und Pro im kommenden Jahr",
+          "text": "Gurman erwartet ein MacBook Neo mit A19-Pro-Chip und 12 GB Arbeitsspeicher, ein MacBook Air mit M6 sowie ein 14-Zoll-MacBook-Pro mit M7. Die stärkeren Pro-Modelle sollen M7 Pro und M7 Max bekommen, die M6-Generation überspringt Apple dem Bericht zufolge bei diesen Chips.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/13/new-macs-next-year-report/",
+          "zeit": "13.12.2026, 17:50"
         },
         {
           "titel": "Bericht: iOS 28 soll das Multitasking auf dem iPhone umbauen",
-          "text": "Gurman schreibt, Apple arbeite an einem neuen Multitasking- und App-Wechsel-Konzept, das zur WWDC im Juni ein Schwerpunkt werden solle. Details nennt der Bericht nicht, profitieren würden vor allem iPhone Duo und künftige Pro-Modelle mit größeren Displays.",
+          "text": "Apple arbeitet laut Gurman an einem neuen Konzept für Multitasking und App-Wechsel, das zur WWDC im Juni ein Schwerpunkt werden soll. Profitieren dürften vor allem iPhone Duo und künftige Pro-Modelle mit größeren Displays, Details nennt der Bericht nicht.",
           "quelle": "9to5Mac",
           "url": "https://9to5mac.com/2026/12/13/ios-28-could-revamp-iphone-multitasking-per-report/",
           "zeit": "13.12.2026, 16:25"
         },
         {
-          "titel": "AirPods: Apple erklärt den bewusst einfachen Equalizer",
-          "text": "Im Interview mit Engadget begründen Akustikingenieur Andy Greenwood und Produktmanager Ashish Raj Kumar die Beschränkung auf drei Regler für Bass, Mitten und Höhen. Nutzerstudien hätten gezeigt, dass die meisten Menschen eine einzige Klangeinstellung bevorzugen, zudem solle die künstlerische Absicht der Aufnahme erhalten bleiben.",
+          "titel": "Bericht: Alle Apple-Watch-Modelle sollen 2027 neu gestaltet werden",
+          "text": "Series, Ultra und SE stehen laut Bloomberg im kommenden Jahr vor einem Redesign. Zusätzlich erwäge Apple einen grundlegenden Umbau von watchOS mit stärkerem Fokus auf Gesundheitsfunktionen, weil sich die Hoffnung auf viele regelmäßig genutzte Apps nicht erfüllt habe.",
           "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/13/airpods-apple-erklaert-warum-der-neue-equalizer-so-einfach-gehalten-ist/",
-          "zeit": "13.12.2026, 18:33"
+          "url": "https://www.macerkopf.de/2026/12/13/apple-watch-alle-modelle-design/",
+          "zeit": "13.12.2026, 19:45"
         },
         {
-          "titel": "Gerücht: Kein iPhone Air 3 in Apples Planung für 2028",
-          "text": "Der Leaker Fixed Focus Digital verweist auf eine Liste von Modellkennungen für 2027 und 2028, in der kein iPhone Air 3 auftaucht. Entschieden ist das nicht, Apple dürfte zunächst den Verkauf des für 2027 erwarteten iPhone Air 2 abwarten.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/13/leaker-kein-iphone-air3-planung/",
-          "zeit": "13.12.2026, 11:55"
+          "titel": "Ehemalige Apple-Beschäftigte planen Reparaturwerkstatt in Baltimore",
+          "text": "Sieben frühere Mitarbeitende des gewerkschaftlich organisierten Apple Stores in Towson wollen Anfang 2027 die von Beschäftigten geführte Werkstatt ACORE eröffnen. Geplant sind zunächst Reparaturen an iPhones und MacBooks außerhalb der Garantie sowie der Verkauf von Zubehör.",
+          "quelle": "Apfeltalk",
+          "url": "https://www.apfeltalk.de/magazin/news/ehemalige-apple-beschaeftigte-planen-gemeinschaftliche-reparaturwerkstatt/",
+          "zeit": "13.12.2026, 19:00"
         }
       ]
     }
