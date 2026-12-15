@@ -1,5 +1,5 @@
 {
-  "stand": "14.12.2026, 07:30",
+  "stand": "15.12.2026, 07:23",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
@@ -11,11 +11,25 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "Hintergrund: Im Streit um Siri AI in der EU bewegt sich weiter nichts",
-          "text": "In den vergangenen 24 Stunden gab es keine neue Meldung zum Verfahren. Zuletzt bekräftigte Apple-Chef John Ternus bei der Eröffnung des Berliner Developer Centers, Apple wolle Siri AI auch europäischen Nutzern anbieten, arbeite aber noch an einer Lösung nach eigenen Datenschutz- und Sicherheitsmaßstäben; einen Termin nannte er nicht. Apple verweist auf die Vorgaben des Digital Markets Act zur Gleichbehandlung konkurrierender KI-Assistenten, die EU-Kommission hält dagegen, der DMA halte Apple nicht von Produktstarts in der EU ab. Auf Mac und Vision Pro ist Siri AI in der EU bereits nutzbar, weil diese Plattformen nicht unter dieselben Gatekeeper-Pflichten fallen.",
+          "titel": "iOS 27.3 ist da, Siri AI fehlt auf EU-iPhones weiterhin",
+          "text": "Apple hat am Montag iOS 27.3, iPadOS 27.3 und macOS 27.3 veröffentlicht. Laut Apples Release Notes bleibt Siri AI auf iPhone und iPad in der EU weiterhin gesperrt, ebenso auf iPad und Apple Watch, die ein gekoppeltes iPhone mit Siri AI benötigen. Auf Mac und Vision Pro lässt sich Siri AI in der EU dagegen nutzen, sofern eine unterstützte Sprache eingestellt ist.",
+          "quelle": "Mac Life",
+          "url": "https://www.maclife.de/news/apple-veroeffentlicht-ios-273-macos-273-siri-ai-fehlt-eu-iphones-weiterhin-mac-life-100128046.html",
+          "zeit": "14.12.2026, 19:39"
+        },
+        {
+          "titel": "Apple zeigt zehn Siri-AI-Beispiele, Europa bleibt außen vor",
+          "text": "Zum Update hat Apple zehn Anwendungsbeispiele für das erweiterte Siri AI veröffentlicht, von der Mail-Sortierung bis zum Auslesen von Terminen aus einem fotografierten Plan. In der EU ist davon auf iOS, iPadOS, watchOS und tvOS nichts nutzbar, Deutsch fehlt weiterhin als unterstützte Sprache. Neu dazu kommen Traditionelles Chinesisch, Norwegisch, Türkisch und Vietnamesisch.",
           "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/11/siri-ai-eu-apple-chef/",
-          "zeit": "11.12.2026, 11:37"
+          "url": "https://www.macerkopf.de/2026/12/14/ios27-apple-tipps-nutzung-siri/",
+          "zeit": "14.12.2026, 22:11"
+        },
+        {
+          "titel": "Neue App-Ersetzung könnte EU-Browseranbietern helfen",
+          "text": "Mit iOS 27.2 hat Apple eine App Replacement genannte Funktion eingeführt, mit der Entwickler bestehende Nutzer samt Daten, Einstellungen und Platz auf dem Homescreen auf eine neue App umziehen können. Weil Apple Browser mit alternativer Engine nur in einer separaten EU-App erlaubt, könnte das Mozilla und anderen den Wechsel erleichtern. Im November hatte ein Bündnis um Mozilla, Shopify und Ecosia die EU-Kommission aufgefordert, gegen Apples Browserregeln vorzugehen.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/14/apple-app-replacement-feature/",
+          "zeit": "15.12.2026, 00:33"
         }
       ]
     },
@@ -24,46 +38,46 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "Bericht: Sechs iPhones und die erste smarte Brille für 2027",
-          "text": "Zum 20. Jahrestag des iPhone erwartet Mark Gurman von Bloomberg die bislang größte Produktwelle in Apples Geschichte, darunter iPhone 18 und 18e, später iPhone Air 2 sowie im Herbst iPhone 20 Pro, 20 Pro Max und iPhone Duo 2. Zur WWDC 2027 könnte zudem Apples erste smarte Brille folgen. Bestätigt sind weder Geräte noch Namen oder Termine.",
-          "quelle": "Apfeltalk",
-          "url": "https://www.apfeltalk.de/magazin/news/apple-koennte-2027-besonders-viele-iphones-und-eine-smarte-brille-vorstellen/",
-          "zeit": "14.12.2026, 00:00"
-        },
-        {
-          "titel": "Bericht: Private Cloud Compute soll ab 2027 auf M5 Ultra umsteigen",
-          "text": "Die heutigen Server für Apples KI-Cloud laufen mit M2 Ultra und sollen laut Gurman ab 2027 durch M5-Ultra-Chips ersetzt werden, 2029 dann durch M7 Ultra. Über Private Cloud Compute laufen unter anderem Anfragen zur Bilderstellung und Bildbearbeitung.",
-          "quelle": "Apfeltalk",
-          "url": "https://www.apfeltalk.de/magazin/news/apple-will-continue-to-upgrade-private-cloud-compute-through-2027/",
-          "zeit": "13.12.2026, 23:00"
-        },
-        {
-          "titel": "Bericht: Neue MacBook Neo, Air und Pro im kommenden Jahr",
-          "text": "Gurman erwartet ein MacBook Neo mit A19-Pro-Chip und 12 GB Arbeitsspeicher, ein MacBook Air mit M6 sowie ein 14-Zoll-MacBook-Pro mit M7. Die stärkeren Pro-Modelle sollen M7 Pro und M7 Max bekommen, die M6-Generation überspringt Apple dem Bericht zufolge bei diesen Chips.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/13/new-macs-next-year-report/",
-          "zeit": "13.12.2026, 17:50"
-        },
-        {
-          "titel": "Bericht: iOS 28 soll das Multitasking auf dem iPhone umbauen",
-          "text": "Apple arbeitet laut Gurman an einem neuen Konzept für Multitasking und App-Wechsel, das zur WWDC im Juni ein Schwerpunkt werden soll. Profitieren dürften vor allem iPhone Duo und künftige Pro-Modelle mit größeren Displays, Details nennt der Bericht nicht.",
-          "quelle": "9to5Mac",
-          "url": "https://9to5mac.com/2026/12/13/ios-28-could-revamp-iphone-multitasking-per-report/",
-          "zeit": "13.12.2026, 16:25"
-        },
-        {
-          "titel": "Bericht: Alle Apple-Watch-Modelle sollen 2027 neu gestaltet werden",
-          "text": "Series, Ultra und SE stehen laut Bloomberg im kommenden Jahr vor einem Redesign. Zusätzlich erwäge Apple einen grundlegenden Umbau von watchOS mit stärkerem Fokus auf Gesundheitsfunktionen, weil sich die Hoffnung auf viele regelmäßig genutzte Apps nicht erfüllt habe.",
+          "titel": "Apple verschiebt Siri Recap und Live Rewind für die Apple Watch",
+          "text": "Die beiden Funktionen, die Gespräche mithören, zusammenfassen und als Text nachreichen, bleiben vorerst in der Beta. Apple begründet den Schritt mit weiterer Feinarbeit, zuvor hatte es Kritik am Datenschutz und an der Genauigkeit gegeben, zudem prüft die Justizbehörde von New Hampshire einen Verstoß gegen Einwilligungsregeln.",
           "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/13/apple-watch-alle-modelle-design/",
-          "zeit": "13.12.2026, 19:45"
+          "url": "https://www.macerkopf.de/2026/12/14/apple-einfuehrung-siri-recap-live/",
+          "zeit": "14.12.2026, 21:30"
         },
         {
-          "titel": "Ehemalige Apple-Beschäftigte planen Reparaturwerkstatt in Baltimore",
-          "text": "Sieben frühere Mitarbeitende des gewerkschaftlich organisierten Apple Stores in Towson wollen Anfang 2027 die von Beschäftigten geführte Werkstatt ACORE eröffnen. Geplant sind zunächst Reparaturen an iPhones und MacBooks außerhalb der Garantie sowie der Verkauf von Zubehör.",
-          "quelle": "Apfeltalk",
-          "url": "https://www.apfeltalk.de/magazin/news/ehemalige-apple-beschaeftigte-planen-gemeinschaftliche-reparaturwerkstatt/",
-          "zeit": "13.12.2026, 19:00"
+          "titel": "Apple Intelligence startet mit iOS 27.3 in China",
+          "text": "Nach der Partnerschaft mit Alibaba und der Freigabe durch die chinesischen Behörden sind Schreibwerkzeuge, Visual Intelligence, Live-Übersetzung und Genmoji nun auch dort verfügbar, Siri reicht Anfragen an Alibabas Qwen-Modell weiter. Das neue Siri AI und die aktuellen iOS-27-Funktionen bleiben in China allerdings ausgenommen.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/14/apple-intelligence-china-ios-27-3-2/",
+          "zeit": "15.12.2026, 01:23"
+        },
+        {
+          "titel": "Bericht: Vier neue KI-Produkte für 2027 geplant",
+          "text": "Mark Gurman erwartet, dass Apple 2027 im Abstand weniger Monate eine smarte Brille, AirPods mit Kameras, einen Tischroboter und einen Hub für Heimsicherheit vorstellt. Brille und Roboter könnten zur WWDC im Juni gezeigt werden, bestätigt ist nichts.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/15/apple-plant-vier-neue-ki-produkte-fuer-2027/",
+          "zeit": "15.12.2026, 06:45"
+        },
+        {
+          "titel": "iOS 27.3 schließt über 125 Sicherheitslücken",
+          "text": "Das Update behebt mehr als 125 Schwachstellen unter anderem in iCloud, Nachrichten, Kontakte und Siri. Hinweise auf aktiv ausgenutzte Lücken nennt Apple nicht.",
+          "quelle": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/14/ios-27-3-has-fixes-for-100-security-issues-on-iphone-details-here/",
+          "zeit": "14.12.2026"
+        },
+        {
+          "titel": "App-Abos lassen sich für bis zu 100 Personen kaufen",
+          "text": "Mit iOS 27.3 können Abos als Paket für bis zu 100 Personen erworben werden, gedacht etwa für Schulen, Vereine und kleine Firmen. Die Verwaltung der Plätze läuft über die App Store Einstellungen.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/14/ios-27-3-group-subscriptions/",
+          "zeit": "14.12.2026"
+        },
+        {
+          "titel": "macOS Golden Gate 27.3 bringt Live Activities und vertikale Safari-Tabs",
+          "text": "Das Mac-Update ergänzt Live Activities, vertikale Tabs in Safari und neue Datenschutzregler für KI-Funktionen. Dazu kommen die überarbeitete Health-App und die erweiterten Siri-AI-Aktionen.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/14/apple-releases-macos-27-3/",
+          "zeit": "14.12.2026"
         }
       ]
     }
