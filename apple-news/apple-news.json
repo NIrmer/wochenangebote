@@ -1,9 +1,9 @@
 {
-  "stand": "15.12.2026, 07:23",
+  "stand": "16.12.2026, 07:30",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
-    "wert": "weiterhin blockiert"
+    "wert": "weiterhin blockiert, Gespräche laufen"
   },
   "gruppen": [
     {
@@ -11,25 +11,25 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "iOS 27.3 ist da, Siri AI fehlt auf EU-iPhones weiterhin",
-          "text": "Apple hat am Montag iOS 27.3, iPadOS 27.3 und macOS 27.3 veröffentlicht. Laut Apples Release Notes bleibt Siri AI auf iPhone und iPad in der EU weiterhin gesperrt, ebenso auf iPad und Apple Watch, die ein gekoppeltes iPhone mit Siri AI benötigen. Auf Mac und Vision Pro lässt sich Siri AI in der EU dagegen nutzen, sofern eine unterstützte Sprache eingestellt ist.",
-          "quelle": "Mac Life",
-          "url": "https://www.maclife.de/news/apple-veroeffentlicht-ios-273-macos-273-siri-ai-fehlt-eu-iphones-weiterhin-mac-life-100128046.html",
-          "zeit": "14.12.2026, 19:39"
+          "titel": "Apple nennt die Gespräche mit Brüssel konstruktiv",
+          "text": "Apple hat sich erstmals seit dem 27.3-Update wieder zum Stand der Verhandlungen mit der EU geäußert und bezeichnet die Gespräche als konstruktiv. Einen Starttermin für Siri AI auf iPhone und iPad in der EU nennt der Konzern weiterhin nicht, auch nicht, wie weit die Seiten auseinanderliegen. Kern des Streits bleibt die Frage, ob konkurrierende KI-Anbieter auf Wunsch der Nutzer auf dieselben Systemfunktionen zugreifen dürfen wie Apples eigener Assistent.",
+          "quelle": "ifun.de",
+          "url": "https://www.ifun.de/siri-ai-in-europa-apple-aeussert-sich-zum-stand-der-gespraeche-297492/",
+          "zeit": "15.12.2026, 16:46"
         },
         {
-          "titel": "Apple zeigt zehn Siri-AI-Beispiele, Europa bleibt außen vor",
-          "text": "Zum Update hat Apple zehn Anwendungsbeispiele für das erweiterte Siri AI veröffentlicht, von der Mail-Sortierung bis zum Auslesen von Terminen aus einem fotografierten Plan. In der EU ist davon auf iOS, iPadOS, watchOS und tvOS nichts nutzbar, Deutsch fehlt weiterhin als unterstützte Sprache. Neu dazu kommen Traditionelles Chinesisch, Norwegisch, Türkisch und Vietnamesisch.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/14/ios27-apple-tipps-nutzung-siri/",
-          "zeit": "14.12.2026, 22:11"
+          "titel": "EU-Kommission: Die Entscheidung liegt allein bei Apple",
+          "text": "Während Apple mit den 27.3-Updates Siri AI ausbaut, bleibt die Funktion in der EU auf Mac und Vision Pro beschränkt, iPhone, iPad, Apple Watch, Apple TV und HomePod mini 2 sind außen vor. Die EU-Kommission hält Apples Verweis auf den Digital Markets Act entgegen, die Entscheidung gegen einen EU-Start sei allein Apples eigene.",
+          "quelle": "Trending Topics",
+          "url": "https://www.trendingtopics.eu/siri-ai-27-3-eu-apple-watch/",
+          "zeit": "15.12.2026, 12:53"
         },
         {
-          "titel": "Neue App-Ersetzung könnte EU-Browseranbietern helfen",
-          "text": "Mit iOS 27.2 hat Apple eine App Replacement genannte Funktion eingeführt, mit der Entwickler bestehende Nutzer samt Daten, Einstellungen und Platz auf dem Homescreen auf eine neue App umziehen können. Weil Apple Browser mit alternativer Engine nur in einer separaten EU-App erlaubt, könnte das Mozilla und anderen den Wechsel erleichtern. Im November hatte ein Bündnis um Mozilla, Shopify und Ecosia die EU-Kommission aufgefordert, gegen Apples Browserregeln vorzugehen.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/14/apple-app-replacement-feature/",
-          "zeit": "15.12.2026, 00:33"
+          "titel": "Hintergrund: Apples ursprüngliche Begründung für die EU-Sperre",
+          "text": "In seiner Mitteilung vom Juni führt Apple den Digital Markets Act als Grund dafür an, Siri AI in der EU nicht mit iOS 27 und iPadOS 27 auszuliefern. Apple schreibt dort, Vorschläge wie ein vermittelnder Trusted System Agent und ein über 18 Monate gestaffelter Start seien von den Aufsichtsbehörden abgelehnt worden.",
+          "quelle": "Apple Newsroom",
+          "url": "https://www.apple.com/newsroom/2026/06/due-to-dma-siri-ai-delayed-in-eu-for-ios-27-and-ipados-27/",
+          "zeit": "08.06.2026"
         }
       ]
     },
@@ -38,46 +38,32 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "Apple verschiebt Siri Recap und Live Rewind für die Apple Watch",
-          "text": "Die beiden Funktionen, die Gespräche mithören, zusammenfassen und als Text nachreichen, bleiben vorerst in der Beta. Apple begründet den Schritt mit weiterer Feinarbeit, zuvor hatte es Kritik am Datenschutz und an der Genauigkeit gegeben, zudem prüft die Justizbehörde von New Hampshire einen Verstoß gegen Einwilligungsregeln.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/14/apple-einfuehrung-siri-recap-live/",
-          "zeit": "14.12.2026, 21:30"
+          "titel": "Mac mini wird jetzt in Texas endmontiert",
+          "text": "Apple hat die Endmontage des Mac mini in Houston aufgenommen, die ersten Geräte sind bereits ausgeliefert. Die Bauteile stammen weiterhin von internationalen Zulieferern, zu Stückzahlen und einer möglichen Lieferung nach Europa äußert sich Apple nicht.",
+          "quelle": "Mac Life",
+          "url": "https://www.maclife.de/news/apple-baut-mac-mini-jetzt-usa-mac-life-100128051.html",
+          "zeit": "15.12.2026, 13:35"
         },
         {
-          "titel": "Apple Intelligence startet mit iOS 27.3 in China",
-          "text": "Nach der Partnerschaft mit Alibaba und der Freigabe durch die chinesischen Behörden sind Schreibwerkzeuge, Visual Intelligence, Live-Übersetzung und Genmoji nun auch dort verfügbar, Siri reicht Anfragen an Alibabas Qwen-Modell weiter. Das neue Siri AI und die aktuellen iOS-27-Funktionen bleiben in China allerdings ausgenommen.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/14/apple-intelligence-china-ios-27-3-2/",
-          "zeit": "15.12.2026, 01:23"
-        },
-        {
-          "titel": "Bericht: Vier neue KI-Produkte für 2027 geplant",
-          "text": "Mark Gurman erwartet, dass Apple 2027 im Abstand weniger Monate eine smarte Brille, AirPods mit Kameras, einen Tischroboter und einen Hub für Heimsicherheit vorstellt. Brille und Roboter könnten zur WWDC im Juni gezeigt werden, bestätigt ist nichts.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/15/apple-plant-vier-neue-ki-produkte-fuer-2027/",
-          "zeit": "15.12.2026, 06:45"
-        },
-        {
-          "titel": "iOS 27.3 schließt über 125 Sicherheitslücken",
-          "text": "Das Update behebt mehr als 125 Schwachstellen unter anderem in iCloud, Nachrichten, Kontakte und Siri. Hinweise auf aktiv ausgenutzte Lücken nennt Apple nicht.",
+          "titel": "iOS 27.4 Beta 1 bringt Bildsuche in Safari",
+          "text": "Nur einen Tag nach iOS 27.3 hat Apple die erste Entwickler-Beta von iOS 27.4 verteilt. Neu sind unter anderem eine Bildsuche über einen Kamera-Button in der Safari-Adressleiste, zusätzliche ausdrucksstarke Siri-Stimmen samt Reglern für Tempo und Ausdruck sowie ein Testfeld für die Suche in Apple Music und im App Store.",
           "quelle": "9to5Mac",
-          "url": "https://9to5mac.com/2026/12/14/ios-27-3-has-fixes-for-100-security-issues-on-iphone-details-here/",
-          "zeit": "14.12.2026"
+          "url": "https://9to5mac.com/2026/12/15/everything-new-in-ios-27-4-beta-1-so-far/",
+          "zeit": "15.12.2026"
         },
         {
-          "titel": "App-Abos lassen sich für bis zu 100 Personen kaufen",
-          "text": "Mit iOS 27.3 können Abos als Paket für bis zu 100 Personen erworben werden, gedacht etwa für Schulen, Vereine und kleine Firmen. Die Verwaltung der Plätze läuft über die App Store Einstellungen.",
+          "titel": "watchOS 27.4 Beta: Siri Recap bleibt im Test",
+          "text": "Zeitgleich hat Apple die ersten Betas von watchOS 27.4, tvOS 27.4 und visionOS 27.4 freigegeben. Die am Vortag aus der Freigabe genommenen Mithör-Funktionen Siri Recap und Live Rewind testet Apple dort weiter, sie bleiben auf Apple Watch Series 12 und Ultra 4 beschränkt.",
           "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/14/ios-27-3-group-subscriptions/",
-          "zeit": "14.12.2026"
+          "url": "https://www.macrumors.com/2026/12/15/apple-seeds-watchos-27-4-beta-1/",
+          "zeit": "15.12.2026, 19:06"
         },
         {
-          "titel": "macOS Golden Gate 27.3 bringt Live Activities und vertikale Safari-Tabs",
-          "text": "Das Mac-Update ergänzt Live Activities, vertikale Tabs in Safari und neue Datenschutzregler für KI-Funktionen. Dazu kommen die überarbeitete Health-App und die erweiterten Siri-AI-Aktionen.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/14/apple-releases-macos-27-3/",
-          "zeit": "14.12.2026"
+          "titel": "Apple Home Collection ist im Verkauf",
+          "text": "Das gemeinsam mit LG und Schneider Electric entwickelte Smarthome-Zubehör ist ab sofort im Apple Store erhältlich, darunter Innen- und Außenkameras, eine Video-Türklingel, Temperatursensoren und Thermostate. Das Türschloss von LG und das Thermostat von Schneider folgen voraussichtlich Anfang 2027.",
+          "quelle": "Engadget",
+          "url": "https://www.engadget.com/2346239/apple-home-collection-available/",
+          "zeit": "15.12.2026, 15:00"
         }
       ]
     }
