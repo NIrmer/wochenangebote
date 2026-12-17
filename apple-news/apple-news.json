@@ -1,5 +1,5 @@
 {
-  "stand": "16.12.2026, 07:30",
+  "stand": "17.12.2026, 07:40",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
@@ -11,25 +11,11 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "Apple nennt die Gespräche mit Brüssel konstruktiv",
-          "text": "Apple hat sich erstmals seit dem 27.3-Update wieder zum Stand der Verhandlungen mit der EU geäußert und bezeichnet die Gespräche als konstruktiv. Einen Starttermin für Siri AI auf iPhone und iPad in der EU nennt der Konzern weiterhin nicht, auch nicht, wie weit die Seiten auseinanderliegen. Kern des Streits bleibt die Frage, ob konkurrierende KI-Anbieter auf Wunsch der Nutzer auf dieselben Systemfunktionen zugreifen dürfen wie Apples eigener Assistent.",
+          "titel": "Hintergrund: Apple bezeichnet die Gespräche mit Brüssel als konstruktiv",
+          "text": "In den vergangenen 24 Stunden gab es keine neue Meldung zum EU-Streit, deshalb hier der zuletzt bestätigte Stand. Apple hat sich am Dienstag zum Verlauf der Verhandlungen mit der EU geäußert und nennt die Zusammenarbeit konstruktiv, einen Starttermin für Siri AI auf iPhone und iPad in der EU gibt der Konzern weiterhin nicht an. Kern des Streits bleibt die Frage, ob konkurrierende KI-Anbieter auf Wunsch der Nutzer auf dieselben Systemfunktionen zugreifen dürfen wie Apples eigener Assistent.",
           "quelle": "ifun.de",
           "url": "https://www.ifun.de/siri-ai-in-europa-apple-aeussert-sich-zum-stand-der-gespraeche-297492/",
           "zeit": "15.12.2026, 16:46"
-        },
-        {
-          "titel": "EU-Kommission: Die Entscheidung liegt allein bei Apple",
-          "text": "Während Apple mit den 27.3-Updates Siri AI ausbaut, bleibt die Funktion in der EU auf Mac und Vision Pro beschränkt, iPhone, iPad, Apple Watch, Apple TV und HomePod mini 2 sind außen vor. Die EU-Kommission hält Apples Verweis auf den Digital Markets Act entgegen, die Entscheidung gegen einen EU-Start sei allein Apples eigene.",
-          "quelle": "Trending Topics",
-          "url": "https://www.trendingtopics.eu/siri-ai-27-3-eu-apple-watch/",
-          "zeit": "15.12.2026, 12:53"
-        },
-        {
-          "titel": "Hintergrund: Apples ursprüngliche Begründung für die EU-Sperre",
-          "text": "In seiner Mitteilung vom Juni führt Apple den Digital Markets Act als Grund dafür an, Siri AI in der EU nicht mit iOS 27 und iPadOS 27 auszuliefern. Apple schreibt dort, Vorschläge wie ein vermittelnder Trusted System Agent und ein über 18 Monate gestaffelter Start seien von den Aufsichtsbehörden abgelehnt worden.",
-          "quelle": "Apple Newsroom",
-          "url": "https://www.apple.com/newsroom/2026/06/due-to-dma-siri-ai-delayed-in-eu-for-ios-27-and-ipados-27/",
-          "zeit": "08.06.2026"
         }
       ]
     },
@@ -38,32 +24,39 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "Mac mini wird jetzt in Texas endmontiert",
-          "text": "Apple hat die Endmontage des Mac mini in Houston aufgenommen, die ersten Geräte sind bereits ausgeliefert. Die Bauteile stammen weiterhin von internationalen Zulieferern, zu Stückzahlen und einer möglichen Lieferung nach Europa äußert sich Apple nicht.",
-          "quelle": "Mac Life",
-          "url": "https://www.maclife.de/news/apple-baut-mac-mini-jetzt-usa-mac-life-100128051.html",
-          "zeit": "15.12.2026, 13:35"
-        },
-        {
-          "titel": "iOS 27.4 Beta 1 bringt Bildsuche in Safari",
-          "text": "Nur einen Tag nach iOS 27.3 hat Apple die erste Entwickler-Beta von iOS 27.4 verteilt. Neu sind unter anderem eine Bildsuche über einen Kamera-Button in der Safari-Adressleiste, zusätzliche ausdrucksstarke Siri-Stimmen samt Reglern für Tempo und Ausdruck sowie ein Testfeld für die Suche in Apple Music und im App Store.",
+          "titel": "Epic wirft Apple zurückgehaltene Unterlagen vor",
+          "text": "Eine vom Gericht angeordnete Stichprobe soll laut Epic Games zeigen, dass Apple relevante Dokumente aussortiert hat, darunter Gewinn- und Verlustrechnungen zum App Store sowie Entwürfe des Provisionsvorschlags. Epic verlangt, dass Apple alle nicht durch das Anwaltsgeheimnis geschützten Treffer ohne eigene Relevanzprüfung herausgibt.",
           "quelle": "9to5Mac",
-          "url": "https://9to5mac.com/2026/12/15/everything-new-in-ios-27-4-beta-1-so-far/",
-          "zeit": "15.12.2026"
+          "url": "https://9to5mac.com/2026/12/16/epic-says-court-ordered-sampling-revealed-apple-withheld-key-financial-documents/",
+          "zeit": "16.12.2026"
         },
         {
-          "titel": "watchOS 27.4 Beta: Siri Recap bleibt im Test",
-          "text": "Zeitgleich hat Apple die ersten Betas von watchOS 27.4, tvOS 27.4 und visionOS 27.4 freigegeben. Die am Vortag aus der Freigabe genommenen Mithör-Funktionen Siri Recap und Live Rewind testet Apple dort weiter, sie bleiben auf Apple Watch Series 12 und Ultra 4 beschränkt.",
+          "titel": "Milliardendeal mit Micron für künftige Apple-Modems",
+          "text": "Apple und Micron haben eine Liefervereinbarung über 8,5 Milliarden Dollar für LPDDR5X-Speicher geschlossen, der in Apples eigenen 5G-Modems stecken soll. Die Fertigung startet 2028 im Micron-Werk in Manassas in Virginia, das zusätzlich über eine Milliarde Dollar an Investitionen erhält.",
           "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/15/apple-seeds-watchos-27-4-beta-1/",
-          "zeit": "15.12.2026, 19:06"
+          "url": "https://www.macrumors.com/2026/12/16/apple-strikes-us-memory-deal/",
+          "zeit": "16.12.2026"
         },
         {
-          "titel": "Apple Home Collection ist im Verkauf",
-          "text": "Das gemeinsam mit LG und Schneider Electric entwickelte Smarthome-Zubehör ist ab sofort im Apple Store erhältlich, darunter Innen- und Außenkameras, eine Video-Türklingel, Temperatursensoren und Thermostate. Das Türschloss von LG und das Thermostat von Schneider folgen voraussichtlich Anfang 2027.",
-          "quelle": "Engadget",
-          "url": "https://www.engadget.com/2346239/apple-home-collection-available/",
-          "zeit": "15.12.2026, 15:00"
+          "titel": "Über 200 Sicherheitslücken auf älteren Macs geschlossen",
+          "text": "Apple hat macOS Tahoe 26.7.4 und macOS Sequoia 15.8.4 veröffentlicht, die 205 beziehungsweise 211 Sicherheitslücken schließen und keine neuen Funktionen bringen. Darunter sind eine AirPlay-Lücke, über die eine App Root-Rechte erlangen konnte, und eine WLAN-Lücke mit unberechtigtem Standortzugriff.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/16/apple-schliesst-mehr-als-200-sicherheitsluecken-auf-aelteren-macs/",
+          "zeit": "16.12.2026, 17:00"
+        },
+        {
+          "titel": "Letzte Apple Support Communities werden abgeschaltet",
+          "text": "Am 18. Dezember nimmt Apple die französische und die deutsche Fassung seiner Support-Foren offline, die letzten verbliebenen Hilfe-Boards von Nutzern für Nutzer. Die englischsprachigen und die übrigen Foren waren bereits im November verschwunden, letzte Beiträge waren am 10. Dezember möglich.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/16/final-apple-support-community-shutdowns/",
+          "zeit": "16.12.2026"
+        },
+        {
+          "titel": "Apple Home Collection: LG-Zubehör komplett verfügbar",
+          "text": "Nach einem schrittweisen Start über mehrere Wochen sind nun alle LG-Produkte der Apple Home Collection in den USA und Kanada erhältlich, online wie in den Apple Stores. Das smarte Türschloss von LG gibt es in zwei Ausführungen zum Preis von 349,95 Dollar.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/16/apple-home-collection-all-lg-products-available/",
+          "zeit": "16.12.2026"
         }
       ]
     }
