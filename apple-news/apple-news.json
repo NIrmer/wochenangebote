@@ -1,5 +1,5 @@
 {
-  "stand": "17.12.2026, 07:40",
+  "stand": "18.12.2026, 07:30",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
@@ -11,8 +11,8 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "Hintergrund: Apple bezeichnet die Gespräche mit Brüssel als konstruktiv",
-          "text": "In den vergangenen 24 Stunden gab es keine neue Meldung zum EU-Streit, deshalb hier der zuletzt bestätigte Stand. Apple hat sich am Dienstag zum Verlauf der Verhandlungen mit der EU geäußert und nennt die Zusammenarbeit konstruktiv, einen Starttermin für Siri AI auf iPhone und iPad in der EU gibt der Konzern weiterhin nicht an. Kern des Streits bleibt die Frage, ob konkurrierende KI-Anbieter auf Wunsch der Nutzer auf dieselben Systemfunktionen zugreifen dürfen wie Apples eigener Assistent.",
+          "titel": "Hintergrund: Keine neue Bewegung im EU-Streit um Siri AI",
+          "text": "In den vergangenen 24 Stunden gab es keine neuen Meldungen zum Streit zwischen Apple und der EU-Kommission. Zuletzt hatte Apple die Gespräche mit Brüssel als konstruktiv bezeichnet, ohne einen Starttermin für Siri AI in der EU zu nennen. Strittig bleibt, ob konkurrierende KI-Anbieter auf Wunsch der Nutzer dieselben Systemfunktionen nutzen dürfen wie Apples eigener Assistent.",
           "quelle": "ifun.de",
           "url": "https://www.ifun.de/siri-ai-in-europa-apple-aeussert-sich-zum-stand-der-gespraeche-297492/",
           "zeit": "15.12.2026, 16:46"
@@ -24,39 +24,46 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "Epic wirft Apple zurückgehaltene Unterlagen vor",
-          "text": "Eine vom Gericht angeordnete Stichprobe soll laut Epic Games zeigen, dass Apple relevante Dokumente aussortiert hat, darunter Gewinn- und Verlustrechnungen zum App Store sowie Entwürfe des Provisionsvorschlags. Epic verlangt, dass Apple alle nicht durch das Anwaltsgeheimnis geschützten Treffer ohne eigene Relevanzprüfung herausgibt.",
-          "quelle": "9to5Mac",
-          "url": "https://9to5mac.com/2026/12/16/epic-says-court-ordered-sampling-revealed-apple-withheld-key-financial-documents/",
-          "zeit": "16.12.2026"
+          "titel": "Vision Pro: Apple fährt den Verkauf deutlich zurück",
+          "text": "Laut Bloomberg-Reporter Mark Gurman lässt sich das Headset in den USA nur noch in drei von 269 Apple Stores zur Abholung bestellen, mit Wartezeit bis Februar 2027. Mitarbeiter sprechen intern von einem toten Produkt.",
+          "quelle": "heise online",
+          "url": "https://www.heise.de/news/Apple-Vision-Pro-ist-in-den-USA-kaum-noch-erhaeltlich-11564600.html",
+          "zeit": "17.12.2026, 15:33"
         },
         {
-          "titel": "Milliardendeal mit Micron für künftige Apple-Modems",
-          "text": "Apple und Micron haben eine Liefervereinbarung über 8,5 Milliarden Dollar für LPDDR5X-Speicher geschlossen, der in Apples eigenen 5G-Modems stecken soll. Die Fertigung startet 2028 im Micron-Werk in Manassas in Virginia, das zusätzlich über eine Milliarde Dollar an Investitionen erhält.",
+          "titel": "Erste öffentliche Beta von iOS 27.4 ist da",
+          "text": "Zwei Tage nach den Entwicklerversionen hat Apple die öffentlichen Betas von iOS 27.4, iPadOS 27.4, macOS Golden Gate 27.4, tvOS 27.4 und watchOS 27.4 freigegeben. Neu sind unter anderem eine Bildersuche in Safari und zusätzliche Einstellungen für englische Siri-AI-Stimmen.",
           "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/16/apple-strikes-us-memory-deal/",
-          "zeit": "16.12.2026"
+          "url": "https://www.macrumors.com/2026/12/17/apple-seeds-first-ios-27-4-public-beta/",
+          "zeit": "17.12.2026"
         },
         {
-          "titel": "Über 200 Sicherheitslücken auf älteren Macs geschlossen",
-          "text": "Apple hat macOS Tahoe 26.7.4 und macOS Sequoia 15.8.4 veröffentlicht, die 205 beziehungsweise 211 Sicherheitslücken schließen und keine neuen Funktionen bringen. Darunter sind eine AirPlay-Lücke, über die eine App Root-Rechte erlangen konnte, und eine WLAN-Lücke mit unberechtigtem Standortzugriff.",
+          "titel": "Hinweise auf ein Zwischenupdate iOS 27.3.1",
+          "text": "In Zugriffsstatistiken tauchen erste Spuren von iOS 27.3.1 auf, was in der Vergangenheit ein zuverlässiger Hinweis auf ein bevorstehendes Update war. Erwartet werden vor allem Fehlerbehebungen und Sicherheitskorrekturen nach dem großen iOS 27.3.",
           "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/16/apple-schliesst-mehr-als-200-sicherheitsluecken-auf-aelteren-macs/",
-          "zeit": "16.12.2026, 17:00"
+          "url": "https://www.macerkopf.de/2026/12/17/apple-arbeitet-bereits-an-ios-27-3-1/",
+          "zeit": "17.12.2026, 21:33"
         },
         {
-          "titel": "Letzte Apple Support Communities werden abgeschaltet",
-          "text": "Am 18. Dezember nimmt Apple die französische und die deutsche Fassung seiner Support-Foren offline, die letzten verbliebenen Hilfe-Boards von Nutzern für Nutzer. Die englischsprachigen und die übrigen Foren waren bereits im November verschwunden, letzte Beiträge waren am 10. Dezember möglich.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/16/final-apple-support-community-shutdowns/",
-          "zeit": "16.12.2026"
+          "titel": "App Store: Wechsel zu einer neuen App samt Daten möglich",
+          "text": "Mit iOS 27.2 und iPadOS 27.2 können Entwickler Nutzern den Umstieg auf eine andere App inklusive Daten und Einstellungen anbieten. Die Funktion läuft unter dem Namen App Replacement und soll Nachfolge-Apps den Start erleichtern.",
+          "quelle": "iPhone-Ticker",
+          "url": "https://www.iphone-ticker.de/app-replacement-apple-vereinfacht-den-wechsel-zu-neuen-iphone-apps-292973/",
+          "zeit": "17.12.2026, 07:58"
         },
         {
-          "titel": "Apple Home Collection: LG-Zubehör komplett verfügbar",
-          "text": "Nach einem schrittweisen Start über mehrere Wochen sind nun alle LG-Produkte der Apple Home Collection in den USA und Kanada erhältlich, online wie in den Apple Stores. Das smarte Türschloss von LG gibt es in zwei Ausführungen zum Preis von 349,95 Dollar.",
+          "titel": "Selbstreparatur-Programm startet in Indien",
+          "text": "Kundinnen und Kunden in Indien können über den Partner Servify Originalteile und Werkzeuge für Reparaturen in Eigenregie kaufen. Abgedeckt sind ausgewählte Modelle von iPhone, iPad, Mac und Studio Display.",
           "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/16/apple-home-collection-all-lg-products-available/",
-          "zeit": "16.12.2026"
+          "url": "https://www.macrumors.com/2026/12/17/apple-expands-self-service-repair-to-india/",
+          "zeit": "17.12.2026"
+        },
+        {
+          "titel": "Britische Behörde prüft erste Interoperabilitätsanfrage",
+          "text": "Die Wettbewerbsbehörde CMA hat Apples Umgang mit der ersten Interoperabilitätsanfrage britischer Entwickler geprüft. Apple lehnte sie ab, die Behörde hält die Begründung für nachvollziehbar und sieht bislang keine wesentlichen Beanstandungen.",
+          "quelle": "Apfeltalk",
+          "url": "https://www.apfeltalk.de/magazin/news/britische-behoerde-prueft-apples-erste-interoperabilitaetsanfrage/",
+          "zeit": "17.12.2026, 15:00"
         }
       ]
     }
