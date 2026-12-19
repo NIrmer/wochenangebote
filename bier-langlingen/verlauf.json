@@ -1786,6 +1786,14 @@
     "eur_l": 1.0
    },
    {
+    "markt": "EDEKA",
+    "marke": "Radeberger",
+    "produkt": "Pilsner",
+    "gebinde": "20 × 0,5 l",
+    "preis": 9.99,
+    "eur_l": 1.0
+   },
+   {
     "markt": "Netto",
     "marke": "Einbecker",
     "produkt": "Premium Pilsener / Landbier Hell",
@@ -1820,6 +1828,22 @@
    {
     "markt": "Trinkgut",
     "marke": "Warsteiner",
+    "produkt": "Pilsener",
+    "gebinde": "20 × 0,5 l",
+    "preis": 10.99,
+    "eur_l": 1.1
+   },
+   {
+    "markt": "EDEKA",
+    "marke": "Warsteiner",
+    "produkt": "",
+    "gebinde": "20 × 0,5 l",
+    "preis": 10.99,
+    "eur_l": 1.1
+   },
+   {
+    "markt": "EDEKA",
+    "marke": "Jever",
     "produkt": "Pilsener",
     "gebinde": "20 × 0,5 l",
     "preis": 10.99,
@@ -1874,6 +1898,22 @@
     "eur_l": 1.39
    },
    {
+    "markt": "combi",
+    "marke": "Krombacher",
+    "produkt": "Pils",
+    "gebinde": "24 × 0,33 l",
+    "preis": 10.99,
+    "eur_l": 1.39
+   },
+   {
+    "markt": "combi",
+    "marke": "Krombacher",
+    "produkt": "Pils 24 x 0,33 / Pils 20 x 0,5-l-Kiste",
+    "gebinde": "24 × 0,33 l",
+    "preis": 10.99,
+    "eur_l": 1.39
+   },
+   {
     "markt": "Kaufland",
     "marke": "Franziskaner",
     "produkt": "Premium-Weißbier",
@@ -1893,6 +1933,14 @@
     "markt": "Trinkgut",
     "marke": "Maximilian",
     "produkt": "Bayrisch Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 13.99,
+    "eur_l": 1.4
+   },
+   {
+    "markt": "combi",
+    "marke": "Spaten",
+    "produkt": "Münchner Hell",
     "gebinde": "20 × 0,5 l",
     "preis": 13.99,
     "eur_l": 1.4
@@ -1946,6 +1994,14 @@
     "eur_l": 1.5
    },
    {
+    "markt": "combi",
+    "marke": "Erdinger",
+    "produkt": "Weißbier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.5
+   },
+   {
     "markt": "METRO",
     "marke": "Bayreuther Brauhaus",
     "produkt": "Hell",
@@ -1957,6 +2013,14 @@
     "markt": "Trinkgut",
     "marke": "Tucher",
     "produkt": "Christkindlesmarkt Bier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 15.99,
+    "eur_l": 1.6
+   },
+   {
+    "markt": "EDEKA",
+    "marke": "Pilsner Urquell",
+    "produkt": "",
     "gebinde": "20 × 0,5 l",
     "preis": 15.99,
     "eur_l": 1.6
@@ -1990,6 +2054,14 @@
     "marke": "Mönchshof",
     "produkt": "Pils / Hell",
     "gebinde": "20 × 0,33 l",
+    "preis": 11.99,
+    "eur_l": 1.82
+   },
+   {
+    "markt": "combi",
+    "marke": "Veltins",
+    "produkt": "",
+    "gebinde": "24 × 0,275 l",
     "preis": 11.99,
     "eur_l": 1.82
    },

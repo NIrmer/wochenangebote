@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13 14:02",
+ "stand": "2026-12-19 11:43",
  "woche": {
   "kw": 51,
   "von": "2026-12-14",
@@ -12,7 +12,7 @@
    "farbe": "#00559f",
    "hinweis": null,
    "angebote": 2,
-   "im_prospekt": 277,
+   "im_prospekt": 286,
    "filialen": [
     {
      "name": "ALDI Nord",
@@ -112,7 +112,7 @@
    "farbe": "#0050aa",
    "hinweis": null,
    "angebote": 0,
-   "im_prospekt": 770,
+   "im_prospekt": 759,
    "filialen": [
     {
      "name": "Lidl",
@@ -184,7 +184,7 @@
    "farbe": "#e2001a",
    "hinweis": null,
    "angebote": 9,
-   "im_prospekt": 406,
+   "im_prospekt": 407,
    "filialen": [
     {
      "name": "Netto Marken-Discount",
@@ -403,6 +403,22 @@
    ]
   },
   {
+   "name": "combi",
+   "farbe": "#f39200",
+   "hinweis": null,
+   "angebote": 7,
+   "im_prospekt": 285,
+   "filialen": [
+    {
+     "name": "combi",
+     "adresse": "Trüllerstraße 1",
+     "ort": "29221 Celle",
+     "km": 16.4,
+     "maps": "https://www.google.com/maps/search/?api=1&query=combi%20Tr%C3%BCllerstra%C3%9Fe%201%2029221%20Celle"
+    }
+   ]
+  },
+  {
    "name": "Norma",
    "farbe": "#c4161c",
    "hinweis": null,
@@ -463,9 +479,25 @@
      "maps": "https://www.google.com/maps/search/?api=1&query=METRO%20Bremer%20Weg%20203%2029223%20Celle"
     }
    ]
+  },
+  {
+   "name": "EDEKA",
+   "farbe": "#f0b400",
+   "hinweis": null,
+   "angebote": 6,
+   "im_prospekt": 6,
+   "filialen": [
+    {
+     "name": "EDEKA Müller",
+     "adresse": "Hauptstraße 30",
+     "ort": "29364 Langlingen",
+     "km": 0.3,
+     "maps": "https://www.google.com/maps/search/?api=1&query=EDEKA%20M%C3%BCller%20Hauptstra%C3%9Fe%2030%2029364%20Langlingen"
+    }
+   ]
   }
  ],
- "hinweise": "EDEKA Müller Langlingen fehlt diese Woche: Die Angebotsseite war nur als veraltete Kopie (KW 44) abrufbar.",
+ "hinweise": "",
  "angebote": [
   {
    "markt": "Netto",
@@ -528,6 +560,39 @@
    "bild": "img/001-kloster-andechs.webp"
   },
   {
+   "markt": "EDEKA",
+   "marke": "Radeberger",
+   "produkt": "Pilsner",
+   "info": "versch. Sorten, + 3,10 Pfand, je nach Verfügbarkeit im Markt, 20x0,5l Flasche",
+   "info_kurz": "versch. Sorten, je nach Verfügbarkeit im Markt",
+   "typ": "Kasten",
+   "art": "Bier",
+   "anzahl": 20,
+   "liter_einzel": 0.5,
+   "liter": 10.0,
+   "gebinde_text": "20 × 0,5 l",
+   "weitere_gebinde": [],
+   "preis": 9.99,
+   "app_preis": null,
+   "normal": 17.49,
+   "staffel": [],
+   "tiefst30": null,
+   "eur_l": 1.0,
+   "eur_l_bester": 1.0,
+   "pfand": 3.1,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "edeka.de",
+   "prospekt": "Marktangebote",
+   "bisher_bester": {
+    "eur_l": 0.98,
+    "preis": 9.79,
+    "markt": "Kaufland",
+    "kw": "2026-W47"
+   },
+   "bild": "img/002-radeberger.webp"
+  },
+  {
    "markt": "Netto",
    "marke": "Einbecker",
    "produkt": "Premium Pilsener / Landbier Hell",
@@ -548,7 +613,7 @@
    "eur_l": 1.06,
    "eur_l_bester": 1.06,
    "pfand": 3.9,
-   "von": "2026-12-14",
+   "von": "2026-12-19",
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
@@ -558,7 +623,7 @@
     "markt": "Netto",
     "kw": "2026-W50"
    },
-   "bild": "img/002-einbecker.webp"
+   "bild": "img/003-einbecker.webp"
   },
   {
    "markt": "Trinkgut",
@@ -593,7 +658,7 @@
     "markt": "Kaufland",
     "kw": "2026-W45"
    },
-   "bild": "img/003-veltins.webp"
+   "bild": "img/004-veltins.webp"
   },
   {
    "markt": "Kaufland",
@@ -620,7 +685,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Hier bin ich richtig",
-   "bild": "img/004-5-0-original.webp"
+   "bild": "img/005-5-0-original.webp"
   },
   {
    "markt": "Kaufland",
@@ -653,7 +718,7 @@
     "markt": "Kaufland",
     "kw": "2026-W47"
    },
-   "bild": "img/005-radeberger.webp"
+   "bild": "img/006-radeberger.webp"
   },
   {
    "markt": "Kaufland",
@@ -688,7 +753,7 @@
     "markt": "Kaufland",
     "kw": "2026-W47"
    },
-   "bild": "img/006-jever.webp"
+   "bild": "img/007-jever.webp"
   },
   {
    "markt": "Trinkgut",
@@ -723,7 +788,77 @@
     "markt": "Netto",
     "kw": "2026-W46"
    },
-   "bild": "img/007-warsteiner.webp"
+   "bild": "img/008-warsteiner.webp"
+  },
+  {
+   "markt": "EDEKA",
+   "marke": "Warsteiner",
+   "produkt": "",
+   "info": "versch. Sorten, je nach Verfügbarkeit im Markt, 20x0,5l + 3,10 Pfand / 24x0,33l + 3,42 Pfand Flasche",
+   "info_kurz": "versch. Sorten, je nach Verfügbarkeit im Markt",
+   "typ": "Kasten",
+   "art": "Bier",
+   "anzahl": 20,
+   "liter_einzel": 0.5,
+   "liter": 10.0,
+   "gebinde_text": "20 × 0,5 l",
+   "weitere_gebinde": [
+    "24 × 0,33 l"
+   ],
+   "preis": 10.99,
+   "app_preis": 9.99,
+   "normal": 17.99,
+   "staffel": [],
+   "tiefst30": null,
+   "eur_l": 1.1,
+   "eur_l_bester": 1.0,
+   "pfand": 3.1,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "edeka.de",
+   "prospekt": "Marktangebote",
+   "bisher_bester": {
+    "eur_l": 1.1,
+    "preis": 10.99,
+    "markt": "Netto",
+    "kw": "2026-W46"
+   },
+   "bild": "img/009-warsteiner.webp"
+  },
+  {
+   "markt": "EDEKA",
+   "marke": "Jever",
+   "produkt": "Pilsener",
+   "info": "versch. Sorten, je nach Verfügbarkeit im Markt, 20x0,5l + 3,10 Pfand / 24x0,33l + 3,42 Pfand Flasche",
+   "info_kurz": "versch. Sorten, je nach Verfügbarkeit im Markt",
+   "typ": "Kasten",
+   "art": "Bier",
+   "anzahl": 20,
+   "liter_einzel": 0.5,
+   "liter": 10.0,
+   "gebinde_text": "20 × 0,5 l",
+   "weitere_gebinde": [
+    "24 × 0,33 l"
+   ],
+   "preis": 10.99,
+   "app_preis": null,
+   "normal": 17.99,
+   "staffel": [],
+   "tiefst30": null,
+   "eur_l": 1.1,
+   "eur_l_bester": 1.1,
+   "pfand": 3.1,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "edeka.de",
+   "prospekt": "Marktangebote",
+   "bisher_bester": {
+    "eur_l": 1.05,
+    "preis": 10.49,
+    "markt": "Kaufland",
+    "kw": "2026-W47"
+   },
+   "bild": "img/010-jever.webp"
   },
   {
    "markt": "Netto",
@@ -767,7 +902,7 @@
     "markt": "Netto",
     "kw": "2026-W43"
    },
-   "bild": "img/008-krombacher.webp"
+   "bild": "img/011-krombacher.webp"
   },
   {
    "markt": "Trinkgut",
@@ -802,7 +937,7 @@
     "markt": "Kaufland",
     "kw": "2026-W47"
    },
-   "bild": "img/009-radeberger.webp"
+   "bild": "img/012-radeberger.webp"
   },
   {
    "markt": "Netto",
@@ -825,11 +960,11 @@
    "eur_l": 1.26,
    "eur_l_bester": 1.26,
    "pfand": 3.42,
-   "von": "2026-12-14",
+   "von": "2026-12-18",
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/010-beck-s.webp"
+   "bild": "img/013-beck-s.webp"
   },
   {
    "markt": "ALDI Nord",
@@ -856,7 +991,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/011-krombacher.webp"
+   "bild": "img/014-krombacher.webp"
   },
   {
    "markt": "Trinkgut",
@@ -889,7 +1024,7 @@
     "markt": "Trinkgut",
     "kw": "2026-W44"
    },
-   "bild": "img/012-kulmbacher.webp"
+   "bild": "img/015-kulmbacher.webp"
   },
   {
    "markt": "Trinkgut",
@@ -922,7 +1057,7 @@
     "markt": "Trinkgut",
     "kw": "2026-W44"
    },
-   "bild": "img/013-dithmarscher.webp"
+   "bild": "img/016-dithmarscher.webp"
   },
   {
    "markt": "Kaufland",
@@ -955,7 +1090,77 @@
     "markt": "Trinkgut",
     "kw": "2026-W47"
    },
-   "bild": "img/014-gilde.webp"
+   "bild": "img/017-gilde.webp"
+  },
+  {
+   "markt": "combi",
+   "marke": "Krombacher",
+   "produkt": "Pils",
+   "info": "versch. Sorten, auch alkoholfrei 24 x 0,33-Kiste zzgl. 3.42 Pfand versch. Sorten, auch alkoholfrei 20 x 0,5-l-Kiste zzgl. 3.10 Pfand",
+   "info_kurz": "versch. Sorten, auch alkoholfrei versch. Sorten, auch alkoholfrei",
+   "typ": "Kasten",
+   "art": "Bier",
+   "anzahl": 24,
+   "liter_einzel": 0.33,
+   "liter": 7.92,
+   "gebinde_text": "24 × 0,33 l",
+   "weitere_gebinde": [
+    "20 × 0,5 l"
+   ],
+   "preis": 10.99,
+   "app_preis": null,
+   "normal": null,
+   "staffel": [],
+   "tiefst30": null,
+   "eur_l": 1.39,
+   "eur_l_bester": 1.39,
+   "pfand": 3.42,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "kaufDA",
+   "prospekt": "Markt - Angebote",
+   "bisher_bester": {
+    "eur_l": 1.1,
+    "preis": 10.99,
+    "markt": "Netto",
+    "kw": "2026-W43"
+   },
+   "bild": "img/018-krombacher.webp"
+  },
+  {
+   "markt": "combi",
+   "marke": "Krombacher",
+   "produkt": "Pils 24 x 0,33 / Pils 20 x 0,5-l-Kiste",
+   "info": "versch. Sorten 24 x 0,33 zzgl. 3.42 Pfand versch. Sorten 20 x 0,5-l-Kiste zzgl. 3.10 Pfand",
+   "info_kurz": "versch. Sorten versch. Sorten",
+   "typ": "Kasten",
+   "art": "Bier",
+   "anzahl": 24,
+   "liter_einzel": 0.33,
+   "liter": 7.92,
+   "gebinde_text": "24 × 0,33 l",
+   "weitere_gebinde": [
+    "20 × 0,5 l"
+   ],
+   "preis": 10.99,
+   "app_preis": null,
+   "normal": null,
+   "staffel": [],
+   "tiefst30": null,
+   "eur_l": 1.39,
+   "eur_l_bester": 1.39,
+   "pfand": 3.42,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "kaufDA",
+   "prospekt": "Markt - Angebote",
+   "bisher_bester": {
+    "eur_l": 1.1,
+    "preis": 10.99,
+    "markt": "Netto",
+    "kw": "2026-W43"
+   },
+   "bild": "img/019-krombacher.webp"
   },
   {
    "markt": "Kaufland",
@@ -988,7 +1193,7 @@
     "markt": "Kaufland",
     "kw": "2026-W43"
    },
-   "bild": "img/015-franziskaner.webp"
+   "bild": "img/020-franziskaner.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1021,7 +1226,7 @@
     "markt": "Kaufland",
     "kw": "2026-W43"
    },
-   "bild": "img/016-franziskaner.webp"
+   "bild": "img/021-franziskaner.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1054,7 +1259,40 @@
     "markt": "Trinkgut",
     "kw": "2026-W48"
    },
-   "bild": "img/017-maximilian.webp"
+   "bild": "img/022-maximilian.webp"
+  },
+  {
+   "markt": "combi",
+   "marke": "Spaten",
+   "produkt": "Münchner Hell",
+   "info": "20 x 0,5-l-Kiste zzgl. 3.10 Pfand",
+   "info_kurz": "",
+   "typ": "Kasten",
+   "art": "Bier",
+   "anzahl": 20,
+   "liter_einzel": 0.5,
+   "liter": 10.0,
+   "gebinde_text": "20 × 0,5 l",
+   "weitere_gebinde": [],
+   "preis": 13.99,
+   "app_preis": null,
+   "normal": 18.99,
+   "staffel": [],
+   "tiefst30": null,
+   "eur_l": 1.4,
+   "eur_l_bester": 1.4,
+   "pfand": 3.1,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "kaufDA",
+   "prospekt": "Markt - Angebote",
+   "bisher_bester": {
+    "eur_l": 1.4,
+    "preis": 13.99,
+    "markt": "Kaufland",
+    "kw": "2026-W43"
+   },
+   "bild": "img/023-spaten.webp"
   },
   {
    "markt": "Penny",
@@ -1081,7 +1319,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Wer günstig will, muss Penny.",
-   "bild": "img/018-warsteiner.webp"
+   "bild": "img/024-warsteiner.webp"
   },
   {
    "markt": "Netto",
@@ -1114,7 +1352,7 @@
     "markt": "Kaufland",
     "kw": "2026-W43"
    },
-   "bild": "img/019-franziskaner.webp"
+   "bild": "img/025-franziskaner.webp"
   },
   {
    "markt": "Netto",
@@ -1147,7 +1385,7 @@
     "markt": "Kaufland",
     "kw": "2026-W43"
    },
-   "bild": "img/020-spaten.webp"
+   "bild": "img/026-spaten.webp"
   },
   {
    "markt": "Kaufland",
@@ -1180,7 +1418,7 @@
     "markt": "Kaufland",
     "kw": "2026-W47"
    },
-   "bild": "img/021-paulaner.webp"
+   "bild": "img/027-paulaner.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1213,7 +1451,7 @@
     "markt": "Trinkgut",
     "kw": "2026-W44"
    },
-   "bild": "img/022-gambrinus.webp"
+   "bild": "img/028-gambrinus.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1246,7 +1484,7 @@
     "markt": "Kaufland",
     "kw": "2026-W47"
    },
-   "bild": "img/023-m-nchshof.webp"
+   "bild": "img/029-m-nchshof.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1279,7 +1517,40 @@
     "markt": "Trinkgut",
     "kw": "2026-W47"
    },
-   "bild": "img/024-tucher.webp"
+   "bild": "img/030-tucher.webp"
+  },
+  {
+   "markt": "combi",
+   "marke": "Erdinger",
+   "produkt": "Weißbier",
+   "info": "versch. Sorten, auch alkoholfrei 20 x 0,5-l-Kiste zzgl. 3.10 Pfand",
+   "info_kurz": "versch. Sorten, auch alkoholfrei",
+   "typ": "Kasten",
+   "art": "Bier",
+   "anzahl": 20,
+   "liter_einzel": 0.5,
+   "liter": 10.0,
+   "gebinde_text": "20 × 0,5 l",
+   "weitere_gebinde": [],
+   "preis": 14.99,
+   "app_preis": null,
+   "normal": 21.29,
+   "staffel": [],
+   "tiefst30": null,
+   "eur_l": 1.5,
+   "eur_l_bester": 1.5,
+   "pfand": 3.1,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "kaufDA",
+   "prospekt": "Markt - Angebote",
+   "bisher_bester": {
+    "eur_l": 1.3,
+    "preis": 12.99,
+    "markt": "Kaufland",
+    "kw": "2026-W49"
+   },
+   "bild": "img/031-erdinger.webp"
   },
   {
    "markt": "METRO",
@@ -1312,7 +1583,7 @@
     "markt": "Trinkgut",
     "kw": "2026-W49"
    },
-   "bild": "img/025-bayreuther-brauhaus.webp"
+   "bild": "img/032-bayreuther-brauhaus.webp"
   },
   {
    "markt": "Penny",
@@ -1339,7 +1610,34 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Wer günstig will, muss Penny.",
-   "bild": "img/026-veltins.webp"
+   "bild": "img/033-veltins.webp"
+  },
+  {
+   "markt": "combi",
+   "marke": "Jever / Jever alkoholfrei",
+   "produkt": "",
+   "info": "versch. Sorten 0,5-l-Dose zzgl. 0.25 Pfand",
+   "info_kurz": "versch. Sorten",
+   "typ": "Einzeln",
+   "art": "Bier",
+   "anzahl": 1,
+   "liter_einzel": 0.5,
+   "liter": 0.5,
+   "gebinde_text": "0,5 l",
+   "weitere_gebinde": [],
+   "preis": 0.79,
+   "app_preis": null,
+   "normal": 0.99,
+   "staffel": [],
+   "tiefst30": null,
+   "eur_l": 1.58,
+   "eur_l_bester": 1.58,
+   "pfand": 0.25,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "kaufDA",
+   "prospekt": "Markt - Angebote",
+   "bild": "img/034-jever-jever-alkoholfrei.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1372,7 +1670,40 @@
     "markt": "Trinkgut",
     "kw": "2026-W47"
    },
-   "bild": "img/027-tucher.webp"
+   "bild": "img/035-tucher.webp"
+  },
+  {
+   "markt": "EDEKA",
+   "marke": "Pilsner Urquell",
+   "produkt": "",
+   "info": "Bierspezialität aus Tschechien, + 3,10 Pfand, 20x0,5l Flasche",
+   "info_kurz": "Bierspezialität aus Tschechien",
+   "typ": "Kasten",
+   "art": "Bier",
+   "anzahl": 20,
+   "liter_einzel": 0.5,
+   "liter": 10.0,
+   "gebinde_text": "20 × 0,5 l",
+   "weitere_gebinde": [],
+   "preis": 15.99,
+   "app_preis": null,
+   "normal": null,
+   "staffel": [],
+   "tiefst30": 21.99,
+   "eur_l": 1.6,
+   "eur_l_bester": 1.6,
+   "pfand": 3.1,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "edeka.de",
+   "prospekt": "Marktangebote",
+   "bisher_bester": {
+    "eur_l": 1.49,
+    "preis": 14.86,
+    "markt": "METRO",
+    "kw": "2026-W48"
+   },
+   "bild": "img/036-pilsner-urquell.webp"
   },
   {
    "markt": "METRO",
@@ -1405,7 +1736,7 @@
     "markt": "Kaufland",
     "kw": "2026-W50"
    },
-   "bild": "img/028-beck-s.webp"
+   "bild": "img/037-beck-s.webp"
   },
   {
    "markt": "METRO",
@@ -1447,7 +1778,7 @@
     "markt": "Kaufland",
     "kw": "2026-W49"
    },
-   "bild": "img/029-erdinger.webp"
+   "bild": "img/038-erdinger.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1474,7 +1805,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/030-traugott-simon.webp"
+   "bild": "img/039-traugott-simon.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1501,7 +1832,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/031-l-wenbr-u.webp"
+   "bild": "img/040-l-wenbr-u.webp"
   },
   {
    "markt": "Netto",
@@ -1534,7 +1865,52 @@
     "markt": "Kaufland",
     "kw": "2026-W47"
    },
-   "bild": "img/032-m-nchshof.webp"
+   "bild": "img/041-m-nchshof.webp"
+  },
+  {
+   "markt": "combi",
+   "marke": "Veltins",
+   "produkt": "",
+   "info": "versch. Sorten, auch alkoholfrei 24 x 0,275-l-Kiste zzgl. 3.42 Pfand versch. Sorten, auch alkoholfrei 24 x 0,33-l-Kiste zzgl. 3.42 Pfand versch. Sorten, auch alkoholfrei 20 x 0,5-l-Kiste zzgl. 3.10 Pfand",
+   "info_kurz": "versch. Sorten, auch alkoholfrei versch. Sorten, auch alkoholfrei versch. Sorten, auch alkoholfrei",
+   "typ": "Kasten",
+   "art": "Bier",
+   "anzahl": 24,
+   "liter_einzel": 0.275,
+   "liter": 6.6,
+   "gebinde_text": "24 × 0,275 l",
+   "weitere_gebinde": [
+    "24 × 0,33 l",
+    "20 × 0,5 l"
+   ],
+   "preis": 11.99,
+   "app_preis": null,
+   "normal": null,
+   "staffel": [
+    {
+     "preis": 9.99,
+     "bedingung": "Ab 3 Kisten,"
+    },
+    {
+     "preis": 10.99,
+     "bedingung": "Ab 2 Kisten,"
+    }
+   ],
+   "tiefst30": null,
+   "eur_l": 1.82,
+   "eur_l_bester": 1.51,
+   "pfand": 3.42,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "kaufDA",
+   "prospekt": "Markt - Angebote",
+   "bisher_bester": {
+    "eur_l": 1.0,
+    "preis": 9.99,
+    "markt": "Kaufland",
+    "kw": "2026-W45"
+   },
+   "bild": "img/042-veltins.webp"
   },
   {
    "markt": "Netto",
@@ -1567,7 +1943,7 @@
     "markt": "Netto",
     "kw": "2026-W43"
    },
-   "bild": "img/033-heineken.webp"
+   "bild": "img/043-heineken.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1594,7 +1970,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/034-c-a-veltins.webp"
+   "bild": "img/044-c-a-veltins.webp"
   },
   {
    "markt": "Netto",
@@ -1627,7 +2003,7 @@
     "markt": "Kaufland",
     "kw": "2026-W45"
    },
-   "bild": "img/035-veltins.webp"
+   "bild": "img/045-veltins.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1654,7 +2030,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/036-veltins.webp"
+   "bild": "img/046-veltins.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1681,7 +2057,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/037-ayinger.webp"
+   "bild": "img/047-ayinger.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1716,7 +2092,7 @@
     "markt": "METRO",
     "kw": "2026-W46"
    },
-   "bild": "img/038-chiemseer.webp"
+   "bild": "img/048-chiemseer.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1743,7 +2119,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/039-th-k-nig.webp"
+   "bild": "img/049-th-k-nig.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1776,7 +2152,7 @@
     "markt": "Trinkgut",
     "kw": "2026-W49"
    },
-   "bild": "img/040-augustiner.webp"
+   "bild": "img/050-augustiner.webp"
   },
   {
    "markt": "Kaufland",
@@ -1803,7 +2179,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Hier bin ich richtig",
-   "bild": "img/041-beck-s.webp"
+   "bild": "img/051-beck-s.webp"
   },
   {
    "markt": "METRO",
@@ -1845,7 +2221,7 @@
     "markt": "Kaufland",
     "kw": "2026-W50"
    },
-   "bild": "img/042-benediktiner.webp"
+   "bild": "img/052-benediktiner.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1878,7 +2254,7 @@
     "markt": "Netto",
     "kw": "2026-W50"
    },
-   "bild": "img/043-einbecker.webp"
+   "bild": "img/053-einbecker.webp"
   },
   {
    "markt": "METRO",
@@ -1905,7 +2281,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Wochenangebote Händler",
-   "bild": "img/044-anheuser-busch-bud.webp"
+   "bild": "img/054-anheuser-busch-bud.webp"
   },
   {
    "markt": "ALDI Nord",
@@ -1932,7 +2308,34 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/045-heineken.webp"
+   "bild": "img/055-heineken.webp"
+  },
+  {
+   "markt": "EDEKA",
+   "marke": "Krombacher",
+   "produkt": "Pils",
+   "info": "mit eingebautem Easy-Zapfhahn und CO2-System, für beste Zapfqualität, pfandfrei, 5l Fass",
+   "info_kurz": "mit eingebautem Easy-Zapfhahn und CO2-System, für beste Zapfqualität",
+   "typ": "Fass",
+   "art": "Bier",
+   "anzahl": 1,
+   "liter_einzel": 5.0,
+   "liter": 5.0,
+   "gebinde_text": "5,0 l",
+   "weitere_gebinde": [],
+   "preis": 10.99,
+   "app_preis": 10.49,
+   "normal": null,
+   "staffel": [],
+   "tiefst30": 14.49,
+   "eur_l": 2.2,
+   "eur_l_bester": 2.1,
+   "pfand": 0.0,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "edeka.de",
+   "prospekt": "Marktangebote",
+   "bild": "img/056-krombacher.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1959,7 +2362,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/046-veltins.webp"
+   "bild": "img/057-veltins.webp"
   },
   {
    "markt": "Trinkgut",
@@ -1986,7 +2389,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/047-bitburger.webp"
+   "bild": "img/058-bitburger.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2013,7 +2416,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/048-san-miguel.webp"
+   "bild": "img/059-san-miguel.webp"
   },
   {
    "markt": "Kaufland",
@@ -2046,7 +2449,7 @@
     "markt": "Kaufland",
     "kw": "2026-W48"
    },
-   "bild": "img/049-corona.webp"
+   "bild": "img/060-corona.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2079,7 +2482,7 @@
     "markt": "Netto",
     "kw": "2026-W43"
    },
-   "bild": "img/050-heineken.webp"
+   "bild": "img/061-heineken.webp"
   },
   {
    "markt": "Kaufland",
@@ -2106,7 +2509,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Hier bin ich richtig",
-   "bild": "img/051-salitos.webp"
+   "bild": "img/062-salitos.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2133,7 +2536,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/052-rothaus.webp"
+   "bild": "img/063-rothaus.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2160,7 +2563,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/053-tyskie-gronie.webp"
+   "bild": "img/064-tyskie-gronie.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2193,7 +2596,7 @@
     "markt": "Trinkgut",
     "kw": "2026-W49"
    },
-   "bild": "img/054-bayreuther-brauhaus.webp"
+   "bild": "img/065-bayreuther-brauhaus.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2220,7 +2623,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/055-erdinger.webp"
+   "bild": "img/066-erdinger.webp"
   },
   {
    "markt": "Kaufland",
@@ -2247,7 +2650,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Hier bin ich richtig",
-   "bild": "img/056-desperados.webp"
+   "bild": "img/067-desperados.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2274,7 +2677,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/057-guinness.webp"
+   "bild": "img/068-guinness.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2307,7 +2710,7 @@
     "markt": "Trinkgut",
     "kw": "2026-W47"
    },
-   "bild": "img/058-arcobr-u.webp"
+   "bild": "img/069-arcobr-u.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2334,7 +2737,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/059-aecht-schlenkerla.webp"
+   "bild": "img/070-aecht-schlenkerla.webp"
   },
   {
    "markt": "METRO",
@@ -2376,7 +2779,7 @@
     "markt": "Netto",
     "kw": "2026-W43"
    },
-   "bild": "img/060-heineken.webp"
+   "bild": "img/071-heineken.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2403,7 +2806,36 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/061-corona.webp"
+   "bild": "img/072-corona.webp"
+  },
+  {
+   "markt": "EDEKA",
+   "marke": "Störtebeker",
+   "produkt": "Bierspezialitäten oder Schatzkiste",
+   "info": "versch. Sorten, 4x0,5l + 0,32 Pfand / 6x0,5l + 0,48 Pfand Flasche",
+   "info_kurz": "versch. Sorten",
+   "typ": "Pack",
+   "art": "Bier",
+   "anzahl": 4,
+   "liter_einzel": 0.5,
+   "liter": 2.0,
+   "gebinde_text": "4 × 0,5 l",
+   "weitere_gebinde": [
+    "6 × 0,5 l"
+   ],
+   "preis": 5.99,
+   "app_preis": null,
+   "normal": 6.49,
+   "staffel": [],
+   "tiefst30": null,
+   "eur_l": 3.0,
+   "eur_l_bester": 3.0,
+   "pfand": 0.32,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "edeka.de",
+   "prospekt": "Marktangebote",
+   "bild": "img/073-st-rtebeker.webp"
   },
   {
    "markt": "METRO",
@@ -2436,7 +2868,7 @@
     "markt": "METRO",
     "kw": "2026-W49"
    },
-   "bild": "img/062-corona-extra.webp"
+   "bild": "img/074-corona-extra.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2463,7 +2895,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/063-corona.webp"
+   "bild": "img/075-corona.webp"
   },
   {
    "markt": "METRO",
@@ -2499,7 +2931,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Wochenangebote Händler",
-   "bild": "img/064-peroni-nastro.webp"
+   "bild": "img/076-peroni-nastro.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2526,7 +2958,7 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/065-salitos.webp"
+   "bild": "img/077-salitos.webp"
   },
   {
    "markt": "Trinkgut",
@@ -2553,7 +2985,34 @@
    "bis": "2026-12-19",
    "quelle": "kaufDA",
    "prospekt": "Aktuelle Angebote",
-   "bild": "img/066-desperados.webp"
+   "bild": "img/078-desperados.webp"
+  },
+  {
+   "markt": "combi",
+   "marke": "Württemberger",
+   "produkt": "Halbtrocken",
+   "info": "Deutschland Süß & Fruchtig, Trollinger, versch. Sorten 0,75-l-Flasche",
+   "info_kurz": "Deutschland Süß & Fruchtig, Trollinger, versch. Sorten",
+   "typ": "Einzeln",
+   "art": "Bier",
+   "anzahl": 1,
+   "liter_einzel": 0.75,
+   "liter": 0.75,
+   "gebinde_text": "0,75 l",
+   "weitere_gebinde": [],
+   "preis": 3.49,
+   "app_preis": null,
+   "normal": 4.99,
+   "staffel": [],
+   "tiefst30": null,
+   "eur_l": 4.65,
+   "eur_l_bester": 4.65,
+   "pfand": null,
+   "von": "2026-12-14",
+   "bis": "2026-12-19",
+   "quelle": "kaufDA",
+   "prospekt": "Markt - Angebote",
+   "bild": "img/079-w-rttemberger.webp"
   }
  ]
 }

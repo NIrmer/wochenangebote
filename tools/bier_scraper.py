@@ -10,6 +10,9 @@ Quellen
   EDEKA    edeka.de blockt Skripte aus der Cloud -> der Sonntagslauf liest die Marktseite
            https://www.edeka.de/maerkte/400899/angebote/ (EDEKA Müller, Langlingen) per WebFetch aus
            und übergibt die Bier-Angebote mit --edeka-json (Format siehe EDEKA_FORMAT unten).
+           Ausweg, wenn WebFetch nur eine alte Kopie liefert: Wochenprospekt EDEKA Müller als Blätterkatalog
+           https://blaetterkatalog.edeka.de/MINDEN/4008990 (Inhalt wechselt wöchentlich), laden mit
+           prospekt_scraper.py --edeka-pages --edeka-katalog <Link>, Bier-Seite ansehen, Fotos ausschneiden.
 
 Aufruf
   python3 tools/bier_scraper.py [--edeka-json edeka_bier.json] [--hinweise text] [--out bier-langlingen]
