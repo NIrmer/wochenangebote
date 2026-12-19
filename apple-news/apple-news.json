@@ -1,5 +1,5 @@
 {
-  "stand": "18.12.2026, 07:30",
+  "stand": "19.12.2026, 07:40",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
@@ -11,8 +11,15 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "Hintergrund: Keine neue Bewegung im EU-Streit um Siri AI",
-          "text": "In den vergangenen 24 Stunden gab es keine neuen Meldungen zum Streit zwischen Apple und der EU-Kommission. Zuletzt hatte Apple die Gespräche mit Brüssel als konstruktiv bezeichnet, ohne einen Starttermin für Siri AI in der EU zu nennen. Strittig bleibt, ob konkurrierende KI-Anbieter auf Wunsch der Nutzer dieselben Systemfunktionen nutzen dürfen wie Apples eigener Assistent.",
+          "titel": "App Replacement: Browser-Anbieter in der EU könnten profitieren",
+          "text": "Apple hat Entwicklern die mit iOS 27.2 eingeführte Funktion App Replacement näher erläutert. Damit lässt sich eine bestehende App durch eine neue ersetzen, ohne dass Daten und Einstellungen verloren gehen. Das erleichtert vor allem den Umstieg auf die separaten EU-Browser-Apps mit eigener Rendering-Engine, die Apple seit iOS 17.4 erlaubt, und könnte laut Macerkopf ein Ergebnis der jüngsten Gespräche mit der EU-Kommission sein.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/18/apple-app-replacement-browser-anbieter/",
+          "zeit": "18.12.2026, 18:00"
+        },
+        {
+          "titel": "Hintergrund: Weiterhin kein EU-Starttermin für Siri AI",
+          "text": "Zum eigentlichen Streit um Siri AI gab es in den letzten 24 Stunden keine neue Meldung. Apple bezeichnet die Zusammenarbeit mit Brüssel zuletzt als konstruktiv, nennt aber weder einen Starttermin noch Fortschritte im Detail.",
           "quelle": "ifun.de",
           "url": "https://www.ifun.de/siri-ai-in-europa-apple-aeussert-sich-zum-stand-der-gespraeche-297492/",
           "zeit": "15.12.2026, 16:46"
@@ -24,46 +31,46 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "Vision Pro: Apple fährt den Verkauf deutlich zurück",
-          "text": "Laut Bloomberg-Reporter Mark Gurman lässt sich das Headset in den USA nur noch in drei von 269 Apple Stores zur Abholung bestellen, mit Wartezeit bis Februar 2027. Mitarbeiter sprechen intern von einem toten Produkt.",
+          "titel": "Viele Lücken und erste Exploits: Apple-Geräte dringend patchen",
+          "text": "Mit Version 27.3 hat Apple mehrere Hundert Sicherheitslücken geschlossen, inzwischen kursieren öffentliche Exploits für macOS. Eine Lücke wurde bereits für Angriffe auf Chrome-Nutzer eingesetzt, für iOS 26 und iOS 18 fehlen Patches bisher ganz.",
           "quelle": "heise online",
-          "url": "https://www.heise.de/news/Apple-Vision-Pro-ist-in-den-USA-kaum-noch-erhaeltlich-11564600.html",
-          "zeit": "17.12.2026, 15:33"
+          "url": "https://www.heise.de/news/Viele-Luecken-erste-Exploits-Apple-Nutzer-sollten-dringend-patchen-11566672.html",
+          "zeit": "18.12.2026, 18:50"
         },
         {
-          "titel": "Erste öffentliche Beta von iOS 27.4 ist da",
-          "text": "Zwei Tage nach den Entwicklerversionen hat Apple die öffentlichen Betas von iOS 27.4, iPadOS 27.4, macOS Golden Gate 27.4, tvOS 27.4 und watchOS 27.4 freigegeben. Neu sind unter anderem eine Bildersuche in Safari und zusätzliche Einstellungen für englische Siri-AI-Stimmen.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/17/apple-seeds-first-ios-27-4-public-beta/",
-          "zeit": "17.12.2026"
+          "titel": "Patentstreit: Aus 110,7 Millionen Dollar werden 2 Dollar",
+          "text": "Eine US-Bundesrichterin in Delaware hat den Schadenersatz für die spanische TOT Power Control praktisch gestrichen, die Patentverletzung bleibt aber festgestellt. Dem Unternehmen gelang es nicht zu belegen, welcher Wertanteil seiner Mobilfunktechnik auf das betroffene 3G-Patent entfällt.",
+          "quelle": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/18/apple-now-owes-just-2-rather-than-110-7-million-in-patent-dispute/",
+          "zeit": "18.12.2026, 21:30"
         },
         {
-          "titel": "Hinweise auf ein Zwischenupdate iOS 27.3.1",
-          "text": "In Zugriffsstatistiken tauchen erste Spuren von iOS 27.3.1 auf, was in der Vergangenheit ein zuverlässiger Hinweis auf ein bevorstehendes Update war. Erwartet werden vor allem Fehlerbehebungen und Sicherheitskorrekturen nach dem großen iOS 27.3.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/17/apple-arbeitet-bereits-an-ios-27-3-1/",
-          "zeit": "17.12.2026, 21:33"
+          "titel": "Apple will OpenAIs Gegenklage abweisen lassen",
+          "text": "Im Verfahren um angeblich gestohlene Geschäftsgeheimnisse beantragt Apple die Abweisung der zwölf Gegenansprüche von OpenAI. Dabei nutzt Apple ausgerechnet die Argumente, mit denen sich OpenAI zuvor erfolgreich gegen eine Klage von xAI verteidigt hatte.",
+          "quelle": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/18/apple-cites-openais-own-defense-against-xai-in-bid-to-dismiss-countersuit/",
+          "zeit": "19.12.2026, 02:54"
         },
         {
-          "titel": "App Store: Wechsel zu einer neuen App samt Daten möglich",
-          "text": "Mit iOS 27.2 und iPadOS 27.2 können Entwickler Nutzern den Umstieg auf eine andere App inklusive Daten und Einstellungen anbieten. Die Funktion läuft unter dem Namen App Replacement und soll Nachfolge-Apps den Start erleichtern.",
-          "quelle": "iPhone-Ticker",
-          "url": "https://www.iphone-ticker.de/app-replacement-apple-vereinfacht-den-wechsel-zu-neuen-iphone-apps-292973/",
-          "zeit": "17.12.2026, 07:58"
+          "titel": "iOS 27.4 im Code: Siri AI für HomePod 2 und acht neue Sprachen",
+          "text": "Im Code der Beta finden sich Hinweise auf Siri AI für den HomePod der zweiten Generation sowie auf einen Router, der Anfragen auf die passenden Modelle in der Private Cloud Compute verteilt. Apple Intelligence soll zudem acht weitere Sprachen lernen, darunter Polnisch und Finnisch.",
+          "quelle": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/18/ios-27-4-reveals-new-features-coming-to-iphone-duo-siri-ai-more/",
+          "zeit": "18.12.2026, 19:23"
         },
         {
-          "titel": "Selbstreparatur-Programm startet in Indien",
-          "text": "Kundinnen und Kunden in Indien können über den Partner Servify Originalteile und Werkzeuge für Reparaturen in Eigenregie kaufen. Abgedeckt sind ausgewählte Modelle von iPhone, iPad, Mac und Studio Display.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/17/apple-expands-self-service-repair-to-india/",
-          "zeit": "17.12.2026"
+          "titel": "iPad mini im Teardown: bessere Reparierbarkeit",
+          "text": "iFixit vergibt für das neue OLED-iPad-mini fünf von zehn Punkten, der Vorgänger kam auf drei. Gelobt werden der teilbare Displayklebstoff, verbesserte Akkuklebestreifen und der separat tauschbare USB-C-Anschluss.",
+          "quelle": "ifun.de",
+          "url": "https://www.ifun.de/neues-ipad-mini-zerlegt-apple-verbessert-reparierbarkeit-297782/",
+          "zeit": "18.12.2026, 11:05"
         },
         {
-          "titel": "Britische Behörde prüft erste Interoperabilitätsanfrage",
-          "text": "Die Wettbewerbsbehörde CMA hat Apples Umgang mit der ersten Interoperabilitätsanfrage britischer Entwickler geprüft. Apple lehnte sie ab, die Behörde hält die Begründung für nachvollziehbar und sieht bislang keine wesentlichen Beanstandungen.",
-          "quelle": "Apfeltalk",
-          "url": "https://www.apfeltalk.de/magazin/news/britische-behoerde-prueft-apples-erste-interoperabilitaetsanfrage/",
-          "zeit": "17.12.2026, 15:00"
+          "titel": "Gerücht: Dummy-Fotos zeigen mögliches iPhone-18-Design",
+          "text": "Neue Attrappen von iPhone 18, iPhone 18e und iPhone Air 2 deuten auf ein überarbeitetes Kameradesign ohne ausgeprägten Buckel hin. Die Dummys stammen aus Zulieferkreisen und sind von Apple nicht bestätigt.",
+          "quelle": "heise online",
+          "url": "https://www.heise.de/news/iPhone-18-18e-und-Air-2-Neue-Dummy-Fotos-zeigen-moegliches-Design-11566119.html",
+          "zeit": "18.12.2026, 14:08"
         }
       ]
     }
