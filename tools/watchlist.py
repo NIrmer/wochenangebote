@@ -31,7 +31,8 @@ GRUPPEN_NAMEN = ["Obst", "Gemüse", "Fisch", "Tiefkühlkost", "Fleisch und Wurst
 NIE = [r"sülze", r"terrine", r"paw patrol", r"\bkids\b", r"\bkinder", r"ferdi fuchs", r"\bdino", r"linsenwaffel", r"linsen.{0,40}waffel",
        r"tress brüder", r"auflauf", r"gefüllte", r"bedientheke"]
 # ... und auch im Kleintext
-NIE_TEXT = [r"mariniert", r"marinade", r"aspik", r"\bin gelee\b",
+NIE_TEXT = [r"(?<!auch )mariniert",  # "auch mariniert erhältlich" = Natur-Variante ok
+             r"marinade", r"aspik", r"\bin gelee\b",
             # Alkohol nie als Highlight
             r"\d ?% ?vol", r"schaumwein", r"champagn", r"cr[ée]mant", r"prosecco", r"\bsekt\b", r"\bcava\b", r"likör",
             r"spirituose", r"\bbrut\b", r"rotwein", r"weißwein", r"roséwein", r"glühwein"]
@@ -44,7 +45,7 @@ LEBER_TEE = [r"leberwurst", r"teewurst", r"pommersche", r"leberpastete", r"paste
 TIER = [r"tierfutter", r"katze", r"\bhund", r"\bfutter\b", r"purina", r"whiskas", r"felix\b", r"sheba", r"pedigree"]
 GEFLUEGEL = [r"geflügel", r"hähnchen", r"\bpute", r"puten", r"truthahn", r"chicken"]
 SALAT_FERTIG = [r"salatbowl", r"\bbowl\b", r"bohnensalat", r"nudelsalat", r"krautsalat", r"kartoffelsalat", r"fleischsalat",
-                r"eiersalat", r"thunfischsalat", r"wurstsalat", r"gurkensalat", r"obstsalat", r"salat to go", r"salatteller"]
+                r"eiersalat", r"thunfischsalat", r"gemüsesalat", r"rohkostsalat", r"wurstsalat", r"gurkensalat", r"obstsalat", r"salat to go", r"salatteller"]
 TK = [r"tiefkühl", r"tiefgefroren", r"\btk\b", r"frosta", r"iglo"]
 KONSERVE = [r"\bdose\b", r"\bglas\b", r"konserve", r"abtropfgewicht", r"in salzlake", r"eingelegt"]
 EIGENMARKE_SOFTDRINK = [r"\bja!", r"\briver\b", r"freeway", r"k-?classic", r"gut ?& ?günstig", r"herzstücke", r"beste wahl",
@@ -60,19 +61,19 @@ WATCHLIST = [
       exclude=TIER + [r"vegan", r"veggie"]),
     R("Hähnchen", "🍗", "Fleisch und Wurst", any=[r"hähnchen", r"hühnchen", r"chicken", r"geflügel", r"pollo"],
       # Geflügel-Aufschnitt nur von Herta Finesse; nichts Vormariniertes, keine Keulen/Poularde/ganzen Hähnchen
-      exclude=LEBER_TEE + TIER + [r"nudel", r"noodle", r"finesse", r"\bente", r"gans", r"gänse", r"brühe", r"fond\b", r"chips",
+      exclude=LEBER_TEE + TIER + [r"nudel", r"noodle", r"ramen", r"mortadella", r"grillbraten", r"wiener", r"hähnchenschinken", r"finesse", r"\bente", r"gans", r"gänse", r"brühe", r"fond\b", r"chips",
                r"aufschnitt", r"kochschinken", r"geflügelbrust", r"gebacken", r"kebab", r"poularde", r"keule", r"schenkel",
-               r"pollofino", r"pfanne", r"crispy", r"schlemmerfrühstück", r"wurst", r"würstchen", r"gyros", r"curry",
+               r"pollo ?fino", r"pfanne", r"crispy", r"schlemmerfrühstück", r"wurst", r"würstchen", r"gyros", r"curry",
                r"pommes", r"panini", r"\bfix\b", r"geflügelrolle", r"plunder", r"puten", r"\bpute", r"tasche", r"vegan", r"veggie", r"grillhähnchen",
                r"freiland hähnchen", r"knacki", r"reis", r"mahlzeit", r"gericht", r"suppe", r"salat", r"cordon",
                r"pizza", r"salami", r"döner"],
-      exclude_text=[r"aufschnitt", r"gebraten, ein"]),
+      exclude_text=[r"aufschnitt", r"gebraten, ein", r"cordon bleu"]),
     R("Pute", "🦃", "Fleisch und Wurst", any=[r"\bpute", r"puten", r"truthahn"],
       exclude=LEBER_TEE + TIER + [r"pelmeni", r"teigtasche", r"aufschnitt", r"truthahnbrust", r"schinken", r"wurst", r"pfanne",
                                   r"schlemmerfrühstück", r"salami", r"vegan"]),
     R("Lachs", "🍣", "Fisch", any=[r"lachs"],
       exclude=TIER + [r"lachsschinken", r"lachs-?schinken", r"lachsbraten", r"kasseler", r"lachsfarben", r"schlemmer",
-                      r"garnelen", r"\bpizza", r"creme", r"aufstrich", r"gebraten", r"seelachs", r"bagel"]),
+                      r"garnelen", r"\bpizza", r"creme", r"aufstrich", r"gebraten", r"seelachs", r"bagel", r"lamm"]),
     R("Iglo Filegro", "🐟", "Tiefkühlkost", any=[r"filegro"]),
     R("Schlemmerfilet & Fischstäbchen", "🐟", "Tiefkühlkost",
       any=[r"schlemmer.?filet", r"schlemmer.?lachs", r"fischstäbchen", r"fisch-stäbchen", r"backfisch-?stäbchen"]),
@@ -142,19 +143,19 @@ WATCHLIST = [
       all=[r"protein", r"light", r"kalorienreduziert", r"kalorienarm", r"\bzero\b", r"ohne zucker"]),
     # ================= Grundnahrungsmittel & Nice to have =================
     R("Kartoffeln", "🥔", "Gemüse", any=[r"\bkartoffeln\b", r"speisekartoffel", r"drillinge", r"frühkartoffel"],
-      exclude=[r"süßkartoffel", r"salat", r"puffer", r"gratin", r"püree", r"knödel", r"chips", r"pommes", r"bratkartoffel"]),
+      exclude=[r"süßkartoffel", r"salat", r"puffer", r"gratin", r"püree", r"knödel", r"chips", r"pommes", r"bratkartoffel", r"herzogin", r"kroketten", r"rösti"]),
     R("Salat", "🥬", "Gemüse",
       any=[r"blattsalat", r"feldsalat", r"eisbergsalat", r"kopfsalat", r"salatherz", r"mischsalat", r"romana", r"rucola",
-           r"lollo", r"endivie", r"radicchio", r"baby ?leaf", r"pflücksalat", r"bunter salat", r"eichblatt", r"batavia", r"wurzelsalat", r"salat-?mix", r"salatmischung", r"wildkräuter.?salat"],
+           r"lollo", r"endivie", r"radicchio", r"baby ?leaf", r"pflücksalat", r"bunter salat", r"eichblatt", r"batavia", r"wurzelsalat", r"ballensalat", r"salat-?mix", r"salatmischung", r"wildkräuter.?salat"],
       exclude=SALAT_FERTIG + [r"dressing", r"krönung", r"\bfix\b", r"sauce", r"chips", r"pesto", r"salami", r"baguette", r"sandwich", r"wrap"]),
     R("Gemüse", "🥦", "Gemüse",
       any=[r"gemüse", r"brokkoli", r"broccoli", r"blumenkohl", r"paprika", r"zucchini", r"möhre", r"karotte", r"spinat",
            r"champignon", r"\bpilze", r"zwiebel", r"(?<!knob)lauch", r"porree", r"kohl\b", r"kohlrabi", r"wirsing", r"rosenkohl",
            r"(?<!knall)erbsen", r"bohnen", r"edamame", r"kürbis", r"aubergine", r"spargel", r"radieschen", r"gurke", r"tomate",
            r"süßkartoffel", r"sellerie", r"fenchel", r"rote bete", r"rote beete", r"chicorée", r"pastinake", r"rübe", r"ingwer",
-           r"knoblauch", r"mais\b", r"avocado", r"steinpilz", r"pfifferling"],
+           r"knoblauch", r"mais\b", r"avocado", r"steinpilz", r"pfifferling", r"suppengrün"],
       # frisch und Tiefkühl pur – keine Konserven, keine Fertigprodukte, keine Kräuter
-      exclude=SALAT_FERTIG + [r"chips", r"ketchup", r"pesto", r"sauce", r"soße", r"saft", r"suppe", r"brühe", r"eintopf",
+      exclude=SALAT_FERTIG + [r"chips", r"ketchup", r"pesto", r"sauce", r"soße", r"saft", r"suppe(?!ngrün)", r"brühe", r"eintopf",
                r"gewürzgurke", r"essiggurke", r"pizza", r"kuchen", r"popcorn", r"\böl\b", r"aufstrich", r"kaffee", r"chorizo",
                r"tapas", r"nüsse", r"brot\b", r"olive", r"\bente\b", r"käse", r"wurst", r"mett", r"\bfix\b", r"knorr", r"maggi",
                r"tomatenmark", r"passiert", r"passata", r"pringles", r"pommes", r"puffer", r"roulade", r"rahm", r"butter",
@@ -162,21 +163,22 @@ WATCHLIST = [
                r"(?<!wild)kräuter(?!.?salat)", r"^(?!.*tomate).*basilikum", r"petersilie", r"schnittlauch", r"gefüllt", r"knabber", r"snack(?! möhren)", r"vegan",
                r"burger", r"feuerwerk", r"wunderkerze", r"kichererbse", r"kidney", r"weiße bohnen", r"shot", r"smoothie",
                r"true fruits", r"pastete", r"schmalz", r"tasche", r"bifi", r"tasty bites", r"geflügel", r"panini", r"mozzarella", r"lassi", r"tee\b", r"teekanne",
-               r"kernöl", r"truthahn", r"\bpute", r"hähnchen"],
+               r"kernöl", r"truthahn", r"\bpute", r"hähnchen", r"kasseler", r"bauch\b", r"messer",
+               r"silberzwiebel", r"mixed pickles", r"ciabatta"],
       exclude_text=KONSERVE + [r"gemahlen", r"ganze bohnen", r"fett i\.? ?tr", r"speckmantel"]),
     R("Obst", "🍎", "Obst",
       any=[r"banane", r"beere", r"äpfel", r"\bapfel\b", r"birne", r"orange", r"mandarine", r"clementine", r"zitrone", r"grapefruit",
            r"mango", r"melone", r"trauben", r"\bkiwi", r"ananas", r"granatapfel", r"granatäpfel", r"papaya", r"passionsfrucht",
-           r"pflaume", r"physalis", r"limette", r"nektarine", r"pfirsich", r"kirschen", r"\bkaki", r"cripps", r"pink lady", r"datteln", r"pomelo", r"brombiere", r"\bfeigen?\b"],
-      exclude=[r"saft", r"nektar", r"smoothie", r"konfitüre", r"marmelade", r"gelee", r"kuchen", r"joghurt", r"\beis\b", r"chips",
+           r"pflaume", r"physalis", r"litschi", r"lychee", r"limette", r"nektarine", r"pfirsich", r"kirschen", r"\bkaki", r"cripps", r"pink lady", r"datteln", r"pomelo", r"brombiere", r"\bfeigen?\b"],
+      exclude=[r"saft", r"nektar(?!ine)", r"smoothie", r"konfitüre", r"marmelade", r"gelee", r"kuchen", r"joghurt", r"\beis\b", r"chips",
                r"gummi", r"schorle", r"punsch", r"comtess", r"sauce", r"müsli", r"riegel", r"\btee\b", r"limo", r"getränk", r"drink",
                r"essig", r"aroma", r"bonbon", r"schokolade", r"pudding", r"dessert", r"to go", r"wasser\b", r"cider", r"waffel",
                r"keks", r"granini", r"almighurt", r"matjes", r"hering", r"\brum\b", r"finesse", r"ice tea", r"salat", r"hefeteig",
                r"zwerg", r"soft ?cake", r"frischkäse", r"zauber", r"rotkohl", r"preiselbeere", r"getrocknet", r"cranberr", r"\bmix\b",
                r"nüsse", r"knabber", r"likör", r"wein", r"lassi", r"teekanne", r"\btee\b", r"shot",
                r"baguette", r"brot\b", r"spritz", r"allini", r"valensina", r"multi.?vitamin",
-               r"froop", r"traum"],
-      exclude_text=KONSERVE),
+               r"froop", r"traum", r"\bcake\b"],
+      exclude_text=KONSERVE + [r"schokolade"]),
     R("H-Milch", "📦", "Molkerei", any=[r"\bh-?milch\b", r"haltbare.{0,15}milch"],
       exclude=[r"haar", r"körper", r"reinigung", r"schoko", r"kakao", r"drink", r"hafer", r"soja", r"mandel"]),
     R("Milch (LIDL)", "🍼", "Molkerei", store="LIDL", any=[r"\bmilch\b", r"fettarme milch"],
@@ -193,7 +195,7 @@ WATCHLIST = [
                            r"katenschinken", r"abraham", r"bierwurst", r"mortadella", r"schinkenwurst", r"vegan", r"rügenwalder",
                            r"mühlen", r"pizza", r"schinkenwürfel", r"nudel", r"käse-?schinken", r"toast", r"baguette", r"brötchen",
                            r"croissant", r"\bstange", r"schnitzel", r"braten", r"steak", r"kotelett", r"gulasch", r"spicker",
-                           r"krusten", r"paleta", r"iberico", r"fuet"]),
+                           r"krusten", r"paleta", r"iberico", r"fuet", r"ciabatta"]),
     R("Milram Käse", "🧀", "Molkerei", any=[r"milram"],
       all=[r"käse", r"burlander", r"gouda", r"tilsiter", r"edamer", r"bergkäse", r"\bscheiben\b", r"müritzer", r"butterkäse"]),
     R("Patros", "🐐", "Molkerei", any=[r"patros"]),
@@ -214,7 +216,7 @@ WATCHLIST = [
            r"erdnussmus", r"nussmix", r"nuss-mix", r"studentenfutter", r"macadamia", r"pekan", r"nussmus", r"mandelmus", r"nusskern"],
       exclude=[r"schoko", r"nougat", r"nutella", r"praline", r"likör", r"\böl\b", r"drink", r"milch", r"waffel", r"keks", r"cookie",
                r"kuchen", r"\beis\b", r"joghurt", r"ritter", r"milka", r"creme", r"knacker", r"brot\b", r"kakao", r"\blose\b", r"edle tropfen", r"trumpf",
-               r"maronen", r"esskastanie", r"plunder", r"brötchen", r"küsschen", r"wurst", r"bier", r"snack", r"\bcup\b", r"reese"]),
+               r"maronen", r"esskastanie", r"plunder", r"brötchen", r"küsschen", r"wurst", r"bier", r"snack", r"\bcup\b", r"reese", r"baguette", r"brittle", r"häagen"]),
     R("Nudeln (LIDL)", "🍝", "Lebensmittel", store="LIDL",
       any=[r"nudel", r"spaghetti", r"penne", r"fusilli", r"farfalle", r"pasta", r"tagliatelle", r"barilla", r"combino"],
       exclude=[r"waffel", r"chips", r"fertig", r"suppe", r"salat", r"sauce", r"soße", r"pfanne", r"brot", r"brötchen", r"bowl",
@@ -266,7 +268,7 @@ WATCHLIST = [
                r"vanish", r"kneipp", r"wc.?frisch", r"somat", r"\bfit\b", r"palmolive", r"palm-olive", r"head ?& ?shoulders",
                r"softlan", r"jule", r"jolea", r"sagrotan.{0,60}(wäsche|hygienespüler|xxl|3 ?l)", r"hygienespüler", r"\btier",
                r"\bfell", r"auto", r"scheibe", r"enteiser", r"cockpit", r"felgen", r"grill", r"backofen.?spray", r"\bset\b",
-               r"bürste", r"spender", r"halter", r"gerät", r"sauger", r"roboter"]),
+               r"bürste", r"spender", r"halter", r"gerät", r"sauger", r"roboter", r"schere", r"messer", r"schärfer", r"fiskars"]),
 ]
 
 # Allgemeine Sammelregeln (Obst, Gemüse …) zuletzt prüfen, damit spezielle Regeln (Tee, Lassi, Lachs …) vorher greifen

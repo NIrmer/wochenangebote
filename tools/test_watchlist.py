@@ -96,6 +96,33 @@ FAELLE = [
     ("EDEKA", "Salatmischung", "GUT&GÜNSTIG", "versch. Sorten 150g/200g Beutel", "Gemüse", "Salat"),
     ("REWE", "Gelbfleischige Honeypomelo / Pinkfleischige Honeypomelo", "", "China Kl. I", "Lebensmittel > Obst", "Obst"),
     ("EDEKA", "Steinpilze oder Pfifferlinge", "EDEKA Herzstücke", "handverlesen 300g Schale", "Gemüse", "Gemüse"),
+    # ---- KW 52: Fehltreffer
+    ("EDEKA", "Neuseeländische Lammlachse", "", "100g", "Fleisch und Wurst", None),
+    ("LIDL", "Lammlachse", "Deluxe", "Ca. 243 g", "Lebensmittel", None),
+    ("EDEKA", "Kasseler-Zwiebelbauch", "", "saftig und fein gewürzt, 100g", "Fleisch und Wurst", None),
+    ("LIDL", "Gemüsemesser / Kleines Kochmesser / Brotmesser / Santokumesser", "FISKARS", "japanischer Stahl", "Möbel und Wohnen > Küche", None),
+    ("LIDL", "Rollsharp Messerschärfer / Allzweckschere", "FISKARS", "Keramik-Schleifscheibe", "Drogerie und Haushalt", None),
+    ("LIDL", "Gemüsesalat", "CHEF SELECT", "Versch. Sorten., Gekühlt. je 400 g", "Lebensmittel", None),
+    ("LIDL", "Silberzwiebeln/ Mixed Pickles", "LET'S HAVE A PARTY!", "je 300 g", "Lebensmittel > Konserven", None),
+    ("EDEKA", "Herzogin-Kartoffeln", "EDEKA Genussmomente", "600g Beutel, tiefgefroren", "Tiefkühlkost", None),
+    ("EDEKA", "Traubenspieß", "", "mit Vollmilchschokolade 100g", "Obst", None),
+    ("LIDL", "Mini Cake Kirsche / Mini Cake Birne", "BOUJEE", "Tiefgefroren 110 g", "Lebensmittel > Süßigkeiten", None),
+    ("EDEKA", "Walnussbaguette", "", "knuspriges Weizenbaguette", "Brot und Backwaren", None),
+    ("REWE", "Macadamia Nut Brittle", "Häagen Dazs", "Eiscreme 460-ml-Becher", "Lebensmittel > Eis", None),
+    ("REWE", "Hot Chicken Ramen oder Hot Chicken Ramen", "Samyang", "130-g-Btl.", "Lebensmittel", None),
+    ("REWE", "Geflügel Mortadella", "Wiesenhof", "versch. Sorten 100-g-Pckg.", "Lebensmittel", None),
+    ("EDEKA", "Hähnchen-Grillbraten, Hähnchenbrustfilet oder Geflügel-Braten", "Wiesenhof", "in Scheiben geschnitten, 80g", "Fleisch und Wurst", None),
+    ("EDEKA", "Pollo Fino Spicy-Sauce", "Tischfertig", "pikant im Geschmack, SB-verpackt", "Fleisch und Wurst", None),
+    ("LIDL", "Hähnchen-Schnitte", "Metzgerfrisch", "Cordon Bleu Art. Je 750 g", "Lebensmittel", None),
+    ("EDEKA", "Ciabatta mit Schinken und Röstzwiebeln", "Käfer", "290g Laib", "Brot und Backwaren", None),
+    ("LIDL", "Delikatess Geflügel-Wiener", "DULANO", "Versch. Sorten, Gekühlt. je 300 g", "Lebensmittel", None),
+    ("LIDL", "Schinken/ Hähnchenschinken", "Herta", "Versch. Sorten, Gekühlt. 140g", "Lebensmittel", None),
+    # ---- KW 52: verpasste Treffer
+    ("EDEKA", "Norwegisches Lachsfilet", "", "auch mariniert erhältlich, ideal zum Braten, 100g", "Fisch", "Lachs"),
+    ("LIDL", "Nektarinen", "", "Klasse I", "Lebensmittel > Obst > Steinobst", "Obst"),
+    ("LIDL", "Litschi", "", "Klasse I", "Lebensmittel > Obst > Litschi", "Obst"),
+    ("EDEKA", "Ballensalat-Trio-Mix", "EDEKA Herzstücke", "mit Wurzelballen Stück", "Gemüse", "Salat"),
+    ("EDEKA", "Suppengrün", "", "500g Bund", "Gemüse", "Gemüse"),
 ]
 
 def main():

@@ -2201,6 +2201,312 @@
     "preis": 22.6,
     "eur_l": 3.18
    }
+  ],
+  "2026-W52": [
+   {
+    "markt": "Trinkgut",
+    "marke": "Hasseröder",
+    "produkt": "Pils",
+    "gebinde": "20 × 0,5 l",
+    "preis": 7.99,
+    "eur_l": 0.8
+   },
+   {
+    "markt": "Netto",
+    "marke": "Hasseröder",
+    "produkt": "Premium Pils",
+    "gebinde": "20 × 0,5 l",
+    "preis": 8.49,
+    "eur_l": 0.85
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Hasseröder",
+    "produkt": "Premium Pils",
+    "gebinde": "20 × 0,5 l",
+    "preis": 8.99,
+    "eur_l": 0.9
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Krombacher",
+    "produkt": "Pils / Radler",
+    "gebinde": "20 × 0,5 l",
+    "preis": 10.99,
+    "eur_l": 1.1
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Krombacher",
+    "produkt": "Pils / Radler",
+    "gebinde": "20 × 0,5 l",
+    "preis": 10.99,
+    "eur_l": 1.1
+   },
+   {
+    "markt": "Netto",
+    "marke": "Warsteiner",
+    "produkt": "Premium Pilsener",
+    "gebinde": "48 × 0,33 l",
+    "preis": 19.98,
+    "eur_l": 1.26
+   },
+   {
+    "markt": "Netto",
+    "marke": "König",
+    "produkt": "Pilsener / Alkoholfrei",
+    "gebinde": "24 × 0,33 l",
+    "preis": 10.99,
+    "eur_l": 1.39
+   },
+   {
+    "markt": "EDEKA",
+    "marke": "Krombacher",
+    "produkt": "",
+    "gebinde": "24 × 0,33 l",
+    "preis": 10.99,
+    "eur_l": 1.39
+   },
+   {
+    "markt": "Netto",
+    "marke": "Allgäuer Büble",
+    "produkt": "Edelbräu / Bayrisch Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 13.99,
+    "eur_l": 1.4
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Tyskie",
+    "produkt": "Premium-Pils",
+    "gebinde": "20 × 0,5 l",
+    "preis": 13.99,
+    "eur_l": 1.4
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Paulaner",
+    "produkt": "Hefe-Weißbier Original naturtrüb / Hefe-Weißbier Alkoholfrei 0,0 %",
+    "gebinde": "20 × 0,5 l",
+    "preis": 13.99,
+    "eur_l": 1.4
+   },
+   {
+    "markt": "Netto",
+    "marke": "Gilde",
+    "produkt": "Ratskeller Premium Pils oder Radeberger Pilsner",
+    "gebinde": "24 × 0,33 l",
+    "preis": 11.49,
+    "eur_l": 1.45
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Oberdorfer",
+    "produkt": "Helles",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.5
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Köstritzer",
+    "produkt": "Schwarzbier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.5
+   },
+   {
+    "markt": "combi",
+    "marke": "Aktien",
+    "produkt": "Zwick'l Kellerbier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.5
+   },
+   {
+    "markt": "METRO",
+    "marke": "Jever",
+    "produkt": "",
+    "gebinde": "20 × 0,5 l",
+    "preis": 15.46,
+    "eur_l": 1.55
+   },
+   {
+    "markt": "METRO",
+    "marke": "Krombacher",
+    "produkt": "",
+    "gebinde": "20 × 0,5 l",
+    "preis": 15.46,
+    "eur_l": 1.55
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Maisel's",
+    "produkt": "Weisse",
+    "gebinde": "20 × 0,5 l",
+    "preis": 15.99,
+    "eur_l": 1.6
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Zirndorfer",
+    "produkt": "Landbier / Kellerbier / Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 15.99,
+    "eur_l": 1.6
+   },
+   {
+    "markt": "METRO",
+    "marke": "Bitburger",
+    "produkt": "Pils",
+    "gebinde": "20 × 0,5 l",
+    "preis": 16.65,
+    "eur_l": 1.66
+   },
+   {
+    "markt": "METRO",
+    "marke": "Chiemseer",
+    "produkt": "Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 16.89,
+    "eur_l": 1.69
+   },
+   {
+    "markt": "METRO",
+    "marke": "Tyskie",
+    "produkt": "Premium Pils",
+    "gebinde": "20 × 0,5 l",
+    "preis": 17.84,
+    "eur_l": 1.78
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Weltenburger",
+    "produkt": "Kloster",
+    "gebinde": "20 × 0,5 l",
+    "preis": 17.99,
+    "eur_l": 1.8
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Benediktiner",
+    "produkt": "Hell / Hell Alkoholfrei",
+    "gebinde": "20 × 0,5 l",
+    "preis": 17.99,
+    "eur_l": 1.8
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Mönchshof",
+    "produkt": "Bockbier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 17.99,
+    "eur_l": 1.8
+   },
+   {
+    "markt": "EDEKA",
+    "marke": "Mönchshof",
+    "produkt": "bayerische Bierspezialitäten",
+    "gebinde": "20 × 0,5 l",
+    "preis": 17.99,
+    "eur_l": 1.8
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Kloster Andechs",
+    "produkt": "Weißbier Hell / Weißbier Alkoholfrei / Apfelweiße",
+    "gebinde": "20 × 0,5 l",
+    "preis": 18.99,
+    "eur_l": 1.9
+   },
+   {
+    "markt": "ALDI Nord",
+    "marke": "Heineken",
+    "produkt": "Original",
+    "gebinde": "12 × 0,33 l",
+    "preis": 7.99,
+    "eur_l": 2.02
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Brauhaus Tegernsee",
+    "produkt": "Hell / Hell alkoholfrei / Spezial",
+    "gebinde": "20 × 0,5 l",
+    "preis": 20.99,
+    "eur_l": 2.1
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Rut Wiess",
+    "produkt": "Kölsch",
+    "gebinde": "20 × 0,33 l",
+    "preis": 13.99,
+    "eur_l": 2.12
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Peroni",
+    "produkt": "Nastro Azzurro",
+    "gebinde": "24 × 0,33 l",
+    "preis": 16.99,
+    "eur_l": 2.15
+   },
+   {
+    "markt": "Netto",
+    "marke": "Corona",
+    "produkt": "Extra Lager / Cero",
+    "gebinde": "20 × 0,355 l",
+    "preis": 15.99,
+    "eur_l": 2.25
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Bayreuther Brauhaus",
+    "produkt": "Hell",
+    "gebinde": "20 × 0,33 l",
+    "preis": 14.99,
+    "eur_l": 2.27
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Paulaner",
+    "produkt": "Original Münchner Hell",
+    "gebinde": "20 × 0,33 l",
+    "preis": 14.99,
+    "eur_l": 2.27
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "Oberdorfer",
+    "produkt": "Helles",
+    "gebinde": "20 × 0,33 l",
+    "preis": 14.99,
+    "eur_l": 2.27
+   },
+   {
+    "markt": "METRO",
+    "marke": "Flensburger",
+    "produkt": "Pilsener",
+    "gebinde": "20 × 0,33 l",
+    "preis": 15.82,
+    "eur_l": 2.4
+   },
+   {
+    "markt": "Trinkgut",
+    "marke": "San Miguel",
+    "produkt": "Especial",
+    "gebinde": "24 × 0,33 l",
+    "preis": 20.99,
+    "eur_l": 2.65
+   },
+   {
+    "markt": "METRO",
+    "marke": "Peroni",
+    "produkt": "Nastro Azzurro",
+    "gebinde": "24 × 0,33 l",
+    "preis": 21.41,
+    "eur_l": 2.7
+   }
   ]
  }
 }
