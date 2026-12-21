@@ -1,5 +1,5 @@
 {
-  "stand": "20.12.2026, 07:32",
+  "stand": "21.12.2026, 07:30",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
@@ -11,18 +11,18 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "Siri-Team soll die nächste Generation von KI-Agenten bauen",
-          "text": "Eine neue Stellenanzeige von Apple sucht einen Machine Learning Research Engineer für das Siri Agent Modeling in Cupertino. Laut Ausschreibung baut das Team die nächste Generation von Agenten und soll sie für rund eine Milliarde Nutzer ausrollen, wobei die Sprachmodelle effizient direkt auf dem Gerät laufen sollen. Einen Termin nennt Apple nicht, Bloomberg-Reporter Mark Gurman erwartet eine deutlich proaktivere Siri frühestens 2027.",
+          "titel": "Japan bekommt 2027 drei iPhone Funktionen, die in der EU längst offen sind",
+          "text": "Die japanische Wettbewerbsbehörde JFTC berichtet in ihrem ersten Jahresbericht zum Mobile Software Competition Act, dass Apple 2027 drei iPhone Funktionen für Zubehörhersteller öffnet: Benachrichtigungen samt Antworten auf Smartwatches von Drittanbietern, Kopplung über Näherungserkennung und das Teilen gespeicherter WLAN Zugangsdaten. Genau diese drei Schnittstellen hat Apple in der EU bereits wegen des Digital Markets Act freigegeben. Der Vergleich zeigt, dass Apple die vom DMA erzwungene Interoperabilität inzwischen auch in anderen Regionen umsetzt, während Siri AI auf iPhone und iPad in der EU weiterhin fehlt.",
           "quelle": "9to5Mac",
-          "url": "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/",
-          "zeit": "19.12.2026, 23:11"
+          "url": "https://9to5mac.com/2026/12/20/iphone-notification-replies-third-party-smartwatches-japan/",
+          "zeit": "20.12.2026, 18:44"
         },
         {
-          "titel": "Hintergrund: Siri AI in der EU nur auf Mac und Vision Pro",
-          "text": "Zum eigentlichen EU-Streit gab es in den letzten 24 Stunden keine neue Meldung. Apples eigene Übersicht zu den 27.3-Updates hält weiterhin fest, dass Siri AI in der EU unter iOS, iPadOS, watchOS und tvOS sowie auf dem HomePod mini 2 nicht verfügbar ist, nutzbar bleibt die Funktion in Europa nur unter macOS und visionOS.",
-          "quelle": "Apple Newsroom",
-          "url": "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/",
-          "zeit": "14.12.2026"
+          "titel": "Hintergrund: Apple sucht weiter eine Lösung, nennt aber keinen Termin",
+          "text": "Bei der Eröffnung des Berliner Developer Centers sagte Apple Chef John Ternus, man wolle Siri AI auch in Europa anbieten und arbeite an einer Lösung, die den eigenen Datenschutzansprüchen genügt. Einen Zeitplan nannte er nicht. Auf Mac und Vision Pro ist Siri AI in der EU verfügbar, auf iPhone und iPad nicht.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/11/siri-ai-eu-apple-chef/",
+          "zeit": "11.12.2026"
         }
       ]
     },
@@ -31,25 +31,25 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "iOS 27.4: Beta enthält versteckte Funktionen für iPhone Duo und HomePod",
-          "text": "In der ersten Beta von iOS 27.4 steckt laut dem Leaker pdfu eine Funktion, die gespeicherte Passwörter auf dem iPhone Duo schneller per Touch ID freigibt, ohne vorherigen Tipp auf eine Schaltfläche. Außerdem ist die Home-App darauf vorbereitet, Siri AI auch auf dem HomePod der zweiten Generation freizuschalten, bisher gibt es die Funktion nur auf dem HomePod mini 2.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/19/ios27-beta-funktionen-iphone-duo/",
-          "zeit": "19.12.2026"
-        },
-        {
-          "titel": "Grok Build gibt KI-Agenten eigene virtuelle Macs",
-          "text": "Die Cloud-Agenten des Coding-Dienstes Grok Build laufen jetzt als Beta auf macOS. Jeder Agent bekommt einen virtuellen Mac mit vorinstalliertem Xcode und iOS-Simulator, kann Änderungen testen und Screenshots sowie eine Bildschirmaufnahme an den Pull Request hängen, ein eigener eingeschalteter Mac ist dafür nicht nötig.",
+          "titel": "Siri Vergleich: Frist für Ansprüche läuft heute ab",
+          "text": "Für den 250 Millionen Dollar schweren US Vergleich wegen verspäteter Siri und Apple Intelligence Funktionen endet die Antragsfrist am heutigen Montag. Anspruch haben nur Erstkäufer von sieben iPhone Modellen in den USA, die Auszahlung liegt bei etwa 25 Dollar pro Gerät.",
           "quelle": "9to5Mac",
-          "url": "https://9to5mac.com/2026/12/19/grok-build-virtual-mac-iphone-apps/",
-          "zeit": "19.12.2026, 18:00"
+          "url": "https://9to5mac.com/2026/12/20/apple-siri-settlement-claim-deadline/",
+          "zeit": "20.12.2026, 22:40"
         },
         {
-          "titel": "Apple Store bei Philadelphia schließt für den Umbau",
-          "text": "Apple schließt seine Filiale in der Mall King of Prussia bei Philadelphia am 9. Januar um 21 Uhr Ortszeit für Renovierungsarbeiten. Der Laden zeigt noch das klassische Ladendesign, ein Termin für die Wiedereröffnung steht nicht fest.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/19/apple-store-king-of-prussia-renovations/",
-          "zeit": "19.12.2026, 16:34"
+          "titel": "Apple TV stellt fünf der 20 besten Serien des Jahres",
+          "text": "Die Television Critics Association hat ihre Bestenliste für 2026 veröffentlicht, darunter fünf Apple Originals wie Slow Horses und Shrinking. Damit ist Apple TV stärker vertreten als jeder andere Anbieter, HBO und die Disney Marken kommen auf je vier Titel.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/21/apple-tv-serien-jahres2026-television/",
+          "zeit": "21.12.2026, 07:07"
+        },
+        {
+          "titel": "Gerücht: iPhone 20 Pro soll Glasrückseite und Titanplateau bekommen",
+          "text": "Laut Weibo Leaks plant Apple für das Jubiläumsmodell im Herbst 2027 eine Glasrückseite fürs kabellose Laden und ein Kamera Plateau aus Titan. Das Standardmodell iPhone 20 soll äußerlich fast unverändert bleiben. Die Angaben stammen von Leakern und sind unbestätigt.",
+          "quelle": "iTopnews",
+          "url": "https://www.itopnews.de/2026/12/iphone-20-und-20-pro-neues-zu-design-und-der-kamera/",
+          "zeit": "21.12.2026, 06:26"
         }
       ]
     }
