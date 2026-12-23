@@ -1,5 +1,5 @@
 {
-  "stand": "22.12.2026, 07:29",
+  "stand": "23.12.2026, 07:29",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
@@ -11,16 +11,16 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "Apple entwickelt KI Agenten, die direkt auf dem Gerät laufen",
-          "text": "Aus einer Stellenanzeige des Siri Teams vom 19. Dezember geht hervor, dass Apple Assistenzfunktionen baut, die komplexe Aufgaben in mehrere Schritte zerlegen und lokal auf dem iPhone abarbeiten, statt vor allem auf Cloud Server zuzugreifen. Gesucht werden Fachleute für kleine Sprachmodelle und für deren Optimierung auf die begrenzte Hardware von Endgeräten. Apple begründet den Ansatz mit Effizienz und Datenschutz, genau dem Argument, mit dem der Konzern auch seine Haltung im DMA Streit mit Brüssel verteidigt. Ein Termin oder eine Geräteliste wird nicht genannt.",
-          "quelle": "ifun",
-          "url": "https://www.ifun.de/siri-apple-entwickelt-lokale-ki-agenten-297875/",
-          "zeit": "21.12.2026, 09:20"
+          "titel": "Frag Musik und Frag den App Store: neue KI Suche in iOS 27.4, EU Start offen",
+          "text": "Im Code der Betaversionen von iOS 27.4 und iPadOS 27.4 stecken zwei neue Suchfunktionen auf Basis von Siri AI, die in Apple Music und im App Store im Dialog Musik, Playlists, Konzerte und Apps finden sollen. Apple weist im Code darauf hin, dass Anfragen auch von vertrauenswürdigen Drittanbietern verarbeitet und Fragen, Antworten sowie Analysedaten für einen begrenzten Zeitraum gespeichert werden. Ob die Funktionen auch in der EU freigeschaltet werden, ist bislang offen.",
+          "quelle": "heise online",
+          "url": "https://www.heise.de/news/Apple-plant-wohl-neue-KI-Funktionen-bei-Music-und-App-Store-samt-Datensammlung-11568762.html",
+          "zeit": "22.12.2026, 13:35"
         },
         {
-          "titel": "Hintergrund: Apple spricht von konstruktiven Gesprächen, ohne Zeitplan",
-          "text": "Apple erklärte zuletzt, man arbeite konstruktiv mit der EU an einem Weg nach vorn, ließ aber offen, ob sich beide Seiten angenähert haben. Strittig bleibt, ob konkurrierende KI Anbieter auf Wunsch der Nutzer dieselben Systemfunktionen nutzen dürfen wie Apples eigener Assistent. Auf Mac und Vision Pro ist Siri AI in der EU verfügbar, auf iPhone und iPad nicht.",
-          "quelle": "ifun",
+          "titel": "Hintergrund: Apple nennt die Gespräche mit der EU konstruktiv, ohne Zeitplan",
+          "text": "Zu den Updates auf iOS 27.3 erklärte Apple, man arbeite konstruktiv mit der EU an einem Weg nach vorn. Einen Starttermin für Siri AI auf iPhone und iPad in der EU nennt der Konzern weiterhin nicht, im Kern geht es um den Zugriff konkurrierender KI Assistenten auf Systemfunktionen.",
+          "quelle": "iFun",
           "url": "https://www.ifun.de/siri-ai-in-europa-apple-aeussert-sich-zum-stand-der-gespraeche-297492/",
           "zeit": "15.12.2026, 16:46"
         }
@@ -31,25 +31,39 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "iOS 27.3.1 schließt drei Sicherheitslücken, eine wurde wohl ausgenutzt",
-          "text": "Apple hat iOS, iPadOS, macOS, watchOS, tvOS und visionOS 27.3.1 veröffentlicht sowie Updates für ältere Systeme. Eine Lücke in der Backup Komponente erlaubte Codeausführung über eine präparierte Datenbank und wurde laut Apple in gezielten Angriffen gegen einzelne Personen genutzt. Dazu kommen eine WebKit Lücke, über die Webseiten trotz iCloud Privat Relay die IP Adresse auslesen konnten, und ein Fehler bei der Zertifikatsprüfung.",
-          "quelle": "Apfelpatient",
-          "url": "https://www.apfelpatient.de/news/ios-27-3-1-macos-27-3-1-updates",
-          "zeit": "21.12.2026, 20:40"
+          "titel": "Ausgenutzte Lücke in MobileBackup: Apple patcht alle Systeme",
+          "text": "iOS 27.3.1 und iPadOS 27.3.1 schließen drei Lücken, darunter eine in der Routine MobileBackup, über die eine manipulierte SQLite Datenbank beliebigen Code ausführen konnte. Laut Apple gab es bereits Angriffe auf bestimmte Zielpersonen, entdeckt wurde das Problem vom Citizen Lab der Universität Toronto.",
+          "quelle": "heise online",
+          "url": "https://www.heise.de/news/Apple-gibt-iOS-27-3-1-und-weitere-Updates-raus-Patch-fuer-ausgenutzte-Luecke-11568892.html",
+          "zeit": "22.12.2026, 09:26"
         },
         {
-          "titel": "Produkt des Jahres: MacBook Neo vor iPhone Duo",
-          "text": "In der Jahresabstimmung der MacRumors Redaktion liegt das MacBook Neo vorn, gelobt werden der niedrige Preis und Bauteile aus teureren Geräten. Auf Platz zwei folgt das iPhone Duo, das mehrere Autoren als erstes Apple Produkt seit Jahren bezeichnen, das sie wieder begeistert hat.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/21/apple-2026-product-of-the-year/",
-          "zeit": "21.12.2026, 22:04"
+          "titel": "iPhones mit iOS 26 bekommen den aktuellen Sicherheitspatch bisher nicht",
+          "text": "Die Korrektur steckt in iOS 27.3.1, in iOS 18.7.13 für sehr alte iPhones und in iPadOS 26.7.5, für iPhones mit iOS 26 fehlt sie. Ein zunächst genanntes iOS 26.7.4 verschwand wieder aus Apples Sicherheitsdokument, offenbar endet damit die Pflege von iOS 26 auf dem iPhone.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/22/apple-stellt-die-sicherheitsupdates-fuer-ios-26-womoeglich-ein/",
+          "zeit": "22.12.2026, 19:25"
         },
         {
-          "titel": "Ausblick: mehr als 22 neue Apple Produkte für 2027 erwartet",
-          "text": "Eine Übersicht nennt für das kommende Jahr unter anderem iPhone 18 und 18e, ein iPhone Air 2, neue iPad Modelle, MacBook Neo 2 sowie Apple Watch Series 13, Ultra 5 und SE 4 mit überarbeitetem Design. Dazu kommen Apple Vision Smart Glasses, AirPods Pro 4 und ein HomeView Ultra Display. Alle Angaben beruhen auf Gerüchten und sind unbestätigt.",
-          "quelle": "9to5Mac",
-          "url": "https://9to5mac.com/2026/12/21/apple-will-launch-22-new-products-next-year-heres-whats-coming/",
-          "zeit": "21.12.2026, 20:53"
+          "titel": "Apple schiebt eine überarbeitete Beta 1 von iOS 27.4 nach",
+          "text": "Apple hat die erste Testversion von iOS 27.4, iPadOS 27.4, macOS 27.4, watchOS 27.4, tvOS 27.4 und visionOS 27.4 durch eine überarbeitete Fassung ersetzt und nennt dafür keinen Grund. Naheliegend ist, dass die Sicherheitskorrekturen vom Vorabend nun auch in der Beta stecken, die Beta 2 wird erst im Januar erwartet.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/22/apple-beta1-ios27-macos27-co/",
+          "zeit": "22.12.2026, 21:44"
+        },
+        {
+          "titel": "Apple TV meldet zwei Startrekorde kurz vor Weihnachten",
+          "text": "Die vierteilige Dokuserie TIMBERLAKE verzeichnet den erfolgreichsten Auftakt einer Apple TV Produktion ohne Drehbuch, das Weihnachtsspecial Snoopy präsentiert: 12 Tage bis Weihnachten den besten Start im Bereich Kinder und Familie. Die letzte Folge der Timberlake Serie erscheint am 23. Dezember.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/22/apple-tv-stellt-mit-zwei-neuerscheinungen-neue-zuschauerrekorde-auf/",
+          "zeit": "22.12.2026, 14:15"
+        },
+        {
+          "titel": "Apple Music stimmt mit einem Kurzfilm auf die Halbzeitshow mit Jay-Z ein",
+          "text": "Der einminütige Schwarz Weiß Clip The Distance wird von Jay-Zs neunjähriger Tochter Rumi Carter erzählt und wurde in den Marcy Projects in Brooklyn gedreht. Die Halbzeitshow des Super Bowl läuft am 14. Februar 2027, Apple Music ist seit 2023 ihr Namenssponsor.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/22/super-bowl2027-apple-music-kurzfilm/",
+          "zeit": "22.12.2026, 16:00"
         }
       ]
     }
