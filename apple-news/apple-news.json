@@ -1,9 +1,9 @@
 {
-  "stand": "23.12.2026, 07:29",
+  "stand": "24.12.2026, 07:24",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
-    "wert": "weiterhin blockiert, kein Starttermin"
+    "wert": "weiterhin blockiert"
   },
   "gruppen": [
     {
@@ -11,18 +11,11 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "Frag Musik und Frag den App Store: neue KI Suche in iOS 27.4, EU Start offen",
-          "text": "Im Code der Betaversionen von iOS 27.4 und iPadOS 27.4 stecken zwei neue Suchfunktionen auf Basis von Siri AI, die in Apple Music und im App Store im Dialog Musik, Playlists, Konzerte und Apps finden sollen. Apple weist im Code darauf hin, dass Anfragen auch von vertrauenswürdigen Drittanbietern verarbeitet und Fragen, Antworten sowie Analysedaten für einen begrenzten Zeitraum gespeichert werden. Ob die Funktionen auch in der EU freigeschaltet werden, ist bislang offen.",
-          "quelle": "heise online",
-          "url": "https://www.heise.de/news/Apple-plant-wohl-neue-KI-Funktionen-bei-Music-und-App-Store-samt-Datensammlung-11568762.html",
-          "zeit": "22.12.2026, 13:35"
-        },
-        {
-          "titel": "Hintergrund: Apple nennt die Gespräche mit der EU konstruktiv, ohne Zeitplan",
-          "text": "Zu den Updates auf iOS 27.3 erklärte Apple, man arbeite konstruktiv mit der EU an einem Weg nach vorn. Einen Starttermin für Siri AI auf iPhone und iPad in der EU nennt der Konzern weiterhin nicht, im Kern geht es um den Zugriff konkurrierender KI Assistenten auf Systemfunktionen.",
-          "quelle": "iFun",
+          "titel": "Hintergrund: Gespräche mit Brüssel laufen, kein Starttermin",
+          "text": "In den vergangenen 24 Stunden gab es keine neue Meldung zum Streit um Siri AI in der EU. Zuletzt hatte Apple Mitte Dezember bestätigt, dass die Gespräche mit der EU-Kommission weiterlaufen, ohne einen Termin für den Start der neuen Siri auf iPhone und iPad zu nennen. Die Funktion bleibt in der EU gesperrt, Apple verweist weiter auf die Vorgaben des Digital Markets Act.",
+          "quelle": "ifun.de",
           "url": "https://www.ifun.de/siri-ai-in-europa-apple-aeussert-sich-zum-stand-der-gespraeche-297492/",
-          "zeit": "15.12.2026, 16:46"
+          "zeit": "15.12.2026"
         }
       ]
     },
@@ -31,39 +24,46 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "Ausgenutzte Lücke in MobileBackup: Apple patcht alle Systeme",
-          "text": "iOS 27.3.1 und iPadOS 27.3.1 schließen drei Lücken, darunter eine in der Routine MobileBackup, über die eine manipulierte SQLite Datenbank beliebigen Code ausführen konnte. Laut Apple gab es bereits Angriffe auf bestimmte Zielpersonen, entdeckt wurde das Problem vom Citizen Lab der Universität Toronto.",
-          "quelle": "heise online",
-          "url": "https://www.heise.de/news/Apple-gibt-iOS-27-3-1-und-weitere-Updates-raus-Patch-fuer-ausgenutzte-Luecke-11568892.html",
-          "zeit": "22.12.2026, 09:26"
+          "titel": "iOS 27.3.1 schließt bereits ausgenutzte Lücke",
+          "text": "Apple hat mit iOS 27.3.1 drei Sicherheitslücken geschlossen, eine davon wurde laut Apple möglicherweise bereits für gezielte Angriffe genutzt. Betroffen ist unter anderem die Backup-Komponente, das Update wird allen iPhone- und iPad-Nutzern empfohlen.",
+          "quelle": "Netzwelt",
+          "url": "https://www.netzwelt.de/news/262523-ios-2731-apple-schliesst-drei-luecken-wurde-womoeglich-angriffe-genutzt.html",
+          "zeit": "23.12.2026, 11:57"
         },
         {
-          "titel": "iPhones mit iOS 26 bekommen den aktuellen Sicherheitspatch bisher nicht",
-          "text": "Die Korrektur steckt in iOS 27.3.1, in iOS 18.7.13 für sehr alte iPhones und in iPadOS 26.7.5, für iPhones mit iOS 26 fehlt sie. Ein zunächst genanntes iOS 26.7.4 verschwand wieder aus Apples Sicherheitsdokument, offenbar endet damit die Pflege von iOS 26 auf dem iPhone.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/22/apple-stellt-die-sicherheitsupdates-fuer-ios-26-womoeglich-ein/",
-          "zeit": "22.12.2026, 19:25"
+          "titel": "Apple will Gegenklage von OpenAI abweisen lassen",
+          "text": "Apple hat ein Gericht gebeten, die Gegenklage von OpenAI wegen angeblicher Verletzung von Geschäftsgeheimnissen abzuweisen. Der Streit zwischen beiden Unternehmen geht damit in die nächste Runde.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/23/apple-asks-to-dismiss-trade-secrets-countersuit/",
+          "zeit": "23.12.2026, 13:43"
         },
         {
-          "titel": "Apple schiebt eine überarbeitete Beta 1 von iOS 27.4 nach",
-          "text": "Apple hat die erste Testversion von iOS 27.4, iPadOS 27.4, macOS 27.4, watchOS 27.4, tvOS 27.4 und visionOS 27.4 durch eine überarbeitete Fassung ersetzt und nennt dafür keinen Grund. Naheliegend ist, dass die Sicherheitskorrekturen vom Vorabend nun auch in der Beta stecken, die Beta 2 wird erst im Januar erwartet.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/22/apple-beta1-ios27-macos27-co/",
-          "zeit": "22.12.2026, 21:44"
+          "titel": "Apples TikTok-Konto offenbar gehackt",
+          "text": "Auf dem offiziellen TikTok-Konto von Apple tauchten fremde Inhalte auf, das Konto war zwischenzeitlich kompromittiert. Apple hat das Problem nach eigenen Angaben inzwischen behoben.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/23/apples-tiktok-account-apparently-hacked/",
+          "zeit": "23.12.2026, 18:09"
         },
         {
-          "titel": "Apple TV meldet zwei Startrekorde kurz vor Weihnachten",
-          "text": "Die vierteilige Dokuserie TIMBERLAKE verzeichnet den erfolgreichsten Auftakt einer Apple TV Produktion ohne Drehbuch, das Weihnachtsspecial Snoopy präsentiert: 12 Tage bis Weihnachten den besten Start im Bereich Kinder und Familie. Die letzte Folge der Timberlake Serie erscheint am 23. Dezember.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/22/apple-tv-stellt-mit-zwei-neuerscheinungen-neue-zuschauerrekorde-auf/",
-          "zeit": "22.12.2026, 14:15"
+          "titel": "Neue Regeln für Apple-Accounts von Jugendlichen in Kalifornien",
+          "text": "Ab dem 1. Januar gelten in Kalifornien neue Vorgaben für Apple-Accounts von Minderjährigen, unter anderem zur Altersangabe und zur Weitergabe von Altersstufen an Entwickler. Apple setzt damit ein neues Landesgesetz um.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/23/apple-account-rules-california/",
+          "zeit": "24.12.2026, 00:10"
         },
         {
-          "titel": "Apple Music stimmt mit einem Kurzfilm auf die Halbzeitshow mit Jay-Z ein",
-          "text": "Der einminütige Schwarz Weiß Clip The Distance wird von Jay-Zs neunjähriger Tochter Rumi Carter erzählt und wurde in den Marcy Projects in Brooklyn gedreht. Die Halbzeitshow des Super Bowl läuft am 14. Februar 2027, Apple Music ist seit 2023 ihr Namenssponsor.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/22/super-bowl2027-apple-music-kurzfilm/",
-          "zeit": "22.12.2026, 16:00"
+          "titel": "Apple warnt vor Displayschutz im iPhone Duo",
+          "text": "Laut Apple kann eine Schutzfolie auf dem inneren Display des faltbaren iPhone Duo das Panel beschädigen. Der Konzern rät deshalb ausdrücklich davon ab, dort Displayschutz anzubringen.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/23/screen-protectors-damage-iphone-duo-inner-display/",
+          "zeit": "23.12.2026, 18:00"
+        },
+        {
+          "titel": "Gerücht: AirPods mit Kameras als KI-Gerät",
+          "text": "Einem Analystenbericht zufolge arbeitet Apple an AirPods mit integrierten Kameras, die als zentrales KI-Gerät des Konzerns dienen sollen. Die Angaben sind unbestätigt und als Gerücht einzuordnen.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/23/airpods-with-cameras-could-be-flagship-ai-device/",
+          "zeit": "23.12.2026, 17:00"
         }
       ]
     }
