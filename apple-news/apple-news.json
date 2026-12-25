@@ -1,5 +1,5 @@
 {
-  "stand": "24.12.2026, 07:24",
+  "stand": "25.12.2026, 07:22",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
@@ -11,11 +11,11 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "Hintergrund: Gespräche mit Brüssel laufen, kein Starttermin",
-          "text": "In den vergangenen 24 Stunden gab es keine neue Meldung zum Streit um Siri AI in der EU. Zuletzt hatte Apple Mitte Dezember bestätigt, dass die Gespräche mit der EU-Kommission weiterlaufen, ohne einen Termin für den Start der neuen Siri auf iPhone und iPad zu nennen. Die Funktion bleibt in der EU gesperrt, Apple verweist weiter auf die Vorgaben des Digital Markets Act.",
+          "titel": "Hintergrund: Gespräche laufen, weiterhin kein EU-Starttermin",
+          "text": "Über die Weihnachtstage gab es keine neuen Meldungen zum Streit um Siri AI in der EU. Stand der Dinge bleibt: Apple verhandelt mit der EU-Kommission über die Auslegung des Digital Markets Act und nennt für iPhone und iPad in der EU weiterhin keinen Starttermin. Die Kommission bestreitet, dass der DMA den Start verhindert.",
           "quelle": "ifun.de",
           "url": "https://www.ifun.de/siri-ai-in-europa-apple-aeussert-sich-zum-stand-der-gespraeche-297492/",
-          "zeit": "15.12.2026"
+          "zeit": "15.12.2026, 16:46"
         }
       ]
     },
@@ -24,46 +24,46 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "iOS 27.3.1 schließt bereits ausgenutzte Lücke",
-          "text": "Apple hat mit iOS 27.3.1 drei Sicherheitslücken geschlossen, eine davon wurde laut Apple möglicherweise bereits für gezielte Angriffe genutzt. Betroffen ist unter anderem die Backup-Komponente, das Update wird allen iPhone- und iPad-Nutzern empfohlen.",
-          "quelle": "Netzwelt",
-          "url": "https://www.netzwelt.de/news/262523-ios-2731-apple-schliesst-drei-luecken-wurde-womoeglich-angriffe-genutzt.html",
-          "zeit": "23.12.2026, 11:57"
+          "titel": "Apple TV setzt acht Serien ab",
+          "text": "Apple hat still und leise acht Serien eingestellt, darunter \"Sugar\", \"Dark Matter\" und der \"For All Mankind\"-Ableger \"Star City\". Offiziell angekündigt wurde die Streichung nicht.",
+          "quelle": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/24/apple-tv-cancels-8-shows/",
+          "zeit": "24.12.2026, 20:27"
         },
         {
-          "titel": "Apple will Gegenklage von OpenAI abweisen lassen",
-          "text": "Apple hat ein Gericht gebeten, die Gegenklage von OpenAI wegen angeblicher Verletzung von Geschäftsgeheimnissen abzuweisen. Der Streit zwischen beiden Unternehmen geht damit in die nächste Runde.",
+          "titel": "Walmart schließt Apple-Pay-Einführung bis Anfang 2027 ab",
+          "text": "Die US-Handelskette Walmart will Apple Pay bis Anfang 2027 in allen Filialen unterstützen. Damit fällt einer der letzten großen Verweigerer des Dienstes.",
           "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/23/apple-asks-to-dismiss-trade-secrets-countersuit/",
-          "zeit": "23.12.2026, 13:43"
+          "url": "https://www.macrumors.com/2026/12/24/walmart-apple-pay-rollout-by-early-2027/",
+          "zeit": "24.12.2026, 15:59"
         },
         {
-          "titel": "Apples TikTok-Konto offenbar gehackt",
-          "text": "Auf dem offiziellen TikTok-Konto von Apple tauchten fremde Inhalte auf, das Konto war zwischenzeitlich kompromittiert. Apple hat das Problem nach eigenen Angaben inzwischen behoben.",
+          "titel": "OpenAI stellt ChatGPT und Codex für Intel-Macs ein",
+          "text": "Ab dem 15. Januar laufen die Mac-Apps von ChatGPT und Codex nur noch auf Apple Silicon. Nutzer älterer Intel-Macs müssen auf die Weboberfläche ausweichen.",
           "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/23/apples-tiktok-account-apparently-hacked/",
-          "zeit": "23.12.2026, 18:09"
+          "url": "https://www.macrumors.com/2026/12/24/openai-to-end-chatgpt-and-codex-support-for-intel-macs-on-january-15/",
+          "zeit": "24.12.2026, 12:34"
         },
         {
-          "titel": "Neue Regeln für Apple-Accounts von Jugendlichen in Kalifornien",
-          "text": "Ab dem 1. Januar gelten in Kalifornien neue Vorgaben für Apple-Accounts von Minderjährigen, unter anderem zur Altersangabe und zur Weitergabe von Altersstufen an Entwickler. Apple setzt damit ein neues Landesgesetz um.",
+          "titel": "Apple gab in Japan Wettervorhersagen ohne Lizenz aus",
+          "text": "Japans Wetterbehörde rügt Apple, weil die Wetter-App dort ohne die vorgeschriebene Genehmigung eigene Prognosen verbreitet hat. Apple hat Änderungen angekündigt.",
           "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/23/apple-account-rules-california/",
-          "zeit": "24.12.2026, 00:10"
+          "url": "https://www.macrumors.com/2026/12/24/apple-weather-forecasts-in-japan-without-license/",
+          "zeit": "24.12.2026, 13:52"
         },
         {
-          "titel": "Apple warnt vor Displayschutz im iPhone Duo",
-          "text": "Laut Apple kann eine Schutzfolie auf dem inneren Display des faltbaren iPhone Duo das Panel beschädigen. Der Konzern rät deshalb ausdrücklich davon ab, dort Displayschutz anzubringen.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/23/screen-protectors-damage-iphone-duo-inner-display/",
-          "zeit": "23.12.2026, 18:00"
+          "titel": "Linux läuft jetzt auf Apple-Silicon-Macs bis zum M6",
+          "text": "Die offene Beta von Aurora Silicon bringt Linux neben macOS auf nahezu alle Apple-Silicon-Macs, vom M1 bis zum M6. Die Installation bleibt etwas für erfahrene Nutzer.",
+          "quelle": "Apfeltalk",
+          "url": "https://www.apfeltalk.de/magazin/news/linux-erreicht-die-meisten-apple-silicon-macs-bis-hin-zum-m6/",
+          "zeit": "24.12.2026, 16:00"
         },
         {
-          "titel": "Gerücht: AirPods mit Kameras als KI-Gerät",
-          "text": "Einem Analystenbericht zufolge arbeitet Apple an AirPods mit integrierten Kameras, die als zentrales KI-Gerät des Konzerns dienen sollen. Die Angaben sind unbestätigt und als Gerücht einzuordnen.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/23/airpods-with-cameras-could-be-flagship-ai-device/",
-          "zeit": "23.12.2026, 17:00"
+          "titel": "iOS 27 synchronisiert iCloud-Fotos auf Wunsch sofort",
+          "text": "In iOS 27 lässt sich der Abgleich der iCloud-Fotomediathek manuell anstoßen, statt auf den automatischen Zeitpunkt zu warten. Die Option versteckt sich in den Fotos-Einstellungen.",
+          "quelle": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/24/ios-27-icloud-photos-sync-immediately/",
+          "zeit": "24.12.2026, 22:04"
         }
       ]
     }
