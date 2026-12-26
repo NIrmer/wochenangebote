@@ -1,5 +1,5 @@
 {
-  "stand": "25.12.2026, 07:22",
+  "stand": "26.12.2026, 07:20",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
@@ -11,8 +11,8 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "Hintergrund: Gespräche laufen, weiterhin kein EU-Starttermin",
-          "text": "Über die Weihnachtstage gab es keine neuen Meldungen zum Streit um Siri AI in der EU. Stand der Dinge bleibt: Apple verhandelt mit der EU-Kommission über die Auslegung des Digital Markets Act und nennt für iPhone und iPad in der EU weiterhin keinen Starttermin. Die Kommission bestreitet, dass der DMA den Start verhindert.",
+          "titel": "Hintergrund: Auch über die Feiertage keine Bewegung im EU-Streit",
+          "text": "In den letzten 24 Stunden gab es keine neue Meldung zum Streit um Siri AI in der EU. Unverändert gilt: Apple verhandelt mit der EU-Kommission über die Auslegung des Digital Markets Act und nennt für iPhone und iPad in der EU keinen Starttermin, während Mac und Vision Pro die Funktion bereits bekommen haben. Die Kommission erklärt weiterhin, Apple habe bisher keinen DMA-konformen technischen Vorschlag zur Interoperabilität vorgelegt.",
           "quelle": "ifun.de",
           "url": "https://www.ifun.de/siri-ai-in-europa-apple-aeussert-sich-zum-stand-der-gespraeche-297492/",
           "zeit": "15.12.2026, 16:46"
@@ -24,46 +24,25 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "Apple TV setzt acht Serien ab",
-          "text": "Apple hat still und leise acht Serien eingestellt, darunter \"Sugar\", \"Dark Matter\" und der \"For All Mankind\"-Ableger \"Star City\". Offiziell angekündigt wurde die Streichung nicht.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/24/apple-tv-cancels-8-shows/",
-          "zeit": "24.12.2026, 20:27"
+          "titel": "Apple warnt vor Schutzfolien auf dem Innendisplay des iPhone Duo",
+          "text": "Apple rät davon ab, das faltbare Innendisplay des iPhone Duo mit einer Schutzfolie zu bekleben. Die zusätzliche Schicht macht den Bildschirm dicker und weniger flexibel und kann ihn beim wiederholten Auf und Zuklappen beschädigen.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/25/apple-schutzfolien-innendisplay-iphone-duo/",
+          "zeit": "25.12.2026, 09:30"
         },
         {
-          "titel": "Walmart schließt Apple-Pay-Einführung bis Anfang 2027 ab",
-          "text": "Die US-Handelskette Walmart will Apple Pay bis Anfang 2027 in allen Filialen unterstützen. Damit fällt einer der letzten großen Verweigerer des Dienstes.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/24/walmart-apple-pay-rollout-by-early-2027/",
-          "zeit": "24.12.2026, 15:59"
+          "titel": "Leak zeigt angeblich vierfach gewölbtes Deckglas des iPhone 20 Pro",
+          "text": "Der Leaker Ice Universe hat Fotos eines Deckglases veröffentlicht, das an allen vier Seiten gewölbt ist und von Apple-Zulieferer Foxconn stammen soll. Das Design liefe auf ein nahezu randloses Display hinaus, bestätigt ist nichts.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/25/iphone20-pro-leak-seiten-displayglas/",
+          "zeit": "25.12.2026, 12:00"
         },
         {
-          "titel": "OpenAI stellt ChatGPT und Codex für Intel-Macs ein",
-          "text": "Ab dem 15. Januar laufen die Mac-Apps von ChatGPT und Codex nur noch auf Apple Silicon. Nutzer älterer Intel-Macs müssen auf die Weboberfläche ausweichen.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/24/openai-to-end-chatgpt-and-codex-support-for-intel-macs-on-january-15/",
-          "zeit": "24.12.2026, 12:34"
-        },
-        {
-          "titel": "Apple gab in Japan Wettervorhersagen ohne Lizenz aus",
-          "text": "Japans Wetterbehörde rügt Apple, weil die Wetter-App dort ohne die vorgeschriebene Genehmigung eigene Prognosen verbreitet hat. Apple hat Änderungen angekündigt.",
-          "quelle": "MacRumors",
-          "url": "https://www.macrumors.com/2026/12/24/apple-weather-forecasts-in-japan-without-license/",
-          "zeit": "24.12.2026, 13:52"
-        },
-        {
-          "titel": "Linux läuft jetzt auf Apple-Silicon-Macs bis zum M6",
-          "text": "Die offene Beta von Aurora Silicon bringt Linux neben macOS auf nahezu alle Apple-Silicon-Macs, vom M1 bis zum M6. Die Installation bleibt etwas für erfahrene Nutzer.",
-          "quelle": "Apfeltalk",
-          "url": "https://www.apfeltalk.de/magazin/news/linux-erreicht-die-meisten-apple-silicon-macs-bis-hin-zum-m6/",
-          "zeit": "24.12.2026, 16:00"
-        },
-        {
-          "titel": "iOS 27 synchronisiert iCloud-Fotos auf Wunsch sofort",
-          "text": "In iOS 27 lässt sich der Abgleich der iCloud-Fotomediathek manuell anstoßen, statt auf den automatischen Zeitpunkt zu warten. Die Option versteckt sich in den Fotos-Einstellungen.",
-          "quelle": "9to5Mac",
-          "url": "https://9to5mac.com/2026/12/24/ios-27-icloud-photos-sync-immediately/",
-          "zeit": "24.12.2026, 22:04"
+          "titel": "Gerücht: iPhone 20 soll dünner werden und trotzdem mehr Akku bekommen",
+          "text": "Laut dem chinesischen Leaker Fixed Focus Digital plant Apple für das iPhone 20 ein dünneres und leichteres Gehäuse bei gleichzeitig größerer Akkukapazität. Möglich machen soll das unter anderem ein neu aufgebautes MagSafe System mit zwei konzentrischen Magnetringen.",
+          "quelle": "Macerkopf",
+          "url": "https://www.macerkopf.de/2026/12/25/iphone-20-soll-duenner-und-leichter-werden-trotz-groesserem-akku/",
+          "zeit": "25.12.2026, 18:11"
         }
       ]
     }
