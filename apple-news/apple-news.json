@@ -1,5 +1,5 @@
 {
-  "stand": "26.12.2026, 07:20",
+  "stand": "27.12.2026, 07:38",
   "status": {
     "label": "Status",
     "titel": "Siri AI auf iPhone und iPad in der EU",
@@ -11,8 +11,8 @@
       "leer": "Heute keine neuen Meldungen zum EU-Streit.",
       "eintraege": [
         {
-          "titel": "Hintergrund: Auch über die Feiertage keine Bewegung im EU-Streit",
-          "text": "In den letzten 24 Stunden gab es keine neue Meldung zum Streit um Siri AI in der EU. Unverändert gilt: Apple verhandelt mit der EU-Kommission über die Auslegung des Digital Markets Act und nennt für iPhone und iPad in der EU keinen Starttermin, während Mac und Vision Pro die Funktion bereits bekommen haben. Die Kommission erklärt weiterhin, Apple habe bisher keinen DMA-konformen technischen Vorschlag zur Interoperabilität vorgelegt.",
+          "titel": "Hintergrund: Zwischen den Feiertagen keine neue Entwicklung",
+          "text": "In den vergangenen 24 Stunden gab es weder von Apple noch aus Brüssel eine neue Äußerung zum Streit um Siri AI in der EU. Unverändert gilt: Apple verhandelt mit der EU-Kommission über die Auslegung des Digital Markets Act und nennt für iPhone und iPad in der EU keinen Starttermin, während Mac und Vision Pro die Funktion bereits erhalten haben. Die Kommission verweist weiterhin darauf, dass ihr kein DMA-konformer technischer Vorschlag zur Interoperabilität vorliegt.",
           "quelle": "ifun.de",
           "url": "https://www.ifun.de/siri-ai-in-europa-apple-aeussert-sich-zum-stand-der-gespraeche-297492/",
           "zeit": "15.12.2026, 16:46"
@@ -24,25 +24,32 @@
       "leer": "Heute keine weiteren relevanten Meldungen.",
       "eintraege": [
         {
-          "titel": "Apple warnt vor Schutzfolien auf dem Innendisplay des iPhone Duo",
-          "text": "Apple rät davon ab, das faltbare Innendisplay des iPhone Duo mit einer Schutzfolie zu bekleben. Die zusätzliche Schicht macht den Bildschirm dicker und weniger flexibel und kann ihn beim wiederholten Auf und Zuklappen beschädigen.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/25/apple-schutzfolien-innendisplay-iphone-duo/",
-          "zeit": "25.12.2026, 09:30"
+          "titel": "Apple TV verlängert acht Serien nicht",
+          "text": "Laut einem Bericht von Deadline laufen bei Apple TV acht Serien aus, darunter \"Dark Matter\", \"Invasion\", \"Loot\" und \"Pachinko\". Apple verzichtet jeweils auf eine Verlängerung, neue Staffeln sind damit nicht geplant.",
+          "quelle": "appgefahren",
+          "url": "https://www.appgefahren.de/apple-tv-diese-8-serien-hat-apple-still-und-heimlich-gestrichen-410406.html",
+          "zeit": "26.12.2026, 13:00"
         },
         {
-          "titel": "Leak zeigt angeblich vierfach gewölbtes Deckglas des iPhone 20 Pro",
-          "text": "Der Leaker Ice Universe hat Fotos eines Deckglases veröffentlicht, das an allen vier Seiten gewölbt ist und von Apple-Zulieferer Foxconn stammen soll. Das Design liefe auf ein nahezu randloses Display hinaus, bestätigt ist nichts.",
-          "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/25/iphone20-pro-leak-seiten-displayglas/",
-          "zeit": "25.12.2026, 12:00"
+          "titel": "Japan: Apple verkauft AirTag Hüllen in Blindboxen",
+          "text": "Zur Neujahrsaktion ab dem 2. Januar verkauft Apple in Japan eine limitierte Daruma AirTag Hülle von Native Union für 3.800 Yen, umgerechnet rund 23 Euro. Welches der sechs Motive in der Packung steckt, zeigt sich erst beim Öffnen.",
+          "quelle": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/26/daruma-airtag-case-japan-blind-box/",
+          "zeit": "27.12.2026, 05:47"
         },
         {
-          "titel": "Gerücht: iPhone 20 soll dünner werden und trotzdem mehr Akku bekommen",
-          "text": "Laut dem chinesischen Leaker Fixed Focus Digital plant Apple für das iPhone 20 ein dünneres und leichteres Gehäuse bei gleichzeitig größerer Akkukapazität. Möglich machen soll das unter anderem ein neu aufgebautes MagSafe System mit zwei konzentrischen Magnetringen.",
+          "titel": "Neuer Werbespot für die Apple Watch Series 12",
+          "text": "Apple hat einen neuen Werbespot zur Apple Watch Series 12 veröffentlicht, der zum Durchhalten beim Training motivieren soll. Der Clip setzt auf die Fitness- und Aktivitätsfunktionen der Uhr.",
           "quelle": "Macerkopf",
-          "url": "https://www.macerkopf.de/2026/12/25/iphone-20-soll-duenner-und-leichter-werden-trotz-groesserem-akku/",
-          "zeit": "25.12.2026, 18:11"
+          "url": "https://www.macerkopf.de/2026/12/26/apple-watch-series12-neuer-werbespot/",
+          "zeit": "26.12.2026, 19:36"
+        },
+        {
+          "titel": "Einschätzung: Touchscreen soll auf weitere MacBooks kommen",
+          "text": "Nach dem im Herbst vorgestellten MacBook Pro mit Touchscreen hält 9to5Mac unter Berufung auf Mark Gurman das kleinere 14-Zoll-Modell für den nächsten Kandidaten, erwartet im Herbst 2027 mit M7-Chip. Bestätigt ist davon nichts.",
+          "quelle": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/26/apple-macbook-heres-when-the-rest-of-the-lineup-will-switch-to-touch/",
+          "zeit": "26.12.2026, 16:50"
         }
       ]
     }
