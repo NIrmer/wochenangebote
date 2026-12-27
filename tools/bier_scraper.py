@@ -87,7 +87,7 @@ EDEKA_FORMAT = """Liste von Objekten, je Bier-Angebot:
 BIER_RX = re.compile(r"\bbier|pils|pilsener|pilsner|weizen|weißbier|weissbier|radler|lager|\bhell\b|helles|urtyp|"
                      r"export|alster|bock\b|kellerbier|landbier|schwarzbier|altbier|kölsch|\bipa\b|porter|stout", re.I)
 KEIN_BIER_RX = re.compile(r"wein\b|weißwein|rotwein|sekt|prosecco|brötchen|\bbrot\b|bratwurst|senf|essig|"
-                          r"cider|\bspezi\b|\blimo(s|nade)?\b|küstenlimo|bierzelt|garnitur|krug|gläser|\bglas\b(?!.*fl)|kühlschrank|zapfanlage(?!.*fass)|\b[2-9]\d\s*%\s*vol", re.I)
+                          r"cider|erfrischungsgetränk|\bspezi\b|\blimo(s|nade)?\b|küstenlimo|bierzelt|garnitur|krug|gläser|\bglas\b(?!.*fl)|kühlschrank|zapfanlage(?!.*fass)|\b[2-9]\d\s*%\s*vol", re.I)
 
 
 # ======================= Woche =======================

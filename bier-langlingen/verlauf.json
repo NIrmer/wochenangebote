@@ -2507,6 +2507,248 @@
     "preis": 21.41,
     "eur_l": 2.7
    }
+  ],
+  "2026-W53": [
+   {
+    "markt": "Netto",
+    "marke": "Falkenfelser",
+    "produkt": "Premium Biere",
+    "gebinde": "20 × 0,5 l",
+    "preis": 8.49,
+    "eur_l": 0.85
+   },
+   {
+    "markt": "Netto",
+    "marke": "Nörten-Hardenberger",
+    "produkt": "Pils",
+    "gebinde": "30 × 0,33 l",
+    "preis": 9.49,
+    "eur_l": 0.96
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Bitburger",
+    "produkt": "Premium Pils / Alkoholfrei",
+    "gebinde": "20 × 0,5 l",
+    "preis": 9.99,
+    "eur_l": 1.0
+   },
+   {
+    "markt": "EDEKA",
+    "marke": "Hasseröder",
+    "produkt": "",
+    "gebinde": "24 × 0,33 l",
+    "preis": 7.99,
+    "eur_l": 1.01
+   },
+   {
+    "markt": "Netto",
+    "marke": "Original Turmbläser",
+    "produkt": "Landbier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 10.99,
+    "eur_l": 1.1
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Mönchshof",
+    "produkt": "Bier- und Bierspezialitäten",
+    "gebinde": "20 × 0,5 l",
+    "preis": 12.99,
+    "eur_l": 1.3
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Erdinger",
+    "produkt": "Weißbier / Alkoholfrei",
+    "gebinde": "20 × 0,5 l",
+    "preis": 12.99,
+    "eur_l": 1.3
+   },
+   {
+    "markt": "combi",
+    "marke": "Mönchshof",
+    "produkt": "Bier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 12.99,
+    "eur_l": 1.3
+   },
+   {
+    "markt": "EDEKA",
+    "marke": "Haake Beck",
+    "produkt": "",
+    "gebinde": "25 × 0,33 l",
+    "preis": 10.99,
+    "eur_l": 1.33
+   },
+   {
+    "markt": "combi",
+    "marke": "Warsteiner",
+    "produkt": "Pilsener",
+    "gebinde": "24 × 0,33 l",
+    "preis": 10.99,
+    "eur_l": 1.39
+   },
+   {
+    "markt": "combi",
+    "marke": "Beck's",
+    "produkt": "Bier",
+    "gebinde": "24 × 0,33 l",
+    "preis": 10.99,
+    "eur_l": 1.39
+   },
+   {
+    "markt": "EDEKA",
+    "marke": "Beck's",
+    "produkt": "Pilsener",
+    "gebinde": "24 × 0,33 l",
+    "preis": 10.99,
+    "eur_l": 1.39
+   },
+   {
+    "markt": "EDEKA",
+    "marke": "Bitburger",
+    "produkt": "Premium-Pils",
+    "gebinde": "24 × 0,33 l",
+    "preis": 10.99,
+    "eur_l": 1.39
+   },
+   {
+    "markt": "Netto",
+    "marke": "Paulaner",
+    "produkt": "Original Münchner Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 13.99,
+    "eur_l": 1.4
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Allgäuer Büble Bier",
+    "produkt": "Edelbräu",
+    "gebinde": "20 × 0,5 l",
+    "preis": 13.99,
+    "eur_l": 1.4
+   },
+   {
+    "markt": "EDEKA",
+    "marke": "Spaten",
+    "produkt": "Münchner hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 13.99,
+    "eur_l": 1.4
+   },
+   {
+    "markt": "METRO",
+    "marke": "Spaten",
+    "produkt": "Münchner Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.98,
+    "eur_l": 1.5
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Spaten",
+    "produkt": "Münchner Hell",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.5
+   },
+   {
+    "markt": "combi",
+    "marke": "Paulaner",
+    "produkt": "",
+    "gebinde": "20 × 0,5 l",
+    "preis": 14.99,
+    "eur_l": 1.5
+   },
+   {
+    "markt": "Netto",
+    "marke": "Jever",
+    "produkt": "Fun Alkoholfrei",
+    "gebinde": "24 × 0,33 l",
+    "preis": 11.99,
+    "eur_l": 1.51
+   },
+   {
+    "markt": "Netto",
+    "marke": "Einbecker",
+    "produkt": "Brauherren Pils / Brauherren Alkoholfrei",
+    "gebinde": "20 × 0,33 l",
+    "preis": 10.99,
+    "eur_l": 1.67
+   },
+   {
+    "markt": "METRO",
+    "marke": "Radeberger",
+    "produkt": "Pilsner",
+    "gebinde": "20 × 0,5 l",
+    "preis": 17.01,
+    "eur_l": 1.7
+   },
+   {
+    "markt": "METRO",
+    "marke": "Franziskaner",
+    "produkt": "Weißbier",
+    "gebinde": "20 × 0,5 l",
+    "preis": 17.6,
+    "eur_l": 1.76
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Jever",
+    "produkt": "Fun / Pils",
+    "gebinde": "20 × 0,5 l",
+    "preis": 18.49,
+    "eur_l": 1.85
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Budweiser",
+    "produkt": "Budvar",
+    "gebinde": "20 × 0,5 l",
+    "preis": 20.99,
+    "eur_l": 2.1
+   },
+   {
+    "markt": "combi",
+    "marke": "Heineken",
+    "produkt": "Pils",
+    "gebinde": "28 × 0,25 l",
+    "preis": 14.99,
+    "eur_l": 2.14
+   },
+   {
+    "markt": "Penny",
+    "marke": "Corona",
+    "produkt": "Mexican Beer",
+    "gebinde": "12 × 0,355 l",
+    "preis": 9.99,
+    "eur_l": 2.35
+   },
+   {
+    "markt": "Kaufland",
+    "marke": "Heineken",
+    "produkt": "Original Lager",
+    "gebinde": "20 × 0,4 l",
+    "preis": 20.99,
+    "eur_l": 2.62
+   },
+   {
+    "markt": "METRO",
+    "marke": "Birra Moretti",
+    "produkt": "L'Autentica",
+    "gebinde": "24 × 0,33 l",
+    "preis": 22,
+    "eur_l": 2.78
+   },
+   {
+    "markt": "METRO",
+    "marke": "Heineken",
+    "produkt": "",
+    "gebinde": "24 × 0,33 l",
+    "preis": 22,
+    "eur_l": 2.78
+   }
   ]
  }
 }

@@ -39,13 +39,14 @@ NIE_TEXT = [r"(?<!auch )mariniert",  # "auch mariniert erhältlich" = Natur-Vari
 # Geräte/Gebrauchsgüter (nie, auch nicht unter Lebensmittel-Kategorien)
 GEBRAUCHSGUT = [r"pfanne(?!.{0,3}(gericht|mix))", r"\bwok\b", r"bräter", r"heiz(kissen|decke|lüfter)", r"wärme.?(unterbett|zudecke|decke|kissen)",
                 r"kühl(tonne|box|schrank)", r"maschine", r"\bgerät", r"elektr", r"waage", r"matratze", r"topper",
-                r"geschenk.?(set|packung|box)", r"adventskalender", r"monsieur cuisine", r"silvercrest", r"eau de (parfum|toilette)", r"parfum"]
+                r"geschenk.?(set|packung|box)", r"adventskalender", r"monsieur cuisine", r"silvercrest", r"eau de (parfum|toilette)", r"parfum", r"warmflasche"]
 
 LEBER_TEE = [r"leberwurst", r"teewurst", r"pommersche", r"leberpastete", r"pastete"]
 TIER = [r"tierfutter", r"katze", r"\bhund", r"\bfutter\b", r"purina", r"whiskas", r"felix\b", r"sheba", r"pedigree"]
 GEFLUEGEL = [r"geflügel", r"hähnchen", r"\bpute", r"puten", r"truthahn", r"chicken"]
 SALAT_FERTIG = [r"salatbowl", r"\bbowl\b", r"bohnensalat", r"nudelsalat", r"krautsalat", r"kartoffelsalat", r"fleischsalat",
-                r"eiersalat", r"thunfischsalat", r"gemüsesalat", r"rohkostsalat", r"wurstsalat", r"gurkensalat", r"obstsalat", r"salat to go", r"salatteller"]
+                r"eiersalat", r"thunfischsalat", r"gemüsesalat", r"rohkostsalat", r"wurstsalat", r"gurkensalat", r"obstsalat", r"salat to go", r"salatteller",
+                r"möhrensalat", r"karottensalat"]
 TK = [r"tiefkühl", r"tiefgefroren", r"\btk\b", r"frosta", r"iglo"]
 KONSERVE = [r"\bdose\b", r"\bglas\b", r"konserve", r"abtropfgewicht", r"in salzlake", r"eingelegt"]
 EIGENMARKE_SOFTDRINK = [r"\bja!", r"\briver\b", r"freeway", r"k-?classic", r"gut ?& ?günstig", r"herzstücke", r"beste wahl",
@@ -146,11 +147,11 @@ WATCHLIST = [
       exclude=[r"süßkartoffel", r"salat", r"puffer", r"gratin", r"püree", r"knödel", r"chips", r"pommes", r"bratkartoffel", r"herzogin", r"kroketten", r"rösti"]),
     R("Salat", "🥬", "Gemüse",
       any=[r"blattsalat", r"feldsalat", r"eisbergsalat", r"kopfsalat", r"salatherz", r"mischsalat", r"romana", r"rucola",
-           r"lollo", r"endivie", r"radicchio", r"baby ?leaf", r"pflücksalat", r"bunter salat", r"eichblatt", r"batavia", r"wurzelsalat", r"ballensalat", r"salat-?mix", r"salatmischung", r"wildkräuter.?salat"],
+           r"lollo", r"endivie", r"radicchio", r"baby ?leaf", r"pflücksalat", r"bunter salat", r"eichblatt", r"batavia", r"wurzelsalat", r"ballensalat", r"salat-?mix", r"salatmischung", r"wildkräuter.?salat", r"salat winter"],
       exclude=SALAT_FERTIG + [r"dressing", r"krönung", r"\bfix\b", r"sauce", r"chips", r"pesto", r"salami", r"baguette", r"sandwich", r"wrap"]),
     R("Gemüse", "🥦", "Gemüse",
       any=[r"gemüse", r"brokkoli", r"broccoli", r"blumenkohl", r"paprika", r"zucchini", r"möhre", r"karotte", r"spinat",
-           r"champignon", r"\bpilze", r"zwiebel", r"(?<!knob)lauch", r"porree", r"kohl\b", r"kohlrabi", r"wirsing", r"rosenkohl",
+           r"champignon", r"\bpilze", r"zwiebel", r"(?<!knob)(?<!sch)lauch", r"porree", r"kohl\b", r"kohlrabi", r"wirsing", r"rosenkohl",
            r"(?<!knall)erbsen", r"bohnen", r"edamame", r"kürbis", r"aubergine", r"spargel", r"radieschen", r"gurke", r"tomate",
            r"süßkartoffel", r"sellerie", r"fenchel", r"rote bete", r"rote beete", r"chicorée", r"pastinake", r"rübe", r"ingwer",
            r"knoblauch", r"mais\b", r"avocado", r"steinpilz", r"pfifferling", r"suppengrün"],
@@ -164,12 +165,12 @@ WATCHLIST = [
                r"burger", r"feuerwerk", r"wunderkerze", r"kichererbse", r"kidney", r"weiße bohnen", r"shot", r"smoothie",
                r"true fruits", r"pastete", r"schmalz", r"tasche", r"bifi", r"tasty bites", r"geflügel", r"panini", r"mozzarella", r"lassi", r"tee\b", r"teekanne",
                r"kernöl", r"truthahn", r"\bpute", r"hähnchen", r"kasseler", r"bauch\b", r"messer",
-               r"silberzwiebel", r"mixed pickles", r"ciabatta"],
-      exclude_text=KONSERVE + [r"gemahlen", r"ganze bohnen", r"fett i\.? ?tr", r"speckmantel"]),
+               r"silberzwiebel", r"mixed pickles", r"ciabatta", r"krüstchen", r"brötchen", r"gegrillt"],
+      exclude_text=KONSERVE + [r"gemahlen", r"ganze bohnen", r"fett i\.? ?tr", r"speckmantel", r"füllung"]),
     R("Obst", "🍎", "Obst",
       any=[r"banane", r"beere", r"äpfel", r"\bapfel\b", r"birne", r"orange", r"mandarine", r"clementine", r"zitrone", r"grapefruit",
            r"mango", r"melone", r"trauben", r"\bkiwi", r"ananas", r"granatapfel", r"granatäpfel", r"papaya", r"passionsfrucht",
-           r"pflaume", r"physalis", r"litschi", r"lychee", r"limette", r"nektarine", r"pfirsich", r"kirschen", r"\bkaki", r"cripps", r"pink lady", r"datteln", r"pomelo", r"brombiere", r"\bfeigen?\b"],
+           r"pflaume", r"physalis", r"litschi", r"lychee", r"limette", r"nektarine", r"pfirsich", r"kirschen", r"\bkaki", r"cripps", r"pink lady", r"datteln", r"pomelo", r"brombiere", r"\bfeigen?\b", r"pitahaya", r"drachenfrucht"],
       exclude=[r"saft", r"nektar(?!ine)", r"smoothie", r"konfitüre", r"marmelade", r"gelee", r"kuchen", r"joghurt", r"\beis\b", r"chips",
                r"gummi", r"schorle", r"punsch", r"comtess", r"sauce", r"müsli", r"riegel", r"\btee\b", r"limo", r"getränk", r"drink",
                r"essig", r"aroma", r"bonbon", r"schokolade", r"pudding", r"dessert", r"to go", r"wasser\b", r"cider", r"waffel",
@@ -225,7 +226,7 @@ WATCHLIST = [
     R("Gnocchi", "🥟", "Lebensmittel", any=[r"gnocchi"]),
     R("Toast", "🥖", "Brot und Backwaren", any=[r"\btoast\b", r"toastbrot", r"golden toast", r"sandwich.?toast"],
       exclude=[r"toaster", r"toasty", r"käse", r"schinken", r"\bto go\b", r"\beis\b", r"waffel"]),
-    R("Wraps, Pita & Fladenbrot", "🫓", "Brot und Backwaren", any=[r"\bwraps?\b", r"\bpita", r"fladenbrot", r"\bnaan"],
+    R("Wraps, Pita & Fladenbrot", "🫓", "Brot und Backwaren", any=[r"\bwraps?\b", r"\bpita(?!haya)", r"fladenbrot", r"\bnaan"],
       exclude=[r"chips", r"to go", r"döner"]),
     R("Pesto & Pastasauce", "🌿", "Lebensmittel",
       any=[r"pesto", r"pastasauce", r"pasta.?sauce", r"tomatensauce", r"tomatensoße", r"\bpolpa", r"\bsugo\b", r"tomato al gusto",

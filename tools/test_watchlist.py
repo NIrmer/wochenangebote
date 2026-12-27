@@ -8,6 +8,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prospekt_scraper as P
 
 FAELLE = [
+    # ---- KW 53: Fehltreffer / verpasste Treffer
+    ("LIDL", "Schlauch-/2-in-1-Warmflasche", "SENSIPLAST", "Extra große Einfüllöffnung", "Apotheke > Marke > sensiplast", None),
+    ("EDEKA", "Pitahaya", "", "Stück", "Obst", "Obst"),
+    ("EDEKA", "Karotten-Krüstchen", "", "saftiges Weizenbrötchen mit Ölsaaten, Haferflocken und Karotten", "Brot und Backwaren", None),
+    ("EDEKA", "Möhrensalat", "", "mit Äpfeln, 100g", "Gemüse", None),
+    ("EDEKA", "Gegrillte Champignons", "", "mit Knoblauch und Peperoni in Sonnenblumenöl, 100g", "Gemüse", None),
+    ("EDEKA", "Pikante Kirschpaprika", "", "mit Frischkäsecreme-Füllung, süß-pikante Kirschpaprika", "Lebensmittel", None),
+    ("REWE", "Salat Winter Edition", "REWE Beste Wahl", "120-g-Btl.", "Marken > R > REWE > REWE Beste Wahl", "Salat"),
+    ("REWE", "Lauchzwiebeln", "", "Bund", "Lebensmittel", "Gemüse"),
     # ---- KW 51: verpasste Treffer
     ("LIDL", "Brombieren", "", "Marokko/Portugal Klasse I 125 g", "Lebensmittel > Obst > Beeren > Brombeeren", "Obst"),
     ("REWE", "Wildkräuter Salat", "REWE Beste Wahl", "Italien 125-g-Schale", "Lebensmittel", "Salat"),
