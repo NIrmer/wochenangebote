@@ -50,3 +50,10 @@ Format von `apple-news.json`:
 ```
 
 Die erste Gruppe wird blau getönt, ihr erster Eintrag läuft als große Top-Kachel. Die `status`-Kachel steht ganz oben und entfällt, wenn `status` fehlt. `leer`, `url`, `quelle` und `zeit` sind optional. Hell- und Dunkelmodus folgen dem System.
+
+## /raclette
+
+- `raclette/index.html` : Raclette-Companion fürs Handy (Liquid-Glass-Design, statisch, ohne Build). 8 Pfännchen mit Timer und Zähler, Grillplatten-Hinweise, Sterne und Siegerehrung. Pfännchen und Zeiten stehen oben im Skript in `PF` und `PL`.
+- `raclette/bilder.js` : zeichnet Pfännchen und Zutaten als SVG. Nach Änderungen `?v=` in `index.html` hochzählen.
+- Alles wird nur im Browser gespeichert (`localStorage`), kein Login. Die Sterne von zwei Handys werden über einen 5-stelligen Code zusammengelegt.
+- Nicht von der Angebotsseite verlinkt, `noindex`.
