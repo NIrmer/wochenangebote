@@ -91,6 +91,21 @@ h1 { font-size: 34px; line-height: 1.05; letter-spacing: -.03em; font-weight: 80
 .pl .fuer { grid-column: 1 / -1; font-size: 13px; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--hair); }
 .pl .start { margin: 0; padding: 0 15px; }
 
+/* ---------- Vorbereiten ---------- */
+.vz { display: grid; grid-template-columns: 46px 1fr 32px; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 11px 0; }
+.vz + .vz { border-top: 1px solid var(--hair); }
+.vz .zt { width: 46px; height: 46px; }
+.vz b { display: block; font-size: 17px; letter-spacing: -.01em; line-height: 1.2; }
+.vz span span { display: block; font-size: 15px; line-height: 1.35; margin-top: 2px; }
+.vz .wz { color: var(--muted); }
+.vz i { width: 32px; height: 32px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, var(--muted) 60%, transparent); display: grid; place-items: center; color: transparent; }
+.vz i svg { width: 18px; height: 18px; }
+.vz[aria-checked="true"] i { background: var(--fertig); border-color: var(--fertig); color: #fff; }
+.vz[aria-checked="true"] .zt, .vz[aria-checked="true"] > span { opacity: .5; }
+.vz[aria-checked="true"] b { text-decoration: line-through; }
+.vz[aria-checked="true"] span span { display: none; }
+.pl .wuerz { grid-column: 1 / -1; font-size: 15px; font-weight: 600; }
+
 /* ---------- Sterne ---------- */
 .liste { border-radius: var(--r); padding: 4px 14px; }
 .zeile { display: grid; grid-template-columns: 58px 1fr; column-gap: 12px; align-items: center; padding: 10px 0; }
@@ -113,8 +128,8 @@ h1 { font-size: 34px; line-height: 1.05; letter-spacing: -.03em; font-weight: 80
 /* ---------- Dock unten ---------- */
 .unten { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 0 12px calc(10px + env(safe-area-inset-bottom)); pointer-events: none; }
 .unten > * { pointer-events: auto; max-width: 520px; margin: 0 auto; }
-nav.glass { border-radius: 30px; padding: 6px; display: grid; grid-template-columns: repeat(3, 1fr); height: 64px; background: var(--glass-strong); }
-nav button { border-radius: 24px; font-size: 12.5px; font-weight: 650; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+nav.glass { border-radius: 30px; padding: 6px; display: grid; grid-template-columns: repeat(4, 1fr); height: 64px; background: var(--glass-strong); }
+nav button { border-radius: 24px; font-size: clamp(11px, 3.1vw, 12.5px); min-width: 0; font-weight: 650; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 nav button svg { width: 23px; height: 23px; }
 nav button[aria-current="page"] { color: var(--glut); background: color-mix(in srgb, var(--glut) 13%, transparent); }
 @media (prefers-color-scheme: dark) { nav button[aria-current="page"] { color: #ff9a5c; } }
@@ -205,6 +220,7 @@ canvas#konfetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 <div class="unten">
   <div class="laeuft" id="laeuft" hidden></div>
   <nav class="glass" id="nav" aria-label="Bereiche">
+    <button data-tab="vor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6l1.7 1.7L8.5 4.500M3.500 13l1.7 1.7 3.300-3.200M3.500 20l1.7 1.7 3.300-3.200M12.500 6h8M12.500 13h8M12.500 20h8"/></svg>Vorbereiten</button>
     <button data-tab="pfannen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3.500" y="2.500" width="17" height="13.500" rx="4"/><path d="M12 16v6"/></svg>Pfännchen</button>
     <button data-tab="platte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 16.500h19M6 20.500h12M8 12.500c-2-2 1.500-3 0-5.500M12.500 12.500c-2-2 1.500-3.500 0-7M17 12.500c-2-2 1.500-3 0-5.500"/></svg>Grillplatte</button>
     <button data-tab="sieger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.500h10v6a5 5 0 0 1-10 0zM7 5.500H3.500c0 3.500 1.500 5 3.800 5M17 5.500h3.500c0 3.500-1.500 5-3.800 5M12 14.500v3.500M8 20.500h8"/></svg>Sieger</button>
@@ -221,45 +237,59 @@ canvas#konfetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 /* ---------- Inhalt ---------- */
 /* zutaten: [Bild, Name, Zusatz], in der Reihenfolge von unten nach oben. danach: kommt erst nach dem Backen drauf. */
 const PF = [
-  { id: "klassiker", titel: "Klassiker XL", zeit: 420,
+  { id: "klassiker", titel: "Klassiker XL", zeit: 420, wuerz: "Grober Pfeffer und Knoblauchpulver zwischen die Schichten, 1 Prise Salz auf die Pilze.",
     zutaten: [["kartoffel", "Kartoffeln"], ["pilz", "Pilze"], ["speck", "Speck"], ["aioli", "Aioli"], ["raclette", "Raclettekäse"]],
     danach: [["thymian", "Thymian"], ["aioli", "Klecks Aioli"]],
     tipp: ["Aioli zum Backen 1:1 mit Crème fraîche mischen, dann trennt sie sich nicht."] },
-  { id: "rind", titel: "Rind und Pilz", zeit: 420,
+  { id: "rind", titel: "Rind und Pilz", zeit: 420, wuerz: "Grober Pfeffer kräftig über alles, Thymian auf die Pilze.",
     zutaten: [["kartoffel", "Kartoffeln"], ["rind", "Rinderfilet", "vorher auf die Grillplatte"], ["pilz", "Pilze"], ["zwiebel", "Zwiebeln", "karamellisiert"], ["aioli", "Aioli"], ["raclette", "Raclettekäse"]],
     danach: [], tipp: ["Das Fleisch gart unter dem Käse noch nach, also nur kurz anbraten."] },
-  { id: "parmigiana", titel: "Zucchini-Parmigiana", zeit: 420,
+  { id: "parmigiana", titel: "Zucchini-Parmigiana", zeit: 420, wuerz: "Auf jede Saucenschicht Oregano, Pfeffer und ein paar Chiliflocken.",
     zutaten: [["zucchini", "Zucchini", "vorher anrösten"], ["tomate", "Tomatensauce"], ["parmesan", "Parmesan"], ["zucchini", "Zucchini"], ["tomate", "Tomatensauce"], ["mozzarella", "Mozzarella", "und etwas Parmesan"]],
     danach: [["basilikum", "Basilikum"]], tipp: ["Zucchini vorher salzen, 15 Min. ziehen lassen und trocken tupfen."] },
-  { id: "spinat", titel: "Spinat und Feta", zeit: 420,
+  { id: "spinat", titel: "Spinat und Feta", zeit: 420, wuerz: "Muskat und viel Pfeffer. Mit Salz sparsam, der Feta bringt genug mit.",
     zutaten: [["kartoffel", "Kartoffeln"], ["spinat", "Blattspinat", "gut ausgedrückt"], ["knoblauch", "Knoblauch"], ["frischkaese", "Frischkäse"], ["feta", "Feta"], ["mozzarella", "Mozzarella"]],
     danach: [], tipp: [] },
-  { id: "aioli", titel: "Kartoffel und Aioli", zeit: 420,
+  { id: "aioli", titel: "Kartoffel und Aioli", zeit: 420, wuerz: "Grober Pfeffer, Knoblauchpulver, gehackter Rosmarin und 1 Prise Salz auf die Kartoffeln.",
     zutaten: [["kartoffel", "Kartoffeln"], ["aioli", "Aioli"], ["raclette", "Raclettekäse"]],
     danach: [["aioli", "Klecks Aioli"]], tipp: ["Aioli zum Backen 1:1 mit Crème fraîche mischen, dann trennt sie sich nicht."] },
-  { id: "ziege", titel: "Ziege und Honig", zeit: 300,
+  { id: "ziege", titel: "Ziege und Honig", zeit: 300, wuerz: "Grober Pfeffer und 1 Prise Salz auf den Käse, das macht den Honig intensiver.",
     zutaten: [["birne", "Birne"], ["ziege", "Ziegenkäse"], ["walnuss", "Walnüsse"], ["rosmarin", "Rosmarin"]],
     danach: [["honig", "Honig"], ["beeren", "Preiselbeeren", "wer mag"]], tipp: ["Honig erst am Ende, sonst verbrennt er."] },
-  { id: "crumble", titel: "Apple Crumble", zeit: 300,
+  { id: "crumble", titel: "Apple Crumble", zeit: 300, wuerz: "Noch etwas Zimt über die Streusel.",
     zutaten: [["apfel", "Zimtäpfel", "vorher weich gedünstet"], ["streusel", "Butterstreusel", "schon goldbraun gebacken"]],
     danach: [["vanille", "Vanillesoße"]], tipp: [] },
-  { id: "smores", titel: "S’mores", zeit: 90,
+  { id: "smores", titel: "S’mores", zeit: 90, wuerz: "1 kleine Prise Salz auf die Schokolade.",
     zutaten: [["keks", "Butterkeks"], ["schoko", "Zartbitterschokolade"], ["marshmallow", "Marshmallows"]],
     danach: [], tipp: ["Dabeibleiben: Marshmallows gehen auf und verbrennen schnell. Sie dürfen die Heizspirale nicht berühren."] }
 ];
 const PL = [
-  { id: "speck", titel: "Speck", zeit: 240, text: "4 Min., einmal wenden", tipp: "Zuerst. Im Fett werden danach Kartoffeln und Pilze besser.", fuer: ["klassiker"] },
-  { id: "kartoffel", titel: "Kartoffeln", zeit: 240, text: "4 Min. je Seite", tipp: "Gekocht, in Scheiben. Nicht bewegen, bis sie braun sind.", fuer: ["klassiker", "rind", "spinat", "aioli"] },
-  { id: "pilz", titel: "Pilze", zeit: 300, text: "5 Min., einmal wenden", tipp: "Mit Platz dazwischen. Erst salzen, wenn sie braun sind.", fuer: ["klassiker", "rind"] },
-  { id: "zucchini", titel: "Zucchini", zeit: 180, text: "3 Min. je Seite", tipp: "Trocken tupfen, dann bekommt sie Farbe statt Wasser.", fuer: ["parmigiana"] },
-  { id: "rind", titel: "Rinderfilet", zeit: 60, text: "1 Min. je Seite", tipp: "In Streifen, an der heißesten Stelle. Eigene Zange für das rohe Fleisch.", fuer: ["rind"] }
+  { id: "speck", titel: "Speck", zeit: 240, text: "4 Min., einmal wenden", tipp: "Zuerst. Im Fett werden danach Kartoffeln und Pilze besser.", wuerz: "Nur grober Pfeffer, Salz ist genug drin.", fuer: ["klassiker"] },
+  { id: "kartoffel", titel: "Kartoffeln", zeit: 240, text: "4 Min. je Seite", tipp: "Gekocht, in Scheiben. Nicht bewegen, bis sie braun sind.", wuerz: "Sind schon gewürzt. Frisch von der Platte noch 1 Prise Salz.", fuer: ["klassiker", "rind", "spinat", "aioli"] },
+  { id: "pilz", titel: "Pilze", zeit: 300, text: "5 Min., einmal wenden", tipp: "Mit Platz dazwischen, sonst kochen sie statt zu braten.", wuerz: "Erst wenn sie braun sind: ½ TL Salz auf die ganze Menge.", fuer: ["klassiker", "rind"] },
+  { id: "zucchini", titel: "Zucchini", zeit: 180, text: "3 Min. je Seite", tipp: "Trocken tupfen, dann bekommt sie Farbe statt Wasser.", wuerz: "Ist schon gewürzt, nicht nachsalzen.", fuer: ["parmigiana"] },
+  { id: "rind", titel: "Rinderfilet", zeit: 60, text: "1 Min. je Seite", tipp: "In Streifen, an der heißesten Stelle. Eigene Zange für das rohe Fleisch.", wuerz: "Direkt vor der Platte salzen, danach noch grober Pfeffer.", fuer: ["rind"] }
+];
+/* Vorbereitung für 2 Personen: [id, Bild, Titel, Anweisung, Gewürze] */
+const VOR = [
+  ["kartoffeln", "kartoffel", "Kartoffeln kochen", "600 g, 20 Min. kochen, auskühlen, 5 mm dick schneiden, dann Grillplatte", "1 TL Salz, 1 TL Knoblauchpulver, ½ TL Pfeffer, 1 EL Rosmarin, 2 EL Öl"],
+  ["zwiebeln", "zwiebel", "Zwiebeln karamellisieren", "2 in Ringen, 30 Min. bei kleiner Hitze in Butter", "¼ TL Salz, 1 TL Zucker, Thymian, Pfeffer"],
+  ["sauce", "tomate", "Tomatensauce einkochen", "Knoblauch anbraten, 200 g Tomaten dazu, 15 Min. einkochen", "2 Zehen Knoblauch, ½ TL Salz, ½ TL Pfeffer, 1 TL Oregano, ¼ TL Chiliflocken, 1 Prise Zucker"],
+  ["streusel", "streusel", "Streusel backen", "60 g Mehl, 40 g Butter, 30 g Zucker kneten, 12 bis 15 Min. bei 180 °C", "½ TL Zimt, 1 Prise Salz"],
+  ["aepfel", "apfel", "Äpfel dünsten", "2 in Spalten, 5 Min. in Butter", "1 TL Zimt, 1 EL Zucker, 1 Prise Salz"],
+  ["zucchini", "zucchini", "Zucchini würzen", "5 mm dick, salzen, 15 Min. ziehen, trocken tupfen, dann Grillplatte", "½ TL Salz, 1 TL Oregano, ½ TL Knoblauchpulver, ½ TL Pfeffer, ¼ TL Chiliflocken, 1 EL Öl"],
+  ["pilze", "pilz", "Pilze würzen", "300 g, 5 mm dick, dann Grillplatte, Salz erst am Ende", "1 TL Thymian, ½ TL Knoblauchpulver, ½ TL Pfeffer, 1 EL Öl"],
+  ["rind", "rind", "Rinderfilet würzen", "1 cm dicke Streifen, kalt stellen, dann Grillplatte, Salz kurz davor", "½ TL grober Pfeffer, ½ TL Knoblauchpulver, 1 TL Thymian, 1 EL Öl"],
+  ["spinat", "spinat", "Spinat anbraten", "150 g auftauen, ausdrücken, 3 Min. in Butter", "1 Zehe Knoblauch, ¼ TL Salz, ¼ TL Pfeffer, ¼ TL Muskat"],
+  ["creme", "aioli", "Aioli-Creme anrühren", "4 EL Aioli mit 4 EL Crème fraîche verrühren, kalt stellen", "1 kleine Zehe Knoblauch, ¼ TL Pfeffer, 1 Prise Salz"],
+  ["schneiden", "raclette", "Rest schneiden", "Käse, Speck, Walnüsse, Knoblauch, Birne zuletzt", ""]
 ];
 const P = Object.fromEntries(PF.map(p => [p.id, p])), G = Object.fromEntries(PL.map(p => [p.id, p]));
 const NAMEN = ["Noah", "Helen"];
 
 /* ---------- Zustand ---------- */
 const KEY = "raclette-v1";
-const leer = () => ({ wer: null, mal: {}, stern: {}, zeit: {}, uhr: [], andere: null, tab: "pfannen" });
+const leer = () => ({ wer: null, mal: {}, stern: {}, zeit: {}, uhr: [], ok: {}, andere: null, tab: "pfannen" });
 let S = leer();
 try { S = Object.assign(leer(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -276,12 +306,12 @@ const STERN = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><
 document.body.insertAdjacentHTML("afterbegin", BILDER.DEFS);
 
 /* ---------- Ansichten ---------- */
-const TITEL = { pfannen: "Raclette", platte: "Grillplatte", sieger: "Deine Sterne" };
+const TITEL = { vor: "Vorbereiten", pfannen: "Raclette", platte: "Grillplatte", sieger: "Deine Sterne" };
 function zeige(tab, hoch) {
   S.tab = tab; save();
   $("#titel").textContent = TITEL[tab];
   document.querySelectorAll("#nav button").forEach(b => b.dataset.tab === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  $("#main").innerHTML = tab === "pfannen" ? vPfannen() : tab === "platte" ? vPlatte() : vSieger();
+  $("#main").innerHTML = tab === "vor" ? vVor() : tab === "pfannen" ? vPfannen() : tab === "platte" ? vPlatte() : vSieger();
   if (hoch) window.scrollTo(0, 0);
 }
 function vPfannen() {
@@ -296,11 +326,18 @@ function vPfannen() {
     </article>`;
   }).join("") + `</div>`;
 }
+const HAKEN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const fest = t => t.replace(/([\d½¼]+) (?=\S)/g, "$1&nbsp;"); /* Menge und Einheit zusammenhalten */
+function vVor() {
+  const n = VOR.filter(v => S.ok[v[0]]).length;
+  return `<p class="ein">${n === VOR.length ? "Alles fertig, ihr könnt loslegen." : n ? `${n} von ${VOR.length} erledigt` : "Einfach von oben nach unten, antippen hakt ab."}</p><div class="liste glass">` + VOR.map(v =>
+    `<button class="vz" data-ok="${v[0]}" role="checkbox" aria-checked="${!!S.ok[v[0]]}">${BILDER.zutat(v[1])}<span><b>${v[2]}</b><span>${fest(v[3])}</span>${v[4] ? `<span class="wz">${fest(v[4])}</span>` : ""}</span><i>${HAKEN}</i></button>`).join("") + `</div>`;
+}
 function vPlatte() {
   return `<p class="ein">In dieser Reihenfolge auf die Platte, das Rind ganz zum Schluss.</p><div class="platte">` + PL.map(g => `<article class="pl glass">
       ${BILDER.zutat(g.id)}<div><h2>${g.titel}</h2><p class="zeit">${g.text}</p></div>
       <button class="start" data-start="pl:${g.id}" aria-label="Timer für ${g.titel} starten">${PLAY}<span class="tnum">${mmss(g.zeit)}</span></button>
-      <p class="tipp">${g.tipp}</p><p class="fuer">Für ${g.fuer.map(i => P[i].titel).join(", ")}</p>
+      <p class="wuerz">${g.wuerz}</p><p class="tipp">${g.tipp}</p><p class="fuer">Für ${g.fuer.map(i => P[i].titel).join(", ")}</p>
     </article>`).join("") + `</div>`;
 }
 const sterne = id => `<div class="sterne" role="group" aria-label="Sterne für ${P[id].titel}">` + [1, 2, 3, 4, 5].map(n =>
@@ -322,7 +359,7 @@ function malBlatt() {
     <div class="haupt">${BILDER.pfanne(p.id, p.titel)}</div>
     <p class="abschnitt">Ins Pfännchen, von unten nach oben</p><ul class="schichten">${p.zutaten.map(li).join("")}</ul>
     ${p.danach.length ? `<p class="abschnitt">Nach dem Backen</p><ul class="schichten">${p.danach.map(li).join("")}</ul>` : ""}
-    ${p.tipp.length ? `<div class="info">${p.tipp.map(t => `<p>${t}</p>`).join("")}</div>` : ""}
+    <div class="info"><p><b>Würzen:</b> ${p.wuerz}</p>${p.tipp.map(t => `<p>${t}</p>`).join("")}</div>
     <div class="regler">
       <div><span>Backzeit</span><div class="z"><button data-zeit="-30" aria-label="30 Sekunden weniger">−</button><b class="tnum">${mmss(zeitVon("pf", p.id))}</b><button data-zeit="30" aria-label="30 Sekunden mehr">+</button></div></div>
       <div><span>Gegessen</span><div class="z"><button data-mal="-1" aria-label="Eins weniger">−</button><b class="tnum">${n}x</b><button data-mal="1" aria-label="Eins mehr">+</button></div></div>
@@ -335,7 +372,7 @@ function einstellungen() {
     <p class="abschnitt" style="margin-bottom:8px">Wessen Handy ist das?</p>${segWer()}
     <p class="abschnitt" style="margin-bottom:8px">Timer-Ton</p><button class="leise" id="tontest">Ton testen</button>
     <p class="hinweis">Die Seite muss offen bleiben, damit der Ton kommt. Das Display bleibt an, solange ein Timer läuft.</p>
-    <p class="abschnitt" style="margin-bottom:8px">Neuer Abend</p><button class="leise" id="reset">Zähler, Sterne und Timer löschen</button>`;
+    <p class="abschnitt" style="margin-bottom:8px">Neuer Abend</p><button class="leise" id="reset">Häkchen, Zähler, Sterne und Timer löschen</button>`;
   if (!$("#blatt").open) $("#blatt").showModal();
 }
 const segWer = () => `<div class="seg">${NAMEN.map((n, i) => `<button data-wer="${i}" aria-pressed="${S.wer === i}">${n}</button>`).join("")}</div>`;
@@ -528,6 +565,7 @@ document.addEventListener("click", ev => {
   if (d.tab) return zeige(d.tab, true);
   if (d.start) { const [a, i] = d.start.split(":"); return starte(a, i); }
   if (d.pf) return oeffne(d.pf);
+  if (d.ok) { if (S.ok[d.ok]) delete S.ok[d.ok]; else S.ok[d.ok] = 1; save(); return zeige("vor"); }
   if ("zu" in d) return $("#blatt").close();
   if (d.stern) { const [id, n] = d.stern.split(":"); if (S.stern[id] === +n) delete S.stern[id]; else S.stern[id] = +n; save(); return zeige("sieger"); }
   if (d.zeit) { S.zeit[offen] = Math.min(1200, Math.max(30, zeitVon("pf", offen) + +d.zeit)); save(); const y = $("#blatt").scrollTop; malBlatt(); $("#blatt").scrollTop = y; return zeige(S.tab); }
