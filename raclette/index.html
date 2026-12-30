@@ -20,7 +20,7 @@
   --glass: rgba(255, 255, 255, .54); --glass-strong: rgba(255, 251, 245, .93);
   --glass-line: rgba(255, 255, 255, .78); --glass-edge: rgba(0, 0, 0, .06); --hair: rgba(60, 35, 10, .12);
   --shadow: 0 10px 34px rgba(80, 40, 5, .15), 0 2px 8px rgba(80, 40, 5, .07);
-  --glut: #d93f0b; --glut2: #f0801a; --auf-glut: #fff; --gold: #e79a00; --fertig: #1b7f46;
+  --glut: #d93f0b; --glut2: #f0801a; --auf-glut: #fff; --gold: #e79a00; --noah: #0a66d6; --helen: #cf1f4f; --fertig: #1b7f46;
   --blob1: #ffc06b; --blob2: #ff8d62; --blob3: #ffe08a; --blob4: #f4b3a0;
   --r: 26px; --dock: 74px;
 }
@@ -203,6 +203,58 @@ canvas#konfetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 18px; background: color-mix(in srgb, var(--text) 8%, transparent); }
 .seg button { height: 46px; border-radius: 15px; font-weight: 700; color: var(--muted); }
 .seg button[aria-pressed="true"] { background: var(--glass-strong); color: var(--text); box-shadow: 0 1px 5px rgba(0,0,0,.14); }
+/* ---------- Tischmodus: iPad quer ---------- */
+@media (min-width: 1000px) and (orientation: landscape) {
+  .unten { position: static; padding: 0; }
+  nav.glass { position: fixed; z-index: 20; top: calc(10px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: 560px; height: 52px; padding: 5px; border-radius: 26px; }
+  nav button { flex-direction: row; gap: 7px; font-size: 15px; border-radius: 21px; }
+  .laeuft { position: fixed; z-index: 20; left: 0; right: 0; bottom: calc(6px + env(safe-area-inset-bottom)); max-width: 1080px; justify-content: center; }
+  header { padding-top: calc(12px + env(safe-area-inset-top)); }
+  .wrap { padding-bottom: 40px; } body.timer .wrap { padding-bottom: 110px; }
+  .liste.vorl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; padding: 6px 20px; }
+  .vorl .vz { border-top: 0; border-bottom: 1px solid var(--hair); }
+  body.tisch { overflow: hidden; }
+  body.tisch .wrap { max-width: none; height: 100dvh; padding: 0 18px calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  body.tisch #main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 31vw, 440px); gap: 16px; }
+}
+.tl { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; min-height: 0; }
+.tg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; min-height: 0; }
+.tk { border-radius: 24px; display: flex; flex-direction: column; min-height: 0; padding: 10px; }
+.tk .auf { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; text-align: left; }
+.tk .pf { flex: 1 1 0; min-height: 0; height: 0; }
+.tk h2 { font-size: 18px; line-height: 1.15; letter-spacing: -.015em; margin-top: 5px; }
+.tk p { font-size: 13.5px; line-height: 1.3; min-height: 3.9em; color: var(--muted); margin-top: 2px; }
+.zw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.wer { height: 50px; border-radius: 16px; color: #fff; font-weight: 750; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 7px; box-shadow: inset 0 1px 0 rgba(255,255,255,.3); transition: transform .15s; }
+.wer:active { transform: scale(.96); }
+.w0 { background: var(--noah); } .w1 { background: var(--helen); }
+.wer em { font-style: normal; font-size: 13.5px; background: rgba(0,0,0,.26); border-radius: 10px; padding: 1px 7px; }
+.tp { border-radius: 24px; padding: 8px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.tp button { display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 4px 8px; border-radius: 17px; text-align: left; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.tp button:active { background: color-mix(in srgb, var(--glut2) 28%, transparent); }
+.tp .zt { width: 40px; height: 40px; flex: none; }
+.tp b { display: block; font-size: 15.5px; line-height: 1.15; letter-spacing: -.01em; } .tp small { font-size: 13px; color: var(--muted); }
+.tr { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.tr::-webkit-scrollbar { display: none; }
+.leer { flex: 1; border-radius: 28px; display: grid; place-content: center; text-align: center; padding: 28px; gap: 8px; color: var(--muted); font-size: 17px; }
+.leer b { color: var(--text); font-size: 26px; letter-spacing: -.02em; line-height: 1.15; }
+.tu { flex: 1 0 auto; max-height: 300px; min-height: 170px; border-radius: 28px; padding: 14px 16px 18px; overflow: hidden; display: grid; grid-template-columns: 1fr clamp(90px, 9vw, 130px); grid-template-rows: auto 1fr auto; column-gap: 10px; }
+.tr.viele .tu { min-height: 104px; padding: 9px 14px 13px; }
+.tr.viele .tu .pf, .tr.viele .tu > .zt { max-height: 64px; }
+.tu::after { content: ""; position: absolute; left: 0; bottom: 0; height: 8px; width: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); background: var(--farbe, var(--glut2)); }
+.tu .n { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 750; letter-spacing: -.015em; }
+.tu .n span { font-size: 14px; color: #fff; background: var(--farbe); border-radius: 10px; padding: 3px 10px; letter-spacing: 0; }
+.tu .d { align-self: center; font-size: clamp(62px, 7.4vw, 104px); line-height: 1; font-weight: 800; letter-spacing: -.045em; }
+.tr.viele .tu .d { font-size: 50px; }
+.tu .pf, .tu > .zt { align-self: center; width: 100%; max-height: 130px; }
+.tu .t { position: absolute; inset: 0; border-radius: inherit; }
+.tu .k { grid-column: 1 / -1; display: none; grid-template-columns: 1.5fr 1fr; gap: 8px; position: relative; }
+.tu .k button { height: 54px; border-radius: 18px; font-weight: 750; font-size: 17px; background: #fff; color: #8d2a02; }
+.tu .k button + button { background: rgba(70, 15, 0, .42); color: #fff; }
+.tu.fertig { background: linear-gradient(160deg, #f08a1e, #cf4407); color: #fff; border-color: transparent; max-height: none; animation: puls 1.2s ease-in-out infinite; }
+.tu.fertig .k { display: grid; } .tu.fertig::after { display: none; }
+@keyframes puls { 50% { box-shadow: 0 0 0 7px rgba(240, 120, 30, .38); } }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -286,10 +338,12 @@ const VOR = [
 ];
 const P = Object.fromEntries(PF.map(p => [p.id, p])), G = Object.fromEntries(PL.map(p => [p.id, p]));
 const NAMEN = ["Noah", "Helen"];
+const QUER = matchMedia("(min-width: 1000px) and (orientation: landscape)");
+const tisch = () => QUER.matches && S.tab === "pfannen"; /* iPad quer: Tischmodus statt Kartenliste */
 
 /* ---------- Zustand ---------- */
 const KEY = "raclette-v1";
-const leer = () => ({ wer: null, mal: {}, stern: {}, zeit: {}, uhr: [], ok: {}, andere: null, tab: "pfannen" });
+const leer = () => ({ wer: null, mal: {}, stern: {}, zeit: {}, uhr: [], ok: {}, tisch: {}, andere: null, tab: "pfannen" });
 let S = leer();
 try { S = Object.assign(leer(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -311,16 +365,37 @@ function zeige(tab, hoch) {
   S.tab = tab; save();
   $("#titel").textContent = TITEL[tab];
   document.querySelectorAll("#nav button").forEach(b => b.dataset.tab === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  $("#main").innerHTML = tab === "vor" ? vVor() : tab === "pfannen" ? vPfannen() : tab === "platte" ? vPlatte() : vSieger();
+  $("#main").innerHTML = tab === "vor" ? vVor() : tab === "pfannen" ? (tisch() ? vTisch() : vPfannen()) : tab === "platte" ? vPlatte() : vSieger();
+  document.body.classList.toggle("tisch", tisch());
+  if (tisch() && $("#alarm").open) { alarmK = null; klingel(false); $("#alarm").close(); }
+  malUhren(); wach();
   if (hoch) window.scrollTo(0, 0);
+}
+const zutatenVon = p => [...new Set([...p.zutaten, ...p.danach].map(z => z[1]).filter(z => !/^Klecks/.test(z)))].join(", ");
+const werTasten = id => `<div class="zw">${NAMEN.map((n, i) => `<button class="wer w${i}" data-start="pf:${id}:${i}" aria-label="${P[id].titel} für ${n} starten">${n}${anz(id, i) ? `<em>${anz(id, i)}x</em>` : ""}</button>`).join("")}</div>`;
+const anz = (id, i) => (S.tisch[id] || [0, 0])[i];
+function vTisch() {
+  return `<div class="tl"><div class="tg">` + PF.map(p => `<article class="tk glass"><button class="auf" data-pf="${p.id}" aria-label="${p.titel} öffnen">${BILDER.pfanne(p.id, p.titel)}<h2>${p.titel}</h2><p>${zutatenVon(p)}</p></button>${werTasten(p.id)}</article>`).join("") +
+    `</div><div class="tp glass">` + PL.map(g => `<button data-start="pl:${g.id}" aria-label="Grillplatte: Timer für ${g.titel}">${BILDER.zutat(g.id)}<span><b>${g.titel}</b><small class="tnum">${mmss(g.zeit)}${/je Seite/.test(g.text) ? " je Seite" : ""}</small></span></button>`).join("") +
+    `</div></div><section class="tr" id="tr" aria-label="Laufende Timer"></section>`;
+}
+function malTisch() {
+  const el = $("#tr"); el.classList.toggle("viele", S.uhr.length > 4);
+  el.innerHTML = !S.uhr.length ? `<div class="leer glass"><b>Pfännchen drin?</b><span>Tippt links auf euren Namen, dann läuft hier der Timer.</span></div>` : S.uhr.map(u => {
+    const pf = u.art === "pf", w = !pf && /je Seite/.test(G[u.id].text) && !u.seite2;
+    return `<article class="tu glass" data-k="${u.k}" style="--farbe:${u.wer === 0 ? "var(--noah)" : u.wer === 1 ? "var(--helen)" : "var(--glut2)"}">
+      <button class="t" data-uhr="${u.k}" aria-label="Timer ${titelVon(u)} ändern"></button>
+      <div class="n">${u.wer != null ? `<span>${NAMEN[u.wer]}</span>` : ""}${titelVon(u)}</div><div class="d tnum"></div>${bildVon(u)}
+      <div class="k">${w ? `<button data-ta="${u.k}:wenden">Gewendet</button><button data-ta="${u.k}:weg">Fertig</button>` : `<button data-ta="${u.k}:${pf ? "raus" : "weg"}">${pf ? "Ist raus" : "Runter damit"}</button><button data-ta="${u.k}:mehr">+ ${pf && u.dauer > 120 ? "1 Min." : "30 Sek."}</button>`}</div></article>`;
+  }).join("");
 }
 function vPfannen() {
   return `<div class="grid">` + PF.map(p => {
-    const n = S.mal[p.id] || 0, namen = [...new Set([...p.zutaten, ...p.danach].map(z => z[1]).filter(z => !/^Klecks/.test(z)))];
+    const n = S.mal[p.id] || 0;
     return `<article class="karte glass">
       <button class="auf" data-pf="${p.id}" aria-label="${p.titel} öffnen">
         <div class="bild">${BILDER.pfanne(p.id, p.titel)}${n ? `<span class="mal" aria-label="${n} mal gegessen">${n}x</span>` : ""}</div>
-        <h2>${p.titel}</h2><p class="zut">${namen.join(", ")}</p>
+        <h2>${p.titel}</h2><p class="zut">${zutatenVon(p)}</p>
       </button>
       <button class="start" data-start="pf:${p.id}" aria-label="Timer für ${p.titel} starten">${PLAY}<span class="tnum">${mmss(zeitVon("pf", p.id))}</span></button>
     </article>`;
@@ -330,7 +405,7 @@ const HAKEN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const fest = t => t.replace(/([\d½¼]+) (?=\S)/g, "$1&nbsp;"); /* Menge und Einheit zusammenhalten */
 function vVor() {
   const n = VOR.filter(v => S.ok[v[0]]).length;
-  return `<p class="ein">${n === VOR.length ? "Alles fertig, ihr könnt loslegen." : n ? `${n} von ${VOR.length} erledigt` : "Einfach von oben nach unten, antippen hakt ab."}</p><div class="liste glass">` + VOR.map(v =>
+  return `<p class="ein">${n === VOR.length ? "Alles fertig, ihr könnt loslegen." : n ? `${n} von ${VOR.length} erledigt` : "Einfach von oben nach unten, antippen hakt ab."}</p><div class="liste vorl glass">` + VOR.map(v =>
     `<button class="vz" data-ok="${v[0]}" role="checkbox" aria-checked="${!!S.ok[v[0]]}">${BILDER.zutat(v[1])}<span><b>${v[2]}</b><span>${fest(v[3])}</span>${v[4] ? `<span class="wz">${fest(v[4])}</span>` : ""}</span><i>${HAKEN}</i></button>`).join("") + `</div>`;
 }
 function vPlatte() {
@@ -361,10 +436,11 @@ function malBlatt() {
     ${p.danach.length ? `<p class="abschnitt">Nach dem Backen</p><ul class="schichten">${p.danach.map(li).join("")}</ul>` : ""}
     <div class="info"><p><b>Würzen:</b> ${p.wuerz}</p>${p.tipp.map(t => `<p>${t}</p>`).join("")}</div>
     <div class="regler">
-      <div><span>Backzeit</span><div class="z"><button data-zeit="-30" aria-label="30 Sekunden weniger">−</button><b class="tnum">${mmss(zeitVon("pf", p.id))}</b><button data-zeit="30" aria-label="30 Sekunden mehr">+</button></div></div>
-      <div><span>Gegessen</span><div class="z"><button data-mal="-1" aria-label="Eins weniger">−</button><b class="tnum">${n}x</b><button data-mal="1" aria-label="Eins mehr">+</button></div></div>
+      <div ${tisch() ? `style="grid-column:1/-1"` : ""}><span>Backzeit</span><div class="z"><button data-zeit="-30" aria-label="30 Sekunden weniger">−</button><b class="tnum">${mmss(zeitVon("pf", p.id))}</b><button data-zeit="30" aria-label="30 Sekunden mehr">+</button></div></div>
+      ${tisch() ? NAMEN.map((x, i) => `<div><span>${x} gegessen</span><div class="z"><button data-mal="-1" data-w="${i}" aria-label="${x} eins weniger">−</button><b class="tnum">${anz(p.id, i)}x</b><button data-mal="1" data-w="${i}" aria-label="${x} eins mehr">+</button></div></div>`).join("")
+        : `<div><span>Gegessen</span><div class="z"><button data-mal="-1" aria-label="Eins weniger">−</button><b class="tnum">${n}x</b><button data-mal="1" aria-label="Eins mehr">+</button></div></div>`}
     </div>
-    <div class="klebt"><button class="gross" data-start="pf:${p.id}">Timer starten</button></div>`;
+    <div class="klebt">${tisch() ? werTasten(p.id) : `<button class="gross" data-start="pf:${p.id}">Timer starten</button>`}</div>`;
 }
 function einstellungen() {
   offen = null;
@@ -378,18 +454,19 @@ function einstellungen() {
 const segWer = () => `<div class="seg">${NAMEN.map((n, i) => `<button data-wer="${i}" aria-pressed="${S.wer === i}">${n}</button>`).join("")}</div>`;
 
 /* ---------- Timer ---------- */
-function starte(art, id) {
+function starte(art, id, wer) {
   tonFrei();
-  S.uhr.push({ k: Date.now() + "-" + Math.random().toString(36).slice(2, 6), art, id, dauer: zeitVon(art, id), ende: Date.now() + zeitVon(art, id) * 1000 });
+  S.uhr.push({ k: Date.now() + "-" + Math.random().toString(36).slice(2, 6), art, id, wer: wer === undefined ? null : +wer, dauer: zeitVon(art, id), ende: Date.now() + zeitVon(art, id) * 1000 });
   save(); $("#blatt").open && $("#blatt").close(); malUhren(); wach();
 }
 function malUhren() {
   const el = $("#laeuft"); S.uhr.sort((a, b) => a.ende - b.ende);
-  el.hidden = !S.uhr.length; document.body.classList.toggle("timer", !!S.uhr.length);
+  if (tisch() && $("#tr")) malTisch();
+  el.hidden = !S.uhr.length || tisch(); document.body.classList.toggle("timer", !!S.uhr.length);
   el.innerHTML = S.uhr.map(u => `<button class="uhr glass" data-uhr="${u.k}" aria-label="Timer ${titelVon(u)}">${bildVon(u)}<div><b class="tnum"></b><small>${titelVon(u)}</small></div></button>`).join("");
   tick();
 }
-let alarmK = null;
+let alarmK = null, amTisch = "";
 function tick() {
   const now = Date.now();
   document.querySelectorAll(".uhr").forEach(el => {
@@ -398,8 +475,18 @@ function tick() {
     el.querySelector("b").textContent = rest > 0 ? mmss(Math.ceil(rest)) : "Fertig";
     el.style.setProperty("--p", p.toFixed(3)); el.style.setProperty("--b", (p * p).toFixed(2));
   });
+  document.querySelectorAll(".tu").forEach(el => {
+    const u = S.uhr.find(x => x.k === el.dataset.k); if (!u) return;
+    const rest = (u.ende - now) / 1000, p = Math.min(1, Math.max(0, 1 - rest / u.dauer));
+    el.querySelector(".d").textContent = rest > 0 ? mmss(Math.ceil(rest)) : rest > -5 ? "Fertig" : "+" + mmss(-rest);
+    el.classList.toggle("fertig", rest <= 0); el.style.setProperty("--p", p.toFixed(3)); el.style.setProperty("--b", (p * p).toFixed(2));
+  });
   const f = S.uhr.find(u => u.ende <= now);
-  if (f && alarmK !== f.k) zeigAlarm(f);
+  if (tisch()) { /* am Tisch klingelt die Karte selbst, nichts wird verdeckt */
+    const k = S.uhr.filter(u => u.ende <= now).map(u => u.k).join();
+    if (k !== amTisch) { amTisch = k; klingel(!!k); }
+  } else if (amTisch) { amTisch = ""; klingel(false); }
+  if (!tisch() && f && alarmK !== f.k) zeigAlarm(f);
   if (alarmK) {
     const u = S.uhr.find(x => x.k === alarmK), s = u ? (now - u.ende) / 1000 : 0, el = $("#seit");
     if (el) el.textContent = s < 5 ? el.dataset.t : `Seit ${mmss(s)} fertig`;
@@ -411,21 +498,28 @@ setInterval(tick, 250);
 function zeigAlarm(u) {
   alarmK = u.k; const pf = u.art === "pf";
   const jeSeite = !pf && /je Seite/.test(G[u.id].text);
-  $("#alarmin").innerHTML = `<div class="haupt">${bildVon(u)}</div><h2 id="alarmt">${titelVon(u)}</h2><p id="seit" class="tnum" data-t="${pf ? "Jetzt rausnehmen" : jeSeite && !u.seite2 ? "Zeit zum Wenden" : "Jetzt runternehmen"}"></p>
+  $("#alarmin").innerHTML = `<div class="haupt">${bildVon(u)}</div><h2 id="alarmt">${titelVon(u)}</h2>${u.wer != null ? `<p>Für ${NAMEN[u.wer]}</p>` : ""}<p id="seit" class="tnum" data-t="${pf ? "Jetzt rausnehmen" : jeSeite && !u.seite2 ? "Zeit zum Wenden" : "Jetzt runternehmen"}"></p>
     ${pf && P[u.id].danach.length ? `<p>Noch drauf: ${P[u.id].danach.map(z => z[1]).join(", ")}</p>` : ""}
     ${jeSeite && !u.seite2 ? `<button class="gross" data-a="wenden">Wenden, noch ${mmss(u.dauer)}</button><button class="leise" data-a="weg">Fertig, runter damit</button>`
       : `<button class="gross" data-a="${pf ? "raus" : "weg"}">${pf ? "Raus und genießen" : "Runter damit"}</button><button class="leise" data-a="mehr">Noch ${pf && u.dauer > 120 ? "1 Minute" : "30 Sekunden"}</button>`}`;
   if (!$("#alarm").open) $("#alarm").showModal();
   klingel(true);
 }
-function alarmTaste(a) {
-  const i = S.uhr.findIndex(u => u.k === alarmK), u = S.uhr[i];
+function gegessen(u) {
+  if (u.art !== "pf") return;
+  if (u.wer != null) { const z = S.tisch[u.id] || [0, 0]; z[u.wer]++; S.tisch[u.id] = z; } else S.mal[u.id] = (S.mal[u.id] || 0) + 1;
+}
+function aktion(k, a) {
+  const i = S.uhr.findIndex(u => u.k === k), u = S.uhr[i];
   if (u) {
     if (a === "mehr") { const s = u.art === "pf" && u.dauer > 120 ? 60 : 30; u.ende = Date.now() + s * 1000; }
     else if (a === "wenden") { u.ende = Date.now() + u.dauer * 1000; u.seite2 = true; }
-    else { S.uhr.splice(i, 1); if (a === "raus") S.mal[u.id] = (S.mal[u.id] || 0) + 1; }
+    else { S.uhr.splice(i, 1); if (a === "raus") gegessen(u); }
   }
-  alarmK = null; klingel(false); $("#alarm").close(); save(); malUhren(); zeige(S.tab); wach();
+  save(); zeige(S.tab);
+}
+function alarmTaste(a) {
+  const k = alarmK; alarmK = null; klingel(false); $("#alarm").close(); aktion(k, a);
 }
 function uhrBlatt(k) {
   const u = S.uhr.find(x => x.k === k); if (!u) return; offen = null;
@@ -466,11 +560,12 @@ function klingel(an) {
 }
 let sperre = null;
 async function wach() {
+  const an = () => S.uhr.length > 0 || tisch();
   try {
-    if (S.uhr.length && !sperre && navigator.wakeLock && document.visibilityState === "visible") {
+    if (an() && !sperre && navigator.wakeLock && document.visibilityState === "visible") {
       sperre = await navigator.wakeLock.request("screen"); sperre.addEventListener("release", () => { sperre = null; });
-      if (!S.uhr.length && sperre) sperre.release();
-    } else if (!S.uhr.length && sperre) sperre.release();
+    }
+    if (!an() && sperre) await sperre.release();
   } catch (e) { sperre = null; }
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { wach(); tick(); } });
@@ -563,18 +658,20 @@ document.addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (ev.target === $("#blatt")) { $("#blatt").close(); return; }
   if (!b) return; const d = b.dataset;
   if (d.tab) return zeige(d.tab, true);
-  if (d.start) { const [a, i] = d.start.split(":"); return starte(a, i); }
+  if (d.start) { return starte(...d.start.split(":")); }
   if (d.pf) return oeffne(d.pf);
   if (d.ok) { if (S.ok[d.ok]) delete S.ok[d.ok]; else S.ok[d.ok] = 1; save(); return zeige("vor"); }
   if ("zu" in d) return $("#blatt").close();
   if (d.stern) { const [id, n] = d.stern.split(":"); if (S.stern[id] === +n) delete S.stern[id]; else S.stern[id] = +n; save(); return zeige("sieger"); }
   if (d.zeit) { S.zeit[offen] = Math.min(1200, Math.max(30, zeitVon("pf", offen) + +d.zeit)); save(); const y = $("#blatt").scrollTop; malBlatt(); $("#blatt").scrollTop = y; return zeige(S.tab); }
+  if (d.mal && d.w) { const z = S.tisch[offen] || [0, 0]; z[d.w] = Math.max(0, z[d.w] + +d.mal); S.tisch[offen] = z; save(); const y = $("#blatt").scrollTop; malBlatt(); $("#blatt").scrollTop = y; return zeige(S.tab); }
   if (d.mal) { const n = Math.max(0, (S.mal[offen] || 0) + +d.mal); if (n) S.mal[offen] = n; else delete S.mal[offen]; save(); const y = $("#blatt").scrollTop; malBlatt(); $("#blatt").scrollTop = y; return zeige(S.tab); }
   if (d.uhr) return uhrBlatt(d.uhr);
   if (d.plus) { const [k, s] = d.plus.split(":"), u = S.uhr.find(x => x.k === k); if (u) { u.ende += +s * 1000; u.dauer = Math.max(10, u.dauer + +s); save(); malUhren(); } return $("#blatt").close(); }
-  if (d.fertig) { const u = S.uhr.find(x => x.k === d.fertig); $("#blatt").close(); if (u) { S.uhr = S.uhr.filter(x => x !== u); if (u.art === "pf") S.mal[u.id] = (S.mal[u.id] || 0) + 1; save(); malUhren(); zeige(S.tab); wach(); } return; }
+  if (d.fertig) { const u = S.uhr.find(x => x.k === d.fertig); $("#blatt").close(); if (u) { S.uhr = S.uhr.filter(x => x !== u); gegessen(u); save(); zeige(S.tab); } return; }
   if (d.weg) { S.uhr = S.uhr.filter(x => x.k !== d.weg); save(); malUhren(); wach(); return $("#blatt").close(); }
   if (d.a) return alarmTaste(d.a);
+  if (d.ta) return aktion(...d.ta.split(":"));
   if (d.wer) { S.wer = +d.wer; S.andere = null; save(); return d.dann ? ehrung() : (b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b))); }
   if ("feierzu" in d) return $("#feier").close();
   switch (b.id) {
@@ -590,10 +687,11 @@ document.addEventListener("click", ev => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "feld") losMitCode(); });
 document.addEventListener("input", e => { if (e.target.id === "feld") $("#fehler").textContent = ""; });
-document.addEventListener("pointerdown", () => { if (S.uhr.length && (!ac || ac.state !== "running")) tonFrei(); });
+document.addEventListener("pointerdown", () => { wach(); if (S.uhr.length && (!ac || ac.state !== "running")) tonFrei(); });
 $("#alarm").addEventListener("cancel", e => e.preventDefault());
 
-zeige(TITEL[S.tab] ? S.tab : "pfannen"); malUhren(); wach();
+QUER.addEventListener("change", () => { if ($("#blatt").open) $("#blatt").close(); zeige(S.tab); });
+zeige(TITEL[S.tab] ? S.tab : "pfannen");
 </script>
 </body>
 </html>

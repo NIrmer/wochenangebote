@@ -54,6 +54,7 @@ Die erste Gruppe wird blau getönt, ihr erster Eintrag läuft als große Top-Kac
 ## /raclette
 
 - `raclette/index.html` : Raclette-Companion fürs Handy (Liquid-Glass-Design, statisch, ohne Build). Vorbereitungsliste mit Gewürzen, 8 Pfännchen mit Timer und Zähler, Grillplatten-Hinweise, Sterne und Siegerehrung. Pfännchen und Zeiten stehen oben im Skript in `PF`, `PL` und `VOR`.
+- Tischmodus: ab 1000 px Breite im Querformat (iPad) zeigt der Reiter Pfännchen alle 8 mit Startknopf je Person, die Grillplatte und große Timer. Eigener Zähler je Person, kein Abgleich mit den Handys.
 - `raclette/bilder.js` : zeichnet Pfännchen und Zutaten als SVG. Nach Änderungen `?v=` in `index.html` hochzählen.
 - Alles wird nur im Browser gespeichert (`localStorage`), kein Login. Die Sterne von zwei Handys werden über einen 5-stelligen Code zusammengelegt.
 - Nicht von der Angebotsseite verlinkt, `noindex`.
