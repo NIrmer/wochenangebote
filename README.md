@@ -58,3 +58,10 @@ Die erste Gruppe wird blau getönt, ihr erster Eintrag läuft als große Top-Kac
 - `raclette/bilder.js` : zeichnet Pfännchen und Zutaten als SVG. Nach Änderungen `?v=` in `index.html` hochzählen.
 - Alles wird nur im Browser gespeichert (`localStorage`), kein Login. Die Sterne von zwei Handys werden über einen 5-stelligen Code zusammengelegt.
 - Nicht von der Angebotsseite verlinkt, `noindex`.
+
+## /dnd
+
+- `dnd/index.html` : Klangpult fürs Handy zum D&D-Abenteuer "Der letzte Glockenschlag" (Liquid-Glass-Design, statisch, ohne Build). Acht Szenen mit Musik und Geräuschen zum An- und Ausschalten, Zeitstopp und zwölf Glockenschlägen. Die Szenen stehen im Skript in `SZENE`.
+- `dnd/klang.js` : erzeugt alle Geräusche im Browser. Nach Änderungen `?v=` in `index.html` hochzählen.
+- `dnd/musik/` : 14 Stücke von Kevin MacLeod (incompetech.com), Lizenz CC BY 4.0, in der Lautstärke angepasst. Die Nennung unten auf der Seite muss stehen bleiben.
+- Nicht von der Angebotsseite verlinkt, `noindex`.

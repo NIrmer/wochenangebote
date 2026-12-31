@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Glockenried Klänge</title>
+<meta name="claude:search" content="Ein Soundboard für ein D&D-Abenteuer in einem verschneiten Bergdorf. Acht Szenen mit Musik und Geräuschen zum An- und Ausschalten, einem Knopf, der die Zeit anhält, und zwölf Glockenschlägen. Dunkle Winternacht mit Glockenturm, Glasflächen, für das Handy gebaut. Auch: Ambience-Mixer, Klangpult für Spielleiter.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Klangpult für den D&amp;D-Abend in Glockenried.">
+<meta name="theme-color" content="#07181d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Glockenried">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--a:#ffc98a;--b1:#143c46;--b2:#07181d;--glow:#ffb46a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:#07181d}
+body{margin:0;color:#f3faf9;font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:radial-gradient(90% 40% at 15% 46%,color-mix(in srgb,var(--glow) 34%,transparent),transparent 70%),radial-gradient(80% 45% at 100% 84%,color-mix(in srgb,var(--b1) 90%,#fff 6%),transparent 70%),linear-gradient(var(--b1),var(--b2) 80%);min-height:100dvh;overflow-x:clip;padding-bottom:calc(165px + env(safe-area-inset-bottom,0px))}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.glas{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 45%,rgba(255,255,255,.12));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 12px 34px rgba(0,0,0,.28)}
+.mitte{max-width:620px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bild{position:relative;height:clamp(160px,22dvh,320px);overflow:hidden}
+.bild svg,.bild canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bild svg .licht{fill:var(--a);transition:fill .8s}
+.titel{padding-top:16px}
+.titel h1{font-size:clamp(32px,8.6vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.titel p{font-size:15px;opacity:.9;margin-bottom:4px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 16px 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;scroll-snap-align:center;height:44px;padding:0 17px;border-radius:22px;font-size:15px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.tabs [aria-current=true]{background:#fff;color:#0b2229;border-color:#fff}
+@media(min-width:660px){.tabs{justify-content:center;flex-wrap:wrap}}
+</style>
+<header class="bild">
+<svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Verschneites Dorf bei Nacht, dahinter ein Glockenturm auf einem Hügel">
+<defs>
+<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04141a"/><stop offset=".62" stop-color="#1c5360"/><stop offset="1" stop-color="#4d8a8f"/></linearGradient>
+<linearGradient id="hu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9eeee"/><stop offset="1" stop-color="#6fa3aa"/></linearGradient>
+<linearGradient id="tu" x1="0" x2="1"><stop offset="0" stop-color="#4b6a70"/><stop offset=".42" stop-color="#24434a"/><stop offset="1" stop-color="#122a30"/></linearGradient>
+<radialGradient id="mo"><stop offset="0" stop-color="#fffbe9" stop-opacity=".5"/><stop offset="1" stop-color="#fffbe9" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="460" fill="url(#h)"/>
+<g fill="#fff"><circle cx="90" cy="60" r="1.6"/><circle cx="150" cy="120" r="1.2"/><circle cx="240" cy="44" r="1.8"/><circle cx="330" cy="96" r="1.2"/><circle cx="395" cy="38" r="1.4"/><circle cx="600" cy="50" r="1.5"/><circle cx="700" cy="100" r="1.7"/><circle cx="755" cy="40" r="1.2"/><circle cx="560" cy="130" r="1.1"/></g>
+<circle cx="255" cy="120" r="120" fill="url(#mo)"/><circle cx="255" cy="120" r="34" fill="#fff7dc"/>
+<path d="M0 300 110 190l70 62 84-98 104 116 92-70 96 84 90-104 154 130v160H0Z" fill="#2f6974"/>
+<path d="m110 190 34 30-22 6-16-8-24 18Zm154-36 40 45-24 4-16-12-30 24-8-14Zm382 26 36 30-22 8-18-10-26 20Z" fill="#cfe6e8"/>
+<path d="M250 460C360 300 470 262 545 262s170 40 255 130v68Z" fill="url(#hu)"/>
+<path d="M545 262c75 0 170 40 255 130v68H610c20-80-10-150-65-198Z" fill="#4b8089" opacity=".55"/>
+<g>
+<path d="M508 268V116h74v152c-20 8-54 8-74 0Z" fill="url(#tu)"/>
+<path d="M500 116h90v-10h-90Z" fill="#6d9197"/>
+<path d="M512 106V74h66v32Z" fill="#0c2228"/><path d="M512 106V74h8v32Zm50 0V74h16v32Z" fill="#35575e"/>
+<path d="M533 98c0-14 5-18 12-18s12 4 12 18l3 4h-30Z" fill="#c79a4c"/><circle cx="545" cy="104" r="2.6" fill="#7d5c22"/>
+<path d="m498 74 47-58 47 58Z" fill="#3d6067"/><path d="m498 74 47-58-10 58Z" fill="#e4f2f2"/>
+<circle cx="545" cy="150" r="22" fill="#f3ecd2"/><circle cx="545" cy="150" r="22" fill="none" stroke="#6b5227" stroke-width="3"/>
+<g stroke="#2a1f0e" stroke-linecap="round" fill="none"><path id="gross" d="M545 150v-17" stroke-width="2.6"/><path id="klein" d="M545 150v-11" stroke-width="3.6"/></g>
+<rect class="licht" x="538" y="196" width="14" height="22" rx="7"/>
+<path d="M534 270v-22a11 11 0 0 1 22 0v22Z" fill="#081a1f"/>
+</g>
+<path d="M0 392c120-40 260-36 420 10 130 36 260 26 380 0v58H0Z" fill="#e6f3f3"/>
+<g id="dorf"></g>
+<path d="M0 436c200-26 420 14 800-8v32H0Z" fill="#f6fbfb"/>
+</svg>
+<canvas id="schnee" aria-hidden="true"></canvas>
+</header>
+<div class="titel mitte"><p id="nr">Klang 1 von 8</p><h1 id="name">Dorfplatz</h1></div>
+<nav class="tabs" id="tabs" aria-label="Szenen"></nav>
+<style>
+main{display:grid;gap:14px;padding-top:8px}
+.karte{border-radius:28px;padding:18px}
+.wann{font-size:17px;line-height:1.5}
+h2{font-size:17px;font-weight:650;margin-bottom:12px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.kacheln button{position:relative;overflow:hidden;min-height:68px;padding:11px 14px;border-radius:20px;text-align:left;font-weight:600;line-height:1.25;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:transform .12s,background .25s,color .25s}
+.kacheln button:active{transform:scale(.97)}
+.kacheln small{display:block;font-size:13px;font-weight:450;opacity:.8;margin-top:2px}
+.kacheln [aria-pressed=true]{background:var(--a);color:#14262b;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 20px color-mix(in srgb,var(--a) 35%,transparent)}
+.kacheln .einmal{border-style:dashed;border-color:rgba(255,255,255,.4)}.kacheln .an{background:#fff;color:#14262b}
+.quelle{font-size:13px;opacity:.75;padding:4px 6px 0}.quelle a{color:inherit}
+.glocke{text-align:center}
+.glocke #schlag{width:min(168px,46vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 26%,#ffe9b8,#d9a64d 46%,#8a5f1c);color:#2b1c05;font-size:19px;font-weight:700;line-height:1.15;box-shadow:inset 0 3px 8px rgba(255,255,255,.65),inset 0 -14px 26px rgba(70,40,0,.45),0 16px 40px rgba(0,0,0,.4);transition:transform .15s}
+.glocke #schlag:active{transform:scale(.96)}.glocke b{display:block;font-size:48px;line-height:1;letter-spacing:-.03em}
+.punkte{display:flex;justify-content:center;gap:7px;margin:18px 0 12px}.punkte i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.22)}.punkte .an{background:var(--a)}
+.glocke p{min-height:1.5em;font-size:17px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.zwei button{min-height:48px;border-radius:24px;font-weight:600;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.18)}
+[hidden]{display:none!important}
+</style>
+<main class="mitte">
+<section class="karte glas glocke" id="glocke" hidden>
+<button id="schlag"><b id="zahl">0</b>Läuten</button>
+<div class="punkte" id="punkte"></div>
+<p id="zeile" aria-live="polite"></p>
+<div class="zwei"><button id="auto">Automatisch</button><button id="neu">Von vorn</button></div>
+</section>
+<section class="karte glas"><p class="wann" id="wann"></p></section>
+<section class="karte glas"><h2>Musik</h2><div class="kacheln" id="musik"></div></section>
+<section class="karte glas"><h2>Geräusche</h2><div class="kacheln" id="ger"></div></section>
+<p class="quelle">Musik von Kevin MacLeod, <a href="https://incompetech.com">incompetech.com</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, in der Lautstärke angepasst. Titel stehen auf den Kacheln. Geräusche werden im Browser erzeugt.</p>
+</main>
+<style>
+.pult{position:fixed;inset:auto 0 0;z-index:5;padding-bottom:max(12px,env(safe-area-inset-bottom,0px));pointer-events:none}
+.pult .glas{pointer-events:auto;border-radius:32px;padding:10px;display:grid;grid-template-columns:auto 1fr;gap:10px;background:linear-gradient(145deg,rgba(96,132,138,.82),rgba(20,44,50,.88))}
+#start{width:58px;height:58px;border-radius:50%;background:#fff;color:#0b2229;display:grid;place-items:center}
+#start svg{width:26px;height:26px;fill:currentColor}
+#halt{height:58px;border-radius:29px;font-weight:700;font-size:17px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25)}
+#halt[aria-pressed=true]{background:#bfeaf5;color:#07262f}
+#halt:disabled{opacity:.45}
+.laut{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 10px;font-size:14px}.laut label{display:flex;align-items:center;gap:10px}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:30px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:linear-gradient(90deg,#fff var(--v,80%),rgba(255,255,255,.25) var(--v,80%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9.5px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-track{height:7px;border-radius:4px;background:rgba(255,255,255,.3)}input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff}
+</style>
+<div class="pult"><div class="mitte"><div class="glas">
+<button id="start" aria-label="Szene starten"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="zeichen" d="M7 4v16l13-8Z"/></svg></button>
+<button id="halt" aria-pressed="false" disabled>Zeit bleibt stehen</button>
+<div class="laut"><label for="rm">Musik<input id="rm" type="range" min="0" max="100" value="65"></label><label for="rg">Geräusche<input id="rg" type="range" min="0" max="100" value="75"></label></div>
+</div></div></div>
+<script src="klang.js?v=1"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const STUECK = { dorffest: 'Minstrel Guild', spielleute: 'Village Consort', winterweg: 'Frost Waltz', nachtwache: 'Night Vigil', kobolde: 'The Path of the Goblin King', gefecht: 'Prelude and Action', spieluhr: 'Industrial Music Box', eis: 'The Snow Queen', stube: 'Midnight Tale', harfe: 'Evening Fall (Harp)', abschied: 'Heartbreaking', trio: 'Sad Trio', sichel: 'Five Armies', neujahr: 'Skye Cuillin' };
+const LAGE = { menge: 'Stimmengewirr', feuer: 'Lagerfeuer', ofen: 'Ofen', wind: 'Schneewind', windfern: 'Wind hinter Mauern', uhrwerk: 'Pendel und Uhrwerk', uhr: 'Ruhiges Ticken', eis: 'Eisige Stille', schritte: 'Schritte im Schnee', raketen: 'Raketen und Böller', kampf: 'Klingen', sichel: 'Eissichel', reif: 'Reif schreibt', seiten: 'Buch blättern', traenen: 'Tränen klirren', frost: 'Frosthauch', jubel: 'Jubel', feuerwerk: 'Feuerwerk' };
+// m: Musik [Datei, Name, Geräusch dazu], an: läuft beim Start, opt: zuschaltbar, einmal: passiert nur ein Mal
+const SZENE = [
+ { n: 'Dorfplatz', a: '#ffc98a', g: '#ff9f55', b: ['#1b4a4f', '#081c20'], m: [['dorffest', 'Dorffest'], ['spielleute', 'Gemütlicher']], an: ['menge', 'feuer'], opt: ['windfern', 'schritte'], w: 'Starte vor dem ersten Vorlesen. Bei „Und dann wird es still“ tippst du unten auf „Zeit bleibt stehen“. Zündet Ottilie die Laterne an, läuft die Zeit weiter.' },
+ { n: 'Weg zum Turm', a: '#bfe9f2', g: '#5fb2c4', b: ['#17505f', '#061a21'], m: [['winterweg', 'Winterzauber'], ['nachtwache', 'Düsterer']], an: ['wind', 'schritte'], opt: ['eis'], w: 'Läuft von allein. Schalte die Schritte aus, wenn ihr die Stimmen der Kobolde hört.' },
+ { n: 'Koboldlager', a: '#ff9d6b', g: '#ff6a35', b: ['#4a2a22', '#170c0b'], m: [['kobolde', 'Anschleichen'], ['gefecht', 'Kampf', 'kampf']], an: ['feuer'], opt: ['raketen', 'kampf', 'windfern', 'schritte'], w: 'Würfelt ihr Initiative, tippst du auf „Kampf“. Die Klingen kommen dann von selbst dazu. Danach zurück auf „Anschleichen“, damit Zisch reden kann.' },
+ { n: 'Das Pendel', a: '#f2cf7a', g: '#c79236', b: ['#3f3a22', '#14130a'], m: [['spieluhr', 'Spieluhr']], an: ['uhrwerk'], opt: ['windfern'], w: 'Das Uhrwerk rast und stockt von allein. Mach die Musik aus, wenn sie den Takt des Pendels beobachten will.' },
+ { n: 'Die Eistür', a: '#a9f0ff', g: '#4fc6de', b: ['#1a5a6b', '#05202a'], m: [['eis', 'Eiszauber']], an: ['eis'], opt: ['reif', 'uhr', 'windfern'], einmal: ['eisbruch', 'Eistür zerbricht'], w: 'Schalte „Reif schreibt“ ein, während du das Rätsel vorliest. Bei der richtigen Antwort lässt du die Tür zerbrechen.' },
+ { n: 'Glöcknerstube', a: '#ffcf96', g: '#d98545', b: ['#4d3524', '#180f09'], m: [['stube', 'Am Ofen'], ['harfe', 'Nachdenklich']], an: ['ofen', 'windfern'], opt: ['seiten', 'uhr', 'traenen'], w: 'Schalte „Buch blättern“ ein, während du die Sätze vorliest. „Nachdenklich“ passt, wenn sie die leere Zeile entdeckt.' },
+ { n: 'Das Alte Jahr', a: '#d5e6ff', g: '#7ba0c8', b: ['#2b4a63', '#0a1722'], m: [['trio', 'Traurig'], ['abschied', 'Abschied'], ['sichel', 'Kampf', 'sichel']], an: [], opt: ['traenen', 'eis', 'frost', 'sichel', 'windfern'], w: 'Beim Reden läuft nur die Musik. Wechsle zu „Abschied“, wenn er nachgibt, oder zu „Kampf“, wenn es eskaliert.' },
+ { n: 'Zwölf Schläge', a: '#ffd58c', g: '#e88f6a', b: ['#5a3d44', '#1a1118'], m: [['dorffest', 'Dorffest'], ['neujahr', 'Neues Jahr']], still: true, an: [], opt: ['feuerwerk', 'jubel', 'menge', 'wind'], w: 'Noch ist alles still. Jeder Schlag weckt ein Stück vom Tal, Musik und Stimmen kommen von selbst. Zählt laut mit. Das Feuerwerk schaltest du nur ein, wenn Zisch es versprochen hat.' }
+];
+const ZEILE = ['Lass sie die Glocke selbst antippen.', 'Alle Schneeflocken fallen auf einmal weiter.', 'Der Klang rollt über das Tal.', 'Die Kralle der Eule schließt sich um Luft.', 'Unten hebt der Hund die Pfote.', 'Die Fiedel setzt wieder ein.', 'Die Feuer flackern.', 'Rauch steigt aus den Schornsteinen.', 'Lina winkt zu Ende.', 'Überall Stimmen.', 'Das ganze Dorf schaut herauf.', 'Der Alte hebt die Hand und winkt zurück.', 'Neben dem leeren Becher sitzt ein Kind.'];
+
+let ctx, K, lauft = false, still = false, sz = 0, schlaege = 0, autoT = 0, wach;
+try { sz = Math.min(7, Math.max(0, +localStorage.glockenried || 0)); } catch (e) {}
+window.claude?.hot?.snapshot?.(() => ({ sz }));
+
+// Dorf zeichnen
+$('dorf').innerHTML = [[30, 372, 78], [118, 388, 66], [198, 376, 84], [298, 394, 62], [376, 402, 56], [640, 404, 70], [722, 394, 74]].map(([x, y, w], i) => {
+  const h = w * .52, m = x + w / 2, d = w * .46;
+  return `<path d="M${x} ${y}h${w}v${h}h-${w}Z" fill="#5b3b2c"/><path d="M${x + w * .62} ${y}h${w * .38}v${h}h-${w * .38}Z" fill="#3a241b"/><path d="M${x - 8} ${y + 3} ${m} ${y - d}l${w / 2 + 8} ${d + 3}Z" fill="#f1f8f8"/><path d="M${m} ${y - d}l${w / 2 + 8} ${d + 3}h-${w * .34}Z" fill="#a9c9cd"/><rect class="licht" x="${x + w * .16}" y="${y + h * .3}" width="${w * .17}" height="${h * .34}" rx="2"/><rect class="licht" x="${x + w * .7}" y="${y + h * .3}" width="${w * .15}" height="${h * .34}" rx="2"/>`;
+}).join('');
+
+// Schnee und Turmuhr, beide bleiben mit der Zeit stehen
+const cv = $('schnee'), c2 = cv.getContext('2d'), ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W = 0, H = 0, uhrzeit = 0, letzt = 0;
+const FL = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: .8 + Math.random() ** 2 * 2.6, s: .02 + Math.random() * .05, p: Math.random() * 7 }));
+const malen = () => { c2.clearRect(0, 0, W, H); c2.fillStyle = 'rgba(255,255,255,.88)'; for (const f of FL) { c2.beginPath(); c2.arc((f.x + Math.sin(f.p) * .012) * W, f.y * H, f.r, 0, 7); c2.fill(); } $('gross').setAttribute('transform', `rotate(${uhrzeit * 6} 545 150)`); $('klein').setAttribute('transform', `rotate(${-8 + uhrzeit / 2} 545 150)`); };
+const ro = new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; c2.setTransform(d, 0, 0, d, 0, 0); malen(); }); ro.observe(cv);
+const steht = () => still || (sz === 7 && schlaege === 0);
+const lauf = t => { const dt = Math.min(.05, (t - letzt) / 1000); letzt = t; if (!steht()) { for (const f of FL) { f.y += f.s * dt * 1.6; f.p += dt * .8; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); } } uhrzeit += dt * .25; malen(); } requestAnimationFrame(lauf); };
+if (!ruhig) requestAnimationFrame(lauf);
+
+// Ton
+const stummesWav = () => { const n = 4000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), s = (o, x) => [...x].forEach((c, i) => b[o + i] = c.charCodeAt(0)); s(0, 'RIFF'); v.setUint32(4, 36 + n, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); s(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44); return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); };
+const wecken = () => {
+  if (!ctx) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    const el = new Audio(stummesWav()); el.loop = true; el.play().catch(() => {});
+    ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'playback' });
+    K = Klang(ctx, ctx.destination); regeln();
+    P = [0, 1].map(() => { const el = new Audio(stummesWav()); el.play().then(() => { if (el.src.startsWith('blob:') && !el.loop) el.pause(); }).catch(() => {}); const g = ctx.createGain(); g.gain.value = 0; ctx.createMediaElementSource(el).connect(g); g.connect(K.musik); return { el, g, id: null, nr: 0 }; });
+    setInterval(() => { if (ctx.state === 'running') K.pumpe(ctx.currentTime + 1.3); }, 220);
+  }
+  if (ctx.state !== 'running') ctx.resume();
+};
+const wachbleiben = async () => { try { wach = await navigator.wakeLock.request('screen'); } catch (e) {} };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && lauft) { ctx.resume(); wachbleiben(); } });
+const regeln = () => { for (const id of ['rm', 'rg']) $(id).style.setProperty('--v', $(id).value + '%'); if (K) { K.lautMusik(($('rm').value / 100) ** 1.6 * 1.5); K.lautGeraeusch(($('rg').value / 100) ** 1.6 * 1.6); } };
+
+// Musik: zwei Abspieler zum Überblenden, jedes Stück merkt sich seine Stelle
+const DATEI = new Map(), stelle = {}; let P = [], dran = 0, stueck = null, laedt = null;
+const holen = id => { if (!DATEI.has(id)) DATEI.set(id, fetch(`musik/${id}.mp3`).then(r => { if (!r.ok) throw r.status; return r.blob(); }).then(b => URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' }))).catch(e => { DATEI.delete(id); throw e; })); return DATEI.get(id); };
+const rampe = (p, v, s) => { const t = ctx.currentTime, g = p.g.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + s); };
+const leise = (p, s) => { if (!p.id) return; const id = p.id, m = ++p.nr; p.id = null; stelle[id] = p.el.currentTime; rampe(p, 0, s); setTimeout(() => { if (p.nr === m) { stelle[id] = p.el.currentTime; p.el.pause(); } }, s * 1000 + 60); };
+const spieleMusik = async (id, s = 2) => {
+  stueck = id; laedt = null; kacheln();
+  if (!id) return P.forEach(p => leise(p, s));
+  if (P.some(p => p.id === id)) return;
+  laedt = id; kacheln();
+  let url; try { url = await holen(id); } catch (e) { if (stueck === id) { stueck = null; laedt = 'x' + id; kacheln(); } return; }
+  if (stueck !== id || !lauft) return;
+  laedt = null; P.forEach(p => leise(p, s)); dran ^= 1; const p = P[dran]; p.nr++; p.id = id; p.el.loop = true; p.el.src = url;
+  const start = () => { try { p.el.currentTime = stelle[id] || 0; } catch (e) {} }; if (p.el.readyState > 0) start(); else p.el.addEventListener('loadedmetadata', start, { once: true });
+  if (!still) p.el.play().catch(() => {}); rampe(p, 1, s); kacheln();
+};
+
+const knopf = () => { $('zeichen').setAttribute('d', lauft ? 'M6 5h4v14H6Zm8 0h4v14h-4Z' : 'M7 4v16l13-8Z'); $('start').setAttribute('aria-label', lauft ? 'Alles ausblenden' : 'Szene starten'); $('halt').disabled = !lauft; $('halt').setAttribute('aria-pressed', still); $('halt').textContent = still ? 'Zeit läuft weiter' : 'Zeit bleibt stehen'; };
+const kacheln = () => {
+  document.querySelectorAll('#ger [data-k]').forEach(b => b.setAttribute('aria-pressed', !!K && lauft && K.aktiv.has(b.dataset.k)));
+  document.querySelectorAll('#musik button').forEach(b => { const k = b.dataset.k; b.setAttribute('aria-pressed', lauft && stueck === k); b.lastChild.textContent = laedt === k ? 'lädt' : laedt === 'x' + k ? 'nicht geladen, noch mal tippen' : STUECK[k]; });
+};
+const frei = () => { if (still) { still = false; K.los(); P.forEach(p => p.id && p.el.play().catch(() => {})); } };
+const mischen = liste => { for (const k of [...K.aktiv.keys()]) if (!liste.includes(k)) K.aus(k, 2.2); for (const k of liste) K.an(k, ctx.currentTime, 2.2); kacheln(); };
+const an = () => { wecken(); if (!lauft) { lauft = true; wachbleiben(); knopf(); } };
+const szene = () => { const s = SZENE[sz]; mischen(s.an); spieleMusik(s.still ? null : s.m[0][0], 2.4); s.m.forEach(x => holen(x[0]).catch(() => {})); const n = SZENE[sz + 1]; if (n) setTimeout(() => holen(n.m[0][0]).catch(() => {}), 3000); };
+const stoppen = () => { autoStopp(); frei(); spieleMusik(null, 1.5); mischen([]); lauft = false; wach?.release?.(); knopf(); kacheln(); };
+
+const zeigen = () => {
+  const s = SZENE[sz], r = document.documentElement.style;
+  r.setProperty('--a', s.a); r.setProperty('--glow', s.g); r.setProperty('--b1', s.b[0]); r.setProperty('--b2', s.b[1]);
+  $('nr').textContent = sz === 7 ? 'Das Ende' : 'Klang ' + (sz + 1) + ' von 8'; $('name').textContent = s.n; $('wann').textContent = s.w;
+  $('tabs').innerHTML = SZENE.map((x, i) => `<button data-i="${i}" aria-current="${i === sz}">${x.n}</button>`).join('');
+  $('musik').innerHTML = s.m.map(([k, n]) => `<button data-k="${k}" aria-pressed="false">${n}<small></small></button>`).join('');
+  $('ger').innerHTML = [...s.an, ...s.opt].map(k => `<button data-k="${k}" aria-pressed="false">${LAGE[k]}</button>`).join('') + (s.einmal ? `<button class="einmal" data-einmal="${s.einmal[0]}">${s.einmal[1]}<small>passiert nur ein Mal</small></button>` : '');
+  $('glocke').hidden = sz !== 7; laeuten(0); kacheln();
+  const t = $('tabs').children[sz], b = $('tabs'); b.scrollTo({ left: t.offsetLeft - b.offsetLeft - (b.clientWidth - t.offsetWidth) / 2, behavior: ruhig ? 'auto' : 'smooth' });
+  try { localStorage.glockenried = sz; } catch (e) {}
+};
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (!b || +b.dataset.i === sz) return; autoStopp(); sz = +b.dataset.i; if (K) frei(); zeigen(); if (lauft) { ctx.resume(); szene(); } knopf(); };
+$('start').onclick = () => { if (lauft) return stoppen(); an(); szene(); };
+$('halt').onclick = () => { if (still) { K.fx('weiter'); frei(); } else { still = true; K.halt(); P.forEach(p => p.el.pause()); K.fx('stopp'); } knopf(); };
+$('rm').oninput = $('rg').oninput = regeln;
+$('musik').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; an(); const k = b.dataset.k, neu = stueck === k ? null : k;
+  for (const [id, , dazu] of SZENE[sz].m) if (dazu) id === neu ? K.an(dazu, ctx.currentTime, 1) : K.aus(dazu, 1);
+  spieleMusik(neu, 1.6);
+};
+$('ger').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; an(); const k = b.dataset.k;
+  if (b.dataset.einmal) { K.fx(b.dataset.einmal); K.aus('reif', .3); b.classList.add('an'); setTimeout(() => b.classList.remove('an'), 900); }
+  else if (K.aktiv.has(k)) K.aus(k, 1); else K.an(k, ctx.currentTime, 1);
+  kacheln();
+};
+
+// Zwölf Schläge
+$('punkte').innerHTML = '<i></i>'.repeat(12);
+const laeuten = n => { schlaege = n; $('zahl').textContent = n; $('zeile').textContent = ZEILE[n]; [...$('punkte').children].forEach((x, i) => x.classList.toggle('an', i < n)); $('schlag').disabled = false; };
+const autoStopp = () => { clearInterval(autoT); autoT = 0; $('auto').textContent = 'Automatisch'; };
+const schlagen = () => {
+  if (schlaege >= 12) return autoStopp();
+  an(); frei(); K.fx('glocke', schlaege === 11 ? 1.25 : 1); laeuten(schlaege + 1);
+  const t = ctx.currentTime;
+  if (schlaege === 1) K.an('wind', t + .4, 3);
+  if (schlaege === 5) spieleMusik('dorffest', .6);
+  if (schlaege === 8) K.an('menge', t + .4, 3);
+  if (schlaege === 12) { autoStopp(); spieleMusik('neujahr', 5); setTimeout(() => { if (schlaege === 12 && lauft) { K.an('jubel', ctx.currentTime, .5); kacheln(); } }, 2400); setTimeout(() => { if (schlaege === 12 && K.aktiv.has('jubel')) { K.aus('jubel', 4); kacheln(); } }, 13000); }
+  knopf(); kacheln();
+};
+$('schlag').onclick = schlagen;
+$('auto').onclick = () => { if (autoT) return autoStopp(); if (schlaege >= 12) laeuten(0); schlagen(); autoT = setInterval(schlagen, 4600); $('auto').textContent = 'Anhalten'; };
+$('neu').onclick = () => { autoStopp(); laeuten(0); if (K && lauft) { spieleMusik(null, 1.5); mischen([]); } };
+
+const hoch = d => { if (d?.sz != null) sz = d.sz; regeln(); zeigen(); knopf(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(hoch) : hoch();
+}
+</script>
+</body>
+</html>
